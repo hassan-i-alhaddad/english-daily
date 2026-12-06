@@ -257,6 +257,7 @@ const LESSONS=[
   {type:"match",lvl:[1,2,3,4,5],count:2,words:["wake up","breakfast","brush teeth","shower","get dressed","lunch","homework","mosque","dinner","sleep"]},
   {type:"meaning",lvl:[6,7],count:5,noPic:true,words:["wake up","breakfast","brush teeth","shower","get dressed","lunch","homework","mosque","dinner","sleep"]},
   {type:"match",lvl:[6,7],count:1,words:["brush teeth","get dressed","shower","mosque","homework","dinner"]},
+{type:"rule",lvl:[6,7],title:"القاعدة: المضارع البسيط (do / does)",ar:"نستخدم المضارع البسيط للعادات اليومية والأشياء اللي تتكرر.\n• مع I / you / we / they: الفعل كما هو ← I wake up, they play\n• مع he / she / it: نضيف s للفعل ← She wakes up, he plays\n• السؤال: Do مع I / you / we / they، و Does مع he / she / it ← Does she wake up early?\n  (مع Does يرجع الفعل بدون s)\n• النفي: don't / doesn't ← He doesn't eat breakfast.\n• تذكّر{|ي}: is / am / are مع الصفات والأسماء (He is tired)، و do / does مع الأفعال (Does he sleep early?).",ex:[{en:"I wake up at six.",ar:"أصحى الساعة ست."},{en:"She wakes up at seven.",ar:"هي تصحى الساعة سبع."},{en:"Does he eat breakfast?",ar:"هل يفطر؟"},{en:"He doesn't like coffee.",ar:"هو ما يحب القهوة."},{en:"My brother is tired.",ar:"أخوي تعبان."}]},
   {type:"chat",lvl:[6,7],skill:"G",title:"do أو does؟ محادثة الروتين",tip:"مع he / she / it نقول does ونضيف s للفعل: She wakes up. Does he …?",items:[
    {q:"What time do you wake up?",qa:"متى تستيقظ{|ين}؟",opts:["I wake up at six.","I wakes up at six.","I waking up at six."],a:0},
    {q:"Does your sister have breakfast at home?",qa:"هل أختك تفطر في البيت؟",opts:["Yes, she does.","Yes, she do.","Yes, she have."],a:0},
@@ -276,6 +277,7 @@ const LESSONS=[
    {q:"In the text, \"exhausted\" means…",opts:["very tired","very happy","very hungry"],a:0},
    {q:"What is the main idea of the text?",opts:["Changing small habits can improve your studies.","Video games are always bad for students.","Final exams are too difficult."],a:0}
   ]},
+{type:"rule",lvl:[8,9,10],title:"القاعدة: الأزمنة والتراكيب المتقدمة",ar:"• المضارع التام have / has + التصريف الثالث: شي بدأ في الماضي ومستمر للحين. since + بداية (since 2020)، for + مدة (for two years).\n• الماضي المستمر was / were + ing: حدث كان مستمر لما صار حدث ثاني بالماضي البسيط.\n• الشرط الأول: If + مضارع ← will + فعل.\n• المبني للمجهول: is / are / was / were + التصريف الثالث (by = بواسطة).\n• المقارنة: صفة قصيرة + er + than، وإذا انتهت بـ y تصير ier (healthy ← healthier).\n• used to + فعل: عادة كانت في الماضي وانتهت.",ex:[{en:"I have studied English since 2020.",ar:"أدرس الإنجليزي من 2020."},{en:"I was studying when my phone rang.",ar:"كنت أذاكر لما رن جوالي."},{en:"If I sleep early, I will feel better.",ar:"إذا نمت بدري بأحس أني أحسن."},{en:"The schedule was written by our teacher.",ar:"الجدول كتبه معلمنا."},{en:"This routine is healthier than my old one.",ar:"هذا الروتين أصح من القديم."},{en:"I used to stay up late.",ar:"كنت أسهر (وتركتها)."}]},
   {type:"chat",lvl:[8,9,10],skill:"T",title:"الأزمنة والتراكيب المتقدمة",tip:"since + نقطة زمنية، for + مدة. was/were + ing لحدث كان مستمرًا. If + مضارع ← will.",items:[
    {q:"How long have you studied at this school?",qa:"منذ متى تدرس في هذه المدرسة؟",opts:["I have studied here since September.","I study here since September.","I have studied here for September."],a:0},
    {q:"Have you ever stayed up all night?",qa:"هل سبق أن سهرت الليل كله؟",opts:["No, I have never stayed up all night.","No, I never have stay up all night.","No, I didn't never stayed up."],a:0},
@@ -373,12 +375,13 @@ const LESSONS=[
   {type:"meaning",lvl:[1,2,3],count:5,words:["name","job","family","children","house","car","phone","city"]},
   {type:"match",lvl:[1,2,3],count:2,words:["name","job","family","children","house","car","phone","city"]},
   {type:"meaning",lvl:[4,5],count:5,noPic:true,words:["job","family","married","children","teacher","doctor","weekend","hobby"]},
+{type:"rule",lvl:[4,5],title:"القاعدة: am / is / are",ar:"بالعربي نقول «أنا معلم» بدون فعل، لكن بالإنجليزي لازم فعل الكون:\n• I ← am\n• he / she / it ← is\n• you / we / they ← are\nوالضمائر: my = ـي (اسمي)، your = ـك (اسمك)، his = ـه، her = ـها.",ex:[{en:"I am a teacher.",ar:"أنا معلم."},{en:"She is from Jeddah.",ar:"هي من جدة."},{en:"We are married.",ar:"نحن متزوجان."},{en:"What is your name?",ar:"ما اسمك؟"}]},
   {type:"chat",lvl:[4,5],title:"محادثة التعارف",items:[
    {q:"Hi! What's your name?",qa:"مرحبًا! ما اسمك؟",opts:["My name is @@.","I am fine.","It is a car."],a:0},
    {q:"Where are you from?",qa:"من أين أنت؟",opts:["I am from Saudi Arabia.","I am a teacher.","Yes, I am."],a:0},
    {q:"What do you do?",qa:"ما عملك؟",opts:["I work in a company.","I live in a house.","I am thirty."],a:0},
-   {q:"Are you married?",qa:"هل أنت متزوّج؟",opts:["Yes, I am.","Yes, I do.","Yes, I have."],a:0},
-   {q:"Do you have children?",qa:"هل عندك أطفال؟",opts:["Yes, I have three children.","Yes, I am three children.","Yes, I has children."],a:0},
+   {q:"Are you married?",qa:"هل أنت متزوّج؟",opts:["Yes, I am.","Yes, I do.","Yes, I have."],a:0,why:"السؤال بـ Are you…? فالجواب بنفس الفعل: Yes, I am."},
+   {q:"Do you have children?",qa:"هل عندك أطفال؟",opts:["Yes, I have three children.","Yes, I am three children.","Yes, I has children."],a:0,why:"have = عندي. مع I نقول have (و has مع he / she)."},
    {q:"Nice to meet you!",qa:"تشرّفت بمعرفتك!",opts:["Nice to meet you too.","Goodbye, see you.","I am a doctor."],a:0}
   ]},
   {type:"build",lvl:[4,5],items:[
@@ -388,21 +391,22 @@ const LESSONS=[
    {en:"What do you do?",ar:"ما عملك؟"}
   ]},
   {type:"meaning",lvl:[6,7],count:6,noPic:true,words:["job","married","colleague","weekend","hobby","company","experience","teacher"]},
+{type:"rule",lvl:[6,7],title:"القاعدة: is أو does؟",ar:"• is / am / are: مع الأسماء والصفات والأماكن ← She is a nurse. He is tired. They are at home.\n• المضارع البسيط للأفعال (عادات وحقائق):\n  مع I / you / we / they الفعل كما هو ← I work\n  مع he / she / it نضيف s ← She works، و have تصير has\n• السؤال: Do you…? / Does he…? (مع does الفعل بدون s)\n• النفي: I don't… / She doesn't…\nقاعدة سريعة: إذا في الجملة فعل حقيقي (work, live, like) ← do / does. إذا ما في فعل ← is / am / are.",ex:[{en:"She is a nurse.",ar:"هي ممرضة."},{en:"She works in a hospital.",ar:"هي تعمل في مستشفى."},{en:"Does she work on Fridays?",ar:"هل تعمل يوم الجمعة؟"},{en:"Is she married?",ar:"هل هي متزوجة؟"},{en:"He doesn't like coffee.",ar:"هو لا يحب القهوة."}]},
   {type:"chat",lvl:[6,7],skill:"G",title:"أسئلة التعارف (do / does / am / is)",tip:"مع he / she نقول does ونضيف s للفعل: She works… Does he…?",items:[
-   {q:"What does your wife do?",qa:"ما عمل زوجتك؟",opts:["She works in a school.","She work in a school.","She working in a school."],a:0},
-   {q:"How many children do you have?",qa:"كم طفلًا عندك؟",opts:["I have two children.","I has two children.","I am two children."],a:0},
-   {q:"Where does your brother live?",qa:"أين يسكن أخوك؟",opts:["He lives in Jeddah.","He live in Jeddah.","He is live in Jeddah."],a:0},
-   {q:"Do you work on Fridays?",qa:"هل تعمل يوم الجمعة؟",opts:["No, I don't.","No, I doesn't.","No, I am not work."],a:0},
-   {q:"What do you do at the weekend?",qa:"ماذا تفعل في عطلة نهاية الأسبوع؟",opts:["I visit my family.","I visits my family.","I visiting my family."],a:0},
-   {q:"Is your company big?",qa:"هل شركتك كبيرة؟",opts:["Yes, it is.","Yes, it does.","Yes, it has."],a:0},
-   {q:"What's your hobby?",qa:"ما هوايتك؟",opts:["I like reading.","I like read.","I am like reading."],a:0}
+   {q:"What does your wife do?",qa:"ما عمل زوجتك؟",opts:["She works in a school.","She work in a school.","She working in a school."],a:0,why:"مع she نضيف s للفعل: she works."},
+   {q:"How many children do you have?",qa:"كم طفلًا عندك؟",opts:["I have two children.","I has two children.","I am two children."],a:0,why:"مع I نقول have، و has فقط مع he / she / it."},
+   {q:"Where does your brother live?",qa:"أين يسكن أخوك؟",opts:["He lives in Jeddah.","He live in Jeddah.","He is live in Jeddah."],a:0,why:"مع he نضيف s: he lives. وما نحط is قبل فعل عادي."},
+   {q:"Do you work on Fridays?",qa:"هل تعمل يوم الجمعة؟",opts:["No, I don't.","No, I doesn't.","No, I am not work."],a:0,why:"السؤال بـ Do you…? فالجواب: No, I don't. (doesn't مع he / she فقط)."},
+   {q:"What do you do at the weekend?",qa:"ماذا تفعل في عطلة نهاية الأسبوع؟",opts:["I visit my family.","I visits my family.","I visiting my family."],a:0,why:"مع I الفعل بدون s: I visit."},
+   {q:"Is your company big?",qa:"هل شركتك كبيرة؟",opts:["Yes, it is.","Yes, it does.","Yes, it has."],a:0,why:"السؤال بـ Is…? فالجواب: Yes, it is."},
+   {q:"What's your hobby?",qa:"ما هوايتك؟",opts:["I like reading.","I like read.","I am like reading."],a:0,why:"بعد like نستخدم الفعل + ing: I like reading. و like فعل فما نحط قبله am."}
   ]},
   {type:"truefalse",lvl:[6,7],skill:"G",title:"الجملة صحيحة أو فيها خطأ؟",items:[
-   {pic:"💼",en:"She works in a big company.",ok:true},
-   {pic:"🧒",en:"He have three children.",ok:false},
+   {pic:"💼",en:"She works in a big company.",ok:true,why:"صحيحة: she + works (أضفنا s)."},
+   {pic:"🧒",en:"He have three children.",ok:false,why:"الصحيح: He has three children. مع he تصير have ← has."},
    {pic:"🏠",en:"We live in a small house.",ok:true},
-   {pic:"🩺",en:"My brother is doctor.",ok:false},
-   {pic:"🗓️",en:"Does your wife work on Saturdays?",ok:true}
+   {pic:"🩺",en:"My brother is doctor.",ok:false,why:"قبل الوظيفة نحط a: My brother is a doctor."},
+   {pic:"🗓️",en:"Does your wife work on Saturdays?",ok:true,why:"صحيحة: Does + الفاعل + الفعل بدون s."}
   ]},
   {type:"meaning",lvl:[8,9,10],count:6,noPic:true,words:["colleague","experience","responsible","company","introduce","hobby"]},
   {type:"read",lvl:[8,9,10],tip:"{اقرأ|اقرئي} الرسالة كاملة، {وانتبه|وانتبهي} للأزمنة: have worked / since / for.",passage:{en:"Hello everyone, my name is Khalid and I have just joined the marketing team. I have worked in sales for eight years, and before that I was an English teacher in Dammam. In my new role, I am responsible for planning our social media campaigns. I am married and I have two daughters. In my free time, I enjoy cycling and photography. I am looking forward to working with all of you, so please feel free to contact me if you have any questions.",ar:"مرحبًا بالجميع، اسمي خالد وقد انضممت للتو إلى فريق التسويق. عملت في المبيعات ثماني سنوات، وقبل ذلك كنت معلم لغة إنجليزية في الدمام. في وظيفتي الجديدة أنا مسؤول عن تخطيط حملاتنا على وسائل التواصل. أنا متزوج ولدي ابنتان. في وقت فراغي أستمتع بركوب الدراجة والتصوير. أتطلع للعمل معكم، فلا تترددوا في التواصل معي إن كان لديكم أي سؤال."},items:[
@@ -413,17 +417,19 @@ const LESSONS=[
    {q:"In the text, \"looking forward to\" means…",opts:["happy and waiting for something","worried about something","looking at something"],a:0},
    {q:"What is the purpose of this message?",opts:["To introduce himself to his new colleagues.","To apply for a job.","To complain about his team."],a:0}
   ]},
+{type:"rule",lvl:[8,9,10],title:"القاعدة: المضارع التام و for / since",ar:"• have / has + التصريف الثالث: شي بدأ في الماضي ومستمر للحين.\n  for + مدة (for five years) / since + بداية (since 2018)\n• Have you ever…? = هل سبق أن…؟ والجواب: I have never…\n• شي انتهى في الماضي ← الماضي البسيط: Before this job, I worked in a bank.\n• عبارات ثابتة: responsible for (مسؤول عن)، look forward to + ing (أتطلع إلى).",ex:[{en:"I have worked here for five years.",ar:"أعمل هنا منذ خمس سنوات."},{en:"She has lived in Dammam since 2015.",ar:"تسكن في الدمام منذ 2015."},{en:"Have you ever worked abroad?",ar:"هل سبق أن عملت في الخارج؟"},{en:"I look forward to working with you.",ar:"أتطلع للعمل معكم."}]},
   {type:"chat",lvl:[8,9,10],skill:"T",title:"التعارف في الشغل",items:[
-   {q:"How long have you worked at your company?",qa:"منذ متى تعمل في شركتك؟",opts:["I have worked there for five years.","I work there since five years.","I am working there for five years ago."],a:0},
-   {q:"What were you doing before this job?",qa:"ماذا كنت تعمل قبل هذه الوظيفة؟",opts:["I was working as an accountant.","I am work as an accountant.","I have worked as accountant yesterday."],a:0},
-   {q:"What are you responsible for?",qa:"ما مسؤولياتك؟",opts:["I'm responsible for training new staff.","I'm responsible to train new staff.","I responsible for training new staff."],a:0},
-   {q:"Have you ever worked abroad?",qa:"هل سبق أن عملت في الخارج؟",opts:["No, I have never worked abroad.","No, I never have work abroad.","No, I didn't never work abroad."],a:0},
+   {q:"How long have you worked at your company?",qa:"منذ متى تعمل في شركتك؟",opts:["I have worked there for five years.","I work there since five years.","I am working there for five years ago."],a:0,why:"have worked = المضارع التام لشي مستمر للحين، و for مع المدة (five years)."},
+   {q:"What were you doing before this job?",qa:"ماذا كنت تعمل قبل هذه الوظيفة؟",opts:["I was working as an accountant.","I am work as an accountant.","I have worked as accountant yesterday."],a:0,why:"السؤال بالماضي المستمر (were you doing) فالجواب: I was working."},
+   {q:"What are you responsible for?",qa:"ما مسؤولياتك؟",opts:["I'm responsible for training new staff.","I'm responsible to train new staff.","I responsible for training new staff."],a:0,why:"responsible for + ing، ولازم I'm (I am) قبلها."},
+   {q:"Have you ever worked abroad?",qa:"هل سبق أن عملت في الخارج؟",opts:["No, I have never worked abroad.","No, I never have work abroad.","No, I didn't never work abroad."],a:0,why:"Have you ever…? جوابها: I have never + التصريف الثالث (worked)."},
    {q:"Could you introduce yourself briefly?",qa:"هل يمكنك أن تعرّف بنفسك باختصار؟",opts:["Sure. I'm Sara, and I've been a teacher for ten years.","Sure. I am Sara, I am teacher since ten years.","Sure. I Sara, teacher ten years."],a:0},
-   {q:"What do you enjoy doing in your free time?",qa:"ماذا تحب أن تفعل في وقت فراغك؟",opts:["I enjoy reading and going for walks.","I enjoy to read and go for walks.","I am enjoy reading and walks."],a:0}
+   {q:"What do you enjoy doing in your free time?",qa:"ماذا تحب أن تفعل في وقت فراغك؟",opts:["I enjoy reading and going for walks.","I enjoy to read and go for walks.","I am enjoy reading and walks."],a:0,why:"بعد enjoy نستخدم الفعل + ing: enjoy reading."}
   ]},
   {type:"break"},
   {type:"readpic",lvl:[1,2,3],count:4,words:["name","job","family","children","house","car","phone","city"]},
   {type:"spell",lvl:[1,2,3],firstOnly:true,count:3,words:["job","car","name","phone"]},
+{type:"rule",lvl:[1,2,3],title:"جمل التعارف",ar:"• My name is + اسمك = اسمي …\n• I'm = I am = أنا …\n• I'm from + البلد = أنا من …\n• Nice to meet you = تشرّفت بمعرفتك، والرد: Nice to meet you too.",ex:[{en:"My name is @@.",ar:"اسمي @."},{en:"I'm from Saudi Arabia.",ar:"أنا من السعودية."},{en:"I'm fine, thank you.",ar:"أنا بخير، شكرًا."},{en:"Nice to meet you too.",ar:"وأنا تشرّفت بمعرفتك."}]},
   {type:"chat",lvl:[1,2,3],title:"محادثة قصيرة",items:[
    {q:"Hello! How are you?",qa:"مرحبًا! كيف حالك؟",opts:["I'm fine, thank you.","My name is car.","Goodbye."],a:0},
    {q:"What's your name?",qa:"ما اسمك؟",opts:["My name is @@.","I'm fine.","Yes."],a:0},
@@ -439,11 +445,11 @@ const LESSONS=[
    {q:"How many children does Ali have?",opts:["Two.","Three.","One."],a:0}
   ]},
   {type:"cloze",lvl:[4,5],tip:"am مع I، is مع he / she، are مع you / we / they.",items:[
-   {en:"I ___ a teacher.",ar:"أنا معلم.",a:["am"]},
-   {en:"She ___ from Jeddah.",ar:"هي من جدة.",a:["is"]},
+   {en:"I ___ a teacher.",ar:"أنا معلم.",a:["am"],why:"مع I نستخدم am."},
+   {en:"She ___ from Jeddah.",ar:"هي من جدة.",a:["is"],why:"مع she نستخدم is."},
    {en:"___ name is Khalid.",ar:"اسمي خالد.",a:["my"]},
    {en:"What is ___ name?",ar:"ما اسمك؟",a:["your"]},
-   {en:"We ___ married.",ar:"نحن متزوجان.",a:["are"]}
+   {en:"We ___ married.",ar:"نحن متزوجان.",a:["are"],why:"مع we / you / they نستخدم are."}
   ]},
   {type:"write",lvl:[4,5],count:3,words:["job","family","car"]},
   {type:"speak",lvl:[4,5],items:[{en:"My name is @@.",ar:"اسمي @."},{en:"I live in Riyadh.",ar:"أسكن في الرياض."},{en:"I have two children.",ar:"عندي طفلان."},{en:"What do you do?",ar:"ما عملك؟"},{en:"Nice to meet you too.",ar:"وأنا كذلك تشرّفت."}],title:"{قل|قولي} الجملة"},
@@ -455,12 +461,12 @@ const LESSONS=[
    {q:"How old is Huda?",opts:["Thirty-five.","Twenty-five.","Forty-five."],a:0}
   ]},
   {type:"cloze",lvl:[6,7],tip:"{فكّر|فكّري}: الفاعل he / she؟ إذن أضف{|ي} s أو استخدم{|ي} does.",items:[
-   {en:"My wife ___ in a school. (work)",ar:"زوجتي تعمل في مدرسة.",a:["works"]},
-   {en:"___ your son go to school by bus?",ar:"هل يذهب ابنك إلى المدرسة بالباص؟",a:["does"]},
+   {en:"My wife ___ in a school. (work)",ar:"زوجتي تعمل في مدرسة.",a:["works"],why:"my wife = she، فنضيف s: works."},
+   {en:"___ your son go to school by bus?",ar:"هل يذهب ابنك إلى المدرسة بالباص؟",a:["does"],why:"your son = he، والجملة فيها فعل (go) ← Does."},
    {en:"We ___ in a small flat. (live)",ar:"نسكن في شقة صغيرة.",a:["live"]},
-   {en:"He ___ like coffee. (not)",ar:"هو لا يحب القهوة.",a:["doesn't","does not","doesnt"]},
+   {en:"He ___ like coffee. (not)",ar:"هو لا يحب القهوة.",a:["doesn't","does not","doesnt"],why:"النفي مع he: doesn't + الفعل بدون s."},
    {en:"I ___ two brothers and a sister. (have)",ar:"عندي أخوان وأخت.",a:["have"]},
-   {en:"My father ___ a doctor. (be)",ar:"أبي طبيب.",a:["is"]}
+   {en:"My father ___ a doctor. (be)",ar:"أبي طبيب.",a:["is"],why:"ما في فعل عادي، والفاعل he ← is."}
   ]},
   {type:"build",lvl:[6,7],skill:"G",items:[
    {en:"She works in a hospital.",ar:"هي تعمل في مستشفى."},
@@ -470,12 +476,12 @@ const LESSONS=[
   ]},
   {type:"speak",lvl:[6,7],items:[{en:"I work in a company.",ar:"أعمل في شركة."},{en:"My wife works in a school.",ar:"زوجتي تعمل في مدرسة."},{en:"We have three children.",ar:"لدينا ثلاثة أطفال."},{en:"Does he work on Fridays?",ar:"هل يعمل يوم الجمعة؟"},{en:"I like reading at the weekend.",ar:"أحب القراءة في العطلة."}],title:"{قل|قولي} الجملة"},
   {type:"cloze",lvl:[8,9,10],tip:"{اكتب|اكتبي} الكلمة أو الكلمتين الناقصتين بالشكل الصحيح.",items:[
-   {en:"I have worked here ___ 2018.",ar:"أعمل هنا منذ 2018.",a:["since"]},
-   {en:"She has been a manager ___ six years.",ar:"هي مديرة منذ ست سنوات.",a:["for"]},
+   {en:"I have worked here ___ 2018.",ar:"أعمل هنا منذ 2018.",a:["since"],why:"2018 بداية (نقطة زمنية) ← since."},
+   {en:"She has been a manager ___ six years.",ar:"هي مديرة منذ ست سنوات.",a:["for"],why:"six years مدة ← for."},
    {en:"I am responsible ___ the new project.",ar:"أنا مسؤول عن المشروع الجديد.",a:["for"]},
-   {en:"I look forward to ___ with you. (work)",ar:"أتطلع للعمل معك.",a:["working"]},
+   {en:"I look forward to ___ with you. (work)",ar:"أتطلع للعمل معك.",a:["working"],why:"look forward to + ing."},
    {en:"Before this job, I ___ in a bank. (work)",ar:"قبل هذه الوظيفة عملت في بنك.",a:["worked","was working"]},
-   {en:"Have you ever ___ to London? (be)",ar:"هل سبق أن زرت لندن؟",a:["been"]},
+   {en:"Have you ever ___ to London? (be)",ar:"هل سبق أن زرت لندن؟",a:["been"],why:"Have you ever + التصريف الثالث، و be ← been."},
    {en:"Let me ___ myself. (introduce)",ar:"دعني أعرّف بنفسي.",a:["introduce"]}
   ]},
   {type:"build",lvl:[8,9,10],skill:"T",items:[
@@ -654,8 +660,8 @@ function homeView(L){
 function countQ(L){return buildQueue(L).reduce((a,i)=>a+i.pts,0)}
 
 /* ===== المحرّك ===== */
-const COL={flash:'#5b3cc4',abc:'#2f6fd6',listen:'#00838f',letterlisten:'#00838f',meaning:'#c2410c',casematch:'#2f6fd6',starts:'#7b4ce0',match:'#c2255c',truefalse:'#15803d',spell:'#b45309',build:'#a21caf',chat:'#0f766e',vowels:'#1d4ed8',readpic:'#7e22ce',name:'#a16207',read:'#155e75',cloze:'#9a3412',speak:'#d9480f',write:'#0369a1',pair:'#be123c',story:'#4d7c0f',break:'#5b3cc4'};
-const TTL={flash:'بطاقات الكلمات',abc:'الحروف',listen:'اسمع{|ي} واختر{|ي} الصورة',letterlisten:'اسمع{|ي} الحرف {واختره|واختاريه}',meaning:'وش معنى الكلمة؟',casematch:'وصّل{|ي} الحرف الكبير بالصغير',starts:'بأي حرف تبدأ الكلمة؟',match:'وصّل{|ي} الكلمة بصورتها',truefalse:'صح أو خطأ؟',spell:'رتّب{|ي} الحروف',build:'رتّب{|ي} الجملة',chat:'محادثة مع هوهو',vowels:'الحروف المتحركة',readpic:'اقرأ{|ي} واختر{|ي} الصورة',name:'اكتب{|ي} اسمك بالإنجليزي',speak:'{قل|قولي} الكلمة',write:'اسمع{|ي} {واكتب|واكتبي}',pair:'{انتبه|انتبهي} للصوت!',story:'قصة قصيرة',break:'استراحة',read:'{اقرأ|اقرئي} {وجاوب|وجاوبي}',cloze:'{أكمل|أكملي} الجملة'};
+const COL={flash:'#5b3cc4',abc:'#2f6fd6',listen:'#00838f',letterlisten:'#00838f',meaning:'#c2410c',casematch:'#2f6fd6',starts:'#7b4ce0',match:'#c2255c',truefalse:'#15803d',spell:'#b45309',build:'#a21caf',chat:'#0f766e',vowels:'#1d4ed8',readpic:'#7e22ce',name:'#a16207',read:'#155e75',cloze:'#9a3412',speak:'#d9480f',write:'#0369a1',pair:'#be123c',story:'#4d7c0f',break:'#5b3cc4',rule:'#b45309'};
+const TTL={rule:'القاعدة',flash:'بطاقات الكلمات',abc:'الحروف',listen:'اسمع{|ي} واختر{|ي} الصورة',letterlisten:'اسمع{|ي} الحرف {واختره|واختاريه}',meaning:'وش معنى الكلمة؟',casematch:'وصّل{|ي} الحرف الكبير بالصغير',starts:'بأي حرف تبدأ الكلمة؟',match:'وصّل{|ي} الكلمة بصورتها',truefalse:'صح أو خطأ؟',spell:'رتّب{|ي} الحروف',build:'رتّب{|ي} الجملة',chat:'محادثة مع هوهو',vowels:'الحروف المتحركة',readpic:'اقرأ{|ي} واختر{|ي} الصورة',name:'اكتب{|ي} اسمك بالإنجليزي',speak:'{قل|قولي} الكلمة',write:'اسمع{|ي} {واكتب|واكتبي}',pair:'{انتبه|انتبهي} للصوت!',story:'قصة قصيرة',break:'استراحة',read:'{اقرأ|اقرئي} {وجاوب|وجاوبي}',cloze:'{أكمل|أكملي} الجملة'};
 const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const VOW={a:['cat','🐱'],e:['bed','🛏️'],i:['pin','📌'],o:['dog','🐶'],u:['cup','☕']};
 const ltr=w=>(w.letter||w.en[0]).toUpperCase();
@@ -676,7 +682,7 @@ function expand(st,L){
   case'letterlisten':{const Ls=letters(st,W);return cyc(Ls,n||6).map(Lr=>({k,L:Lr,opts:shuf([Lr,...shuf((Ls.length>=4?Ls:AB).filter(x=>x!==Lr)).slice(0,3)]),pts:1}))}
   case'casematch':{const Ls=letters(st,W);const r=[];for(let i=0;i<(n||1);i++){const s=shuf(Ls).slice(0,5);r.push({k,list:s,pts:s.length})}return r}
   case'match':{const r=[];const src=cyc(W,(n||2)*4);for(let i=0;i<(n||2);i++){const s=[...new Map(src.slice(i*4,i*4+4).map(w=>[w.en,w])).values()];r.push({k,list:s,pts:s.length})}return r}
-  case'truefalse':if(st.items)return st.items.map(x=>({k,w:{en:x.en,pic:x.pic},shown:x.en,ok:!!x.ok,custom:1,pts:1}));return cyc(W,n||6).map(w=>{const ok=Math.random()<.5;const o=ok?w:(shuf(W.length>1?W:ALL()).find(x=>x.en!==w.en)||w);return{k,w,shown:o.en,ok:o.en===w.en,pts:1}});
+  case'truefalse':if(st.items)return st.items.map(x=>({k,w:{en:x.en,pic:x.pic},shown:x.en,ok:!!x.ok,custom:1,why:x.why,pts:1}));return cyc(W,n||6).map(w=>{const ok=Math.random()<.5;const o=ok?w:(shuf(W.length>1?W:ALL()).find(x=>x.en!==w.en)||w);return{k,w,shown:o.en,ok:o.en===w.en,pts:1}});
   case'spell':{const S=W.filter(w=>/^[a-z]{2,8}$/i.test(w.en));return cyc(S.length?S:W,n||4).map(w=>({k,w,firstOnly:!!st.firstOnly,pts:1}))}
   case'build':return(st.items||[]).slice(0,n||99).map(s=>({k,s,pts:1}));
   case'chat':return(st.items||[]).slice(0,n||99).map(c=>({k,c,pts:1}));
@@ -686,6 +692,7 @@ function expand(st,L){
   case'pair':return cyc(st.pairs||[],n||4).map(pr=>{const t=pr[Math.random()<.5?0:1];return{k,t,opts:shuf(pr),pts:1}});
   case'story':return[{k,pages:st.pages||[],pts:0}];
   case'break':return[{k,pts:0}];
+  case'rule':return[{k,pts:0}];
   case'read':return(st.items||[]).slice(0,n||99).map(q=>({k,p:st.passage||{},q,pts:1}));
   case'cloze':return(st.items||[]).slice(0,n||99).map(c=>({k,c,pts:1}));
  }
@@ -734,18 +741,21 @@ function show(){
  <div class="coach"><svg id="co" aria-hidden="true"><use href="#owl"/></svg><div class="bubble" id="ob">${it.first&&st.tip?'💡 '+H(st.tip):H(HINT[it.k]||'')}</div></div><div id="qb"></div>`;
  R[it.k](it,$('#qb'));
 }
-const HINT={flash:'{اسمع|اسمعي} {وردّد|وردّدي} معي!',abc:'{شوف|شوفي} شكل الحرف {واسمع|واسمعي} صوته.',vowels:'هذه الحروف المتحركة، صوتها قصير.',listen:'{اضغط|اضغطي} 🔊 لو {تبي|تبين} {تسمعها|تسمعيها} مرة ثانية.',readpic:'{اقرأ|اقرئي} الكلمة {واختر|واختاري} صورتها.',meaning:'وش معناها بالعربي؟',letterlisten:'أي حرف {سمعت|سمعتِ}؟',casematch:'{اختر|اختاري} حرف من اليمين ثم شبيهه من اليسار.',starts:'{اسمع|اسمعي} أول صوت في الكلمة.',match:'{اضغط|اضغطي} على صورة ثم على كلمتها.',truefalse:'هل الكلمة تناسب الصورة؟',spell:'{اضغط|اضغطي} الحروف بالترتيب.',build:'{اضغط|اضغطي} الكلمات بالترتيب الصحيح.',chat:'هوهو {يكلّمك|يكلّمك}، {اختر|اختاري} الرد المناسب.',name:'الحروف الإنجليزية فقط.',speak:'{اسمع|اسمعي} أولًا، بعدين {قلها|قوليها} بصوت واضح.',write:'{اكتب|اكتبي} الكلمة اللي {تسمعها|تسمعينها}.',pair:'الكلمتين متشابهتين، {اسمع|اسمعي} زين.',story:'{اضغط|اضغطي} على أي كلمة {عشان تسمعها|عشان تسمعينها}.',break:'',read:'{اقرأ|اقرئي} الفقرة ثم {اختر|اختاري} الجواب.',cloze:'{اكتب|اكتبي} الكلمة الناقصة بالشكل الصحيح.'};
+const HINT={rule:'{اقرأ|اقرئي} القاعدة {واسمع|واسمعي} الأمثلة قبل التمرين.',flash:'{اسمع|اسمعي} {وردّد|وردّدي} معي!',abc:'{شوف|شوفي} شكل الحرف {واسمع|واسمعي} صوته.',vowels:'هذه الحروف المتحركة، صوتها قصير.',listen:'{اضغط|اضغطي} 🔊 لو {تبي|تبين} {تسمعها|تسمعيها} مرة ثانية.',readpic:'{اقرأ|اقرئي} الكلمة {واختر|واختاري} صورتها.',meaning:'وش معناها بالعربي؟',letterlisten:'أي حرف {سمعت|سمعتِ}؟',casematch:'{اختر|اختاري} حرف من اليمين ثم شبيهه من اليسار.',starts:'{اسمع|اسمعي} أول صوت في الكلمة.',match:'{اضغط|اضغطي} على صورة ثم على كلمتها.',truefalse:'هل الكلمة تناسب الصورة؟',spell:'{اضغط|اضغطي} الحروف بالترتيب.',build:'{اضغط|اضغطي} الكلمات بالترتيب الصحيح.',chat:'هوهو {يكلّمك|يكلّمك}، {اختر|اختاري} الرد المناسب.',name:'الحروف الإنجليزية فقط.',speak:'{اسمع|اسمعي} أولًا، بعدين {قلها|قوليها} بصوت واضح.',write:'{اكتب|اكتبي} الكلمة اللي {تسمعها|تسمعينها}.',pair:'الكلمتين متشابهتين، {اسمع|اسمعي} زين.',story:'{اضغط|اضغطي} على أي كلمة {عشان تسمعها|عشان تسمعينها}.',break:'',read:'{اقرأ|اقرئي} الفقرة ثم {اختر|اختاري} الجواب.',cloze:'{اكتب|اكتبي} الكلمة الناقصة بالشكل الصحيح.'};
+const whyOf=it=>it&&(it.why||(it.c&&it.c.why)||(it.q&&it.q.why)||(it.s&&it.s.why));
+function showWhy(w,btn){const q=$('#qb');if(!q)return;let b=$('#why');if(!b){b=document.createElement('div');b.id='why';b.className='card';b.style.cssText='margin-top:12px;border:2px solid var(--sun);background:#fff8e1;color:#3b2a00';q.appendChild(b)}b.innerHTML='<p style="margin:0 0 8px;font-weight:700">💡 القاعدة</p><p style="margin:0;line-height:1.9">'+H(w).replace(/\n/g,'<br>')+'</p>'+(btn?'<button class="btn sun" id="wn" style="width:100%;margin-top:12px">فهمت ✓ التالي</button>':'');if(btn){$('#wn').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}next()};b.scrollIntoView({behavior:'smooth',block:'center'})}}
+function nx(ms){const it=S.q[S.i],i0=S.i;let n=0;setTimeout(function w(){if(S.i!==i0||VIEW!=='lesson')return;const wy=whyOf(it);if(wy&&!S.L.placement){showWhy(wy,true);return}try{if(speechSynthesis.speaking&&++n<40)return setTimeout(w,250)}catch(e){}next()},ms)}
 function next(){const cur=S.q[S.i];S.i++;
  if(cur&&S.L.placement){const sec=cur.st.sec,nx=S.q[S.i];if(!nx||nx.st.sec!==sec){const p=(S.sec[sec]||0)/(S.secT[sec]||1);S.res=S.res||{};S.res[sec]=Math.round(100*p);if(p<.7){S.stop=sec;S.i=S.q.length}}}
  if(cur&&cur.st.count>=5&&S.run>=4&&(CUR.lv||0)>=4&&!S.L.placement){let sk=0;while(S.q[S.i]&&S.q[S.i].st===cur.st){S.correct+=S.q[S.i].pts;if(S.sk[skOf(S.q[S.i])])S.sk[skOf(S.q[S.i])].c+=S.q[S.i].pts;sk++;S.i++}if(sk)toast(G('{متقن|متقنة}! تخطّينا '+sk+' أسئلة ⚡'))}
  show();scrollTo(0,0)}
 function good(it,el,key){if(!it.bad){S.run++;if(key)S.ok.add(key);if(it.key)S.ok.add(it.key);if(S.sk&&S.sk[skOf(it)])S.sk[skOf(it)].c++;if(it.st.sec)S.sec[it.st.sec]=(S.sec[it.st.sec]||0)+1;S.correct++;S.score+=10;LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head()}tone('ok');confetti(el,26);owl(praise(),1)}
-function bad(it,el,key){it.bad=true;S.run=0;if(it.key)S.missed.add(it.key);if(S.L.placement){if(it.done)return;it.done=true;owl(G('تمام، نكمل 👍'));const c=document.querySelector('#qb [data-c]');if(c)c.classList.add('ok');setTimeout(next,900);return}S.missed.add(key);tone('bad');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}owl(G('قريب! حاول{|ي} مرة ثانية 🙂'))}
+function bad(it,el,key){it.bad=true;S.run=0;if(it.key)S.missed.add(it.key);if(S.L.placement){if(it.done)return;it.done=true;owl(G('تمام، نكمل 👍'));const c=document.querySelector('#qb [data-c]');if(c)c.classList.add('ok');nx(900);return}S.missed.add(key);tone('bad');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}owl(G('قريب! حاول{|ي} مرة ثانية 🙂'));const wy=whyOf(it);if(wy)showWhy(wy,false)}
 function mcq(it,el,opts,right,label,cls,key,onRight){
  const box=document.createElement('div');box.className='opts '+(cls||'');
  box.innerHTML=opts.map((o,i)=>`<button class="opt ${cls||''}" data-i="${i}"${right(o)?' data-c="1"':''}>${label(o)}</button>`).join('');
  el.appendChild(box);
- box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.done)return;const o=opts[+b.dataset.i];if(right(o)){it.done=true;b.classList.add('ok');good(it,b,key);if(onRight)onRight();setTimeout(next,1100)}else{b.classList.add('no');b.disabled=true;bad(it,b,key)}});
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.done)return;const o=opts[+b.dataset.i];if(right(o)){it.done=true;b.classList.add('ok');good(it,b,key);if(onRight)onRight();nx(1100)}else{b.classList.add('no');b.disabled=true;bad(it,b,key)}});
 }
 const spk=(t,sm)=>`<div class="say" style="gap:12px;align-items:center"><button class="spk${sm?' sm':''}" data-say="${esc(t)}" aria-label="استمع">🔊</button><button class="spk sm" data-slow="${esc(t)}" aria-label="استمع ببطء" style="background:var(--sun);color:#2a1d00">🐢</button></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say);const sl=e.target.closest('[data-slow]');if(sl)say(sl.dataset.slow,.45)});
@@ -758,13 +768,13 @@ R.meaning=(it,el)=>{el.innerHTML=`<div class="card">${it.st.noPic||!it.w.pic?'':
 R.letterlisten=(it,el)=>{el.innerHTML=`<div class="card" style="padding:14px">${spk(it.L+'.')}</div>`;say(it.L+'.');mcq(it,el,it.opts,o=>o===it.L,o=>o+o.toLowerCase(),'lt','letter '+it.L)};
 R.starts=(it,el)=>{el.innerHTML=`<div class="card"><div class="pic">${esc(it.w.pic)}</div><div class="en" dir="ltr" style="font-size:30px">_${esc(it.w.en.slice(1))}</div>${spk(it.w.en,1)}</div>`;say(it.w.en);mcq(it,el,it.opts,o=>o===ltr(it.w),o=>o,'lt',it.w.en,()=>{})};
 R.truefalse=(it,el)=>{el.innerHTML=`<div class="card"><div class="pic">${esc(it.w.pic)}</div><div class="prompt" dir="ltr">${esc(it.shown)}</div>${spk(it.shown,1)}</div><div class="tf"><button class="opt" data-v="1"${it.ok?' data-c="1"':''}>✓ صح</button><button class="opt" data-v="0"${!it.ok?' data-c="1"':''}>✗ خطأ</button></div>`;say(it.shown);
- el.querySelectorAll('.tf .opt').forEach(b=>b.onclick=()=>{if(it.done)return;if((b.dataset.v==='1')===it.ok){it.done=true;b.classList.add('ok');good(it,b);if(!it.ok&&!it.custom)owl(G('صح! هذه '+it.w.en+' 👍'),1);setTimeout(next,1300)}else{b.classList.add('no');b.disabled=true;bad(it,b,it.w.en)}})};
+ el.querySelectorAll('.tf .opt').forEach(b=>b.onclick=()=>{if(it.done)return;if((b.dataset.v==='1')===it.ok){it.done=true;b.classList.add('ok');good(it,b);if(!it.ok&&!it.custom)owl(G('صح! هذه '+it.w.en+' 👍'),1);nx(1300)}else{b.classList.add('no');b.disabled=true;bad(it,b,it.w.en)}})};
 function pairs(it,el,left,right,keyL,keyR,lab,cls){
  const L=shuf(it.list),Rr=shuf(it.list);let sel=null,left_n=it.list.length;const wrong=new Set();
  el.innerHTML=`<div class="pairs"><div class="col" id="pl">${L.map(x=>`<button class="opt ${cls[0]}" data-k="${esc(keyL(x))}">${left(x)}</button>`).join('')}</div><div class="col" id="pr">${Rr.map(x=>`<button class="opt ${cls[1]}" data-k="${esc(keyL(x))}">${right(x)}</button>`).join('')}</div></div>`;
  el.querySelectorAll('#pl .opt').forEach(b=>b.onclick=()=>{el.querySelectorAll('#pl .opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;const x=it.list.find(v=>keyL(v)===b.dataset.k);if(x&&keyR)say(keyR(x))});
  el.querySelectorAll('#pr .opt').forEach(b=>b.onclick=()=>{if(!sel){owl(G('{اختر|اختاري} من العمود الأيمن أولًا 👉'));return}
-  if(b.dataset.k===sel.dataset.k){const k=b.dataset.k;if(!wrong.has(k)){S.correct++;S.score+=10;S.ok.add(lab(k));if(S.sk[skOf(it)])S.sk[skOf(it)].c++;if(it.st.sec)S.sec[it.st.sec]=(S.sec[it.st.sec]||0)+1;LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head()}tone('ok');confetti(b,14);owl(praise(),1);sel.classList.add('gone');b.classList.add('gone');sel=null;if(--left_n===0)setTimeout(next,800)}
+  if(b.dataset.k===sel.dataset.k){const k=b.dataset.k;if(!wrong.has(k)){S.correct++;S.score+=10;S.ok.add(lab(k));if(S.sk[skOf(it)])S.sk[skOf(it)].c++;if(it.st.sec)S.sec[it.st.sec]=(S.sec[it.st.sec]||0)+1;LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head()}tone('ok');confetti(b,14);owl(praise(),1);sel.classList.add('gone');b.classList.add('gone');sel=null;if(--left_n===0)nx(800)}
   else{wrong.add(sel.dataset.k);S.missed.add(lab(sel.dataset.k));tone('bad');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');owl(G('قريب! حاول{|ي} مرة ثانية 🙂'))}})}
 R.match=(it,el)=>pairs(it,el,x=>esc(x.pic),x=>`<span dir="ltr">${esc(x.en)}</span>`,x=>x.en,x=>x.en,k=>k,['pic','txt']);
 R.casematch=(it,el)=>pairs(it,el,x=>x,x=>x.toLowerCase(),x=>x,x=>x+'.',k=>'letter '+k,['lt','lt']);
@@ -777,7 +787,7 @@ function tiles(it,el,parts,answer,opt){
   el.querySelectorAll('.tiles .tile').forEach(b=>b.onclick=()=>{tone('tap');placed.push(+b.dataset.i);if(!W)say(parts[+b.dataset.i]);draw();check()});
   el.querySelectorAll('.slots .tile').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(opt.lock&&j<opt.lock)return;placed.splice(j,1);draw()})};
  const check=()=>{if(placed.length<answer.length)return;const got=placed.map(i=>parts[i]);
-  if(got.join(' ').toLowerCase()===answer.join(' ').toLowerCase()){it.done=true;good(it,el.querySelector('.slots'),opt.key);opt.ok&&opt.ok();el.querySelector('.tiles').innerHTML='';setTimeout(next,1500)}
+  if(got.join(' ').toLowerCase()===answer.join(' ').toLowerCase()){it.done=true;good(it,el.querySelector('.slots'),opt.key);opt.ok&&opt.ok();el.querySelector('.tiles').innerHTML='';nx(1500)}
   else{tries++;bad(it,el.querySelector('.slots'),opt.key);setTimeout(()=>{if(it.done)return;placed=[];if(opt.hintAfter&&tries>=opt.hintAfter){const i0=parts.findIndex(p=>p===answer[0]);placed=[i0];opt.lock=1;owl(G('تلميح: أول كلمة هي «'+answer[0]+'» 💡'))}draw()},650)}};
  el.insertAdjacentHTML('beforeend','<div class="slots" aria-label="الإجابة"></div><div class="tiles"></div>');draw();
 }
@@ -792,7 +802,7 @@ R.chat=(it,el)=>{const c=it.c;el.innerHTML=`<div class="chat"><div class="msg"><
 R.name=(it,el)=>{el.innerHTML=`<div class="card"><div class="pic" style="font-size:60px">🏷️</div><p style="margin:0 0 10px">${H('{اكتب|اكتبي} اسمك بالحروف الإنجليزية')}</p><input class="inp" id="ni" dir="ltr" autocomplete="off" autocapitalize="words" spellcheck="false" maxlength="20" value="${esc(CUR.nameEn||'')}" placeholder="Name"><p class="muted" id="ne"></p><button class="btn sun" id="nb" style="width:100%">تم ✓</button></div>`;
  $('#nb').onclick=()=>{const v=$('#ni').value.trim().replace(/\s+/g,' ');if(!/^[A-Za-z][A-Za-z' -]{1,19}$/.test(v)){$('#ne').textContent=G('استخدم{|ي} الحروف الإنجليزية فقط، مثل Sara');bad(it,$('#ni'),'name');return}
   const nm=v.replace(/\b[a-z]/g,c=>c.toUpperCase());CUR.nameEn=nm;const loc=LS.get('kid.'+CUR.id,{})||{};LS.set('kid.'+CUR.id,{...kidById(CUR.id),...loc,nameEn:nm});
-  it.done=true;good(it,$('#nb'));say('Hello, '+nm+'!');owl('Hello, '+nm+'! 👋',1);setTimeout(next,1500)}};
+  it.done=true;good(it,$('#nb'));say('Hello, '+nm+'!');owl('Hello, '+nm+'! 👋',1);nx(1500)}};
 
 let DICT=null,onHeard=null;
 const SRC=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -812,7 +822,7 @@ const match=(want,text)=>{const got=norm(String(text||'').replace(/\b(\d{1,2})\b
 function bonus(n){LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+n);S.score+=n;head()}
 R.speak=(it,el)=>{const t=G(it.t);el.innerHTML=`<div class="card">${it.pic?`<div class="pic" style="font-size:64px">${esc(it.pic)}</div>`:''}<div class="prompt" dir="ltr">${esc(t)}</div>${it.ar?`<div class="ar">${H(it.ar)}</div>`:''}${spk(t,1)}</div>
  <div style="text-align:center;margin-top:16px">${DICT?`<button class="mic" id="mic" aria-label="سجّل صوتك">🎤</button><p class="heard" id="hd"></p><p class="muted" id="hm">${H('{اضغط|اضغطي} المايك {وقل|وقولي}: ')}<bdi dir="ltr">${esc(t)}</bdi></p><button class="who" id="sk" style="color:var(--mut)">تخطّي</button>`:`<p style="margin:0 0 8px">${H('🎤 {اضغط|اضغطي} على المربع، بعدين زر المايك في الكيبورد {وقل|وقولي} الكلام بالإنجليزي')}</p><input class="inp" id="vt" dir="ltr" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="🎤 …"><p class="heard" id="hd"></p><button class="btn sun" id="vc" style="width:100%">تحقّق ✓</button><p style="margin:8px 0 0"><button class="who" id="sk" style="color:var(--mut)" hidden>تخطّي</button></p><details class="muted" style="text-align:start;font-size:15px"><summary>المايك يكتب عربي أو ما يطلع؟</summary><p>${H('في الكيبورد {غيّر|غيّري} اللغة إلى English (زر 🌐 أو {اسحب|اسحبي} زر المسافة)، بعدين {اضغط|اضغطي} المايك 🎤. الأفضل يكون الكيبورد Gboard من Google.')}</p></details>`}</div>`;
- say(t);let tries=0;const win=()=>{if(it.done)return;it.done=true;onHeard=null;try{DICT&&DICT.stop().catch(()=>{})}catch(e){}good(it,$('#vc')||$('#mic')||el,t);setTimeout(next,1200)};
+ say(t);let tries=0;const win=()=>{if(it.done)return;it.done=true;onHeard=null;try{DICT&&DICT.stop().catch(()=>{})}catch(e){}good(it,$('#vc')||$('#mic')||el,t);nx(1200)};
  if(!DICT){const want=norm(t),vt=$('#vt');const chk=fin=>{if(it.done)return;const got=norm(vt.value);const hit=match(want,vt.value).filter(Boolean).length;const need=want.length<=2?want.length:Math.ceil(want.length*.75);if(got.length&&hit>=need){win();return}if(fin&&got.length){tries++;bad(it,vt,t);$('#hd').textContent=G('ما طابقت، {اسمعها|اسمعيها} {وقلها|وقوليها} مرة ثانية 🙂');vt.value='';if(tries>=2)say(t,.7);if(tries>=3)$('#sk').hidden=false}};vt.oninput=()=>chk(false);$('#vc').onclick=()=>chk(true);vt.onkeydown=e=>{if(e.key==='Enter')chk(true)};$('#sk').onclick=()=>{if(!it.bad){it.bad=true;S.missed.add(t)}next()};return}
  const want=norm(t);
  const showFb=ok=>{const hd=$('#hd');if(hd)hd.innerHTML=t.split(/\s+/).map(w=>{const k=norm(w)[0];const i=k?want.indexOf(k):-1;return`<span style="color:${i<0||ok[i]?'var(--ok)':'var(--bad)'};font-weight:600">${esc(w)}</span>`}).join(' ')};
@@ -820,7 +830,7 @@ R.speak=(it,el)=>{const t=G(it.t);el.innerHTML=`<div class="card">${it.pic?`<div
  $('#mic').onclick=()=>{try{DICT.start().catch(e=>{if(e&&e.code==='not_granted'){DICT=null;R.speak(it,el)}})}catch(e){}};
  $('#sk').onclick=()=>{onHeard=null;try{DICT.stop().catch(()=>{})}catch(e){}if(!it.bad){it.bad=true;S.missed.add(t)}next()}};
 R.write=(it,el)=>{const w=it.w.en.toLowerCase();let tries=0;el.innerHTML=`<div class="card"><div class="pic">${esc(it.w.pic)}</div>${spk(it.w.en,1)}<p class="muted" dir="ltr" id="wh">${w.split('').map(()=>'_').join(' ')}</p><input class="inp" id="wi" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12"><p><button class="btn sun" id="wb" style="width:100%">تحقّق ✓</button></p></div>`;say(it.w.en);
- const chk=()=>{if(it.done)return;const v=$('#wi').value.trim().toLowerCase();if(!v)return;if(v===w){it.done=true;good(it,$('#wb'),it.w.en);say(it.w.en);setTimeout(next,1200)}else{tries++;bad(it,$('#wi'),it.w.en);$('#wh').textContent=tries>=2?w.split('').join(' '):w[0]+' '+w.slice(1).split('').map(()=>'_').join(' ');$('#wi').value='';say(it.w.en,.65)}};
+ const chk=()=>{if(it.done)return;const v=$('#wi').value.trim().toLowerCase();if(!v)return;if(v===w){it.done=true;good(it,$('#wb'),it.w.en);say(it.w.en);nx(1200)}else{tries++;bad(it,$('#wi'),it.w.en);$('#wh').textContent=tries>=2?w.split('').join(' '):w[0]+' '+w.slice(1).split('').map(()=>'_').join(' ');$('#wi').value='';say(it.w.en,.65)}};
  $('#wb').onclick=chk;$('#wi').onkeydown=e=>{if(e.key==='Enter')chk()}};
 R.pair=(it,el)=>{el.innerHTML=`<div class="card" style="padding:14px">${spk(it.t)}<p class="muted" style="margin:0">${H('أي كلمة {سمعت|سمعتِ}؟')}</p></div>`;say(it.t);mcq(it,el,it.opts,o=>o===it.t,o=>esc(o),'lt',[...it.opts].sort().join('/'))};
 R.story=(it,el)=>{let i=0;const P=it.pages;if(!P.length)return next();const draw=()=>{const pg=P[i],t=G(pg.en);el.innerHTML=`<div class="card"><div class="pic">${esc(pg.pic||'')}</div><p class="story">${t.split(/\s+/).map(w=>`<button data-say="${esc(w.replace(/[^A-Za-z']/g,''))}">${esc(w)}</button>`).join(' ')}</p><details><summary class="muted">المعنى بالعربي</summary><p>${H(pg.ar||'')}</p></details><div class="say"><button class="btn" id="rd">🔊 ${H('{اقرأ|اقرئي} معي')}</button></div></div><div class="dots">${P.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><div class="nav"><button class="btn ghost" id="pv" ${i?'':'disabled'}>السابق</button><button class="btn" id="nx">${i<P.length-1?'التالي':'خلصت القصة ✓'}</button></div>`;$('#rd').onclick=()=>say(t,.72);$('#pv').onclick=()=>{i--;draw()};$('#nx').onclick=()=>{if(i<P.length-1){i++;draw()}else next()}};draw()};
@@ -828,8 +838,9 @@ R.read=(it,el)=>{const t=G(it.p.en||'');el.innerHTML=`<div class="card" style="t
  const opts=shuf(it.q.opts.map((x,i)=>({t:G(x),ok:i===it.q.a})));mcq(it,el,opts,o=>o.ok,o=>`<span dir="ltr">${esc(o.t)}</span>`,'one txt',G(it.q.q))};
 R.cloze=(it,el)=>{const c=it.c,en=G(c.en);let tries=0;const [a,b]=en.split('___');el.innerHTML=`<div class="card"><p class="prompt" dir="ltr" style="font-size:24px">${esc(a)}<span style="display:inline-block;min-width:80px;border-bottom:3px solid var(--c)">&nbsp;</span>${esc(b||'')}</p>${c.ar?`<p class="ar" style="font-size:17px">${H(c.ar)}</p>`:''}<input class="inp" id="ci" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="30"><p class="muted" id="ch"></p><button class="btn sun" id="cb2" style="width:100%">تحقّق ✓</button></div>`;
  const norm2=x=>String(x).toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').trim();
- const chk=()=>{if(it.done)return;const v=norm2($('#ci').value);if(!v)return;if(c.a.map(norm2).includes(v)){it.done=true;good(it,$('#cb2'),c.en);say(en.replace('___',c.a[0]));setTimeout(next,1300)}else{tries++;bad(it,$('#ci'),c.en);if(tries>=2)$('#ch').textContent='الجواب: '+c.a[0];$('#ci').value=''}};
+ const chk=()=>{if(it.done)return;const v=norm2($('#ci').value);if(!v)return;if(c.a.map(norm2).includes(v)){it.done=true;good(it,$('#cb2'),c.en);say(en.replace('___',c.a[0]));nx(1300)}else{tries++;bad(it,$('#ci'),c.en);if(tries>=2)$('#ch').textContent='الجواب: '+c.a[0];$('#ci').value=''}};
  $('#cb2').onclick=chk;$('#ci').onkeydown=e=>{if(e.key==='Enter')chk()}};
+R.rule=(it,el)=>{const r=it.st;el.innerHTML=`<div class="card" style="text-align:right"><div class="pic">📘</div><p style="line-height:2;font-size:17px">${H(r.ar||'').replace(/\n/g,'<br>')}</p>${(r.ex||[]).map(x=>`<div style="display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:10px 0"><button class="spk sm" data-say="${esc(G(x.en))}" aria-label="استمع">🔊</button><div style="flex:1"><div dir="ltr" style="font-size:19px;font-weight:700;text-align:left">${H(x.en)}</div><div class="muted" style="font-size:15px">${H(x.ar||'')}</div></div></div>`).join('')}<button class="btn sun" id="nx" style="width:100%;margin-top:10px">فهمت ✓ نبدأ التمرين</button></div>`;$('#nx').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}next()}};
 R.break=(it,el)=>{owl(G('{أنهيت|أنهيتِ} الجزء الأول! 🎉'),1);el.innerHTML=`<div class="card"><div class="pic">🧘</div><h2 style="margin:6px 0">${H('استراحة 20 ثانية')}</h2><p>${H('{قوم|قومي} {وتمدّد|وتمدّدي}، {اشرب|اشربي} موية، {وارجع|وارجعي} للجزء الثاني: قراءة وكتابة ومحادثة.')}</p><button class="btn sun" id="nx" style="width:100%">يلا الجزء الثاني ▶</button></div>`;tone('end');$('#nx').onclick=next};
 
 /* ===== النهاية والحفظ ===== */
