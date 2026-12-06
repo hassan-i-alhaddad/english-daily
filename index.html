@@ -400,6 +400,8 @@ const PRELV={"child1":6,"child2":8};
 const PAGE_URL="https://hassan-i-alhaddad.github.io/english-daily/";
 const APP=/github\.io$/.test(location.hostname);
 const DASH_URL="https://claude.ai/artifact/KuAGBtti7fLYNDg633cY4X";
+const SHEET_URL="/*SHEET*/";
+const SHEET_KEY="pk_c8f736bf8da25303";
 const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout',message:'انتهت المهلة'}),ms||12000))]);
 
 /* ===== أدوات ===== */
@@ -679,6 +681,10 @@ R.break=(it,el)=>{owl(G('{أنهيت|أنهيتِ} الجزء الأول! 🎉')
 /* ===== النهاية والحفظ ===== */
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
+async function postSheet(rec){if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))return false;try{const r=await TO(fetch(SHEET_URL,{method:'POST',body:JSON.stringify({k:SHEET_KEY,rec})}),15000);const j=await r.json();return !!(j&&j.ok)}catch(e){return false}}
+async function sendSheet(rec){const ok=await postSheet(rec);if(!ok){const ob=LS.get('outbox',[]);if(!ob.find(x=>x.id===rec.id))ob.push(rec);LS.set('outbox',ob.slice(-20))}return ok}
+async function flushOutbox(){const ob=LS.get('outbox',[]);if(!ob.length)return;const left=[];for(const r of ob){if(!(await postSheet(r)))left.push(r)}LS.set('outbox',left)}
+if(APP)setTimeout(flushOutbox,3000);
 async function saveDb(rec){return TO(saveDb0(rec),10000).catch(()=>false)}
 async function saveDb0(rec){const db=await DBP,u=await UP;if(!db||!u)return false;try{const uid=await u.id();if(!uid)return false;const ref=db.doc('results/'+uid);const s=await ref.get();if(s.exists)await ref.update({attempts:{[rec.id]:rec}});else await ref.set({attempts:{[rec.id]:rec}});return true}catch(e){return false}}
 async function finish(){
@@ -716,9 +722,9 @@ async function finish(){
  <div class="nav"><button class="btn ghost" id="again">أعد الدرس</button><a class="btn" href="#" id="home" style="display:grid;place-items:center;text-decoration:none">الرئيسية</a></div></div>`;
  $('#again').onclick=()=>start(L);
  }
- const ok=await saveDb(rec);
+ const ok=(await saveDb(rec))||(APP&&await sendSheet(rec));
  const sv=$('#sv');if(!sv)return;
- if(ok){sv.innerHTML=`<p style="margin:0">✅ ${H('تم حفظ نتيجتك، وأهلك يقدرون يشوفونها.')}</p>`}
+ if(ok){sv.innerHTML=`<p style="margin:0">✅ ${H('وصلت نتيجتك لأهلك تلقائيًا 📨')}</p>`}
  else{const code='EN1.'+b64e({c:rec.child,n:rec.name,g:rec.g,e:rec.nameEn,l:rec.lesson,s:rec.score,k:rec.correct,t:rec.total,p:rec.pct,d:rec.secs,m:rec.missed,a:rec.at,y:rec.day,v:rec.level,x:rec.skills||null,r:rec.grade||'',z:rec.live,w:(rec.weak||[]).slice(0,6),f:rec.flag||''});
   sv.innerHTML=`<h3>📨 ${H('{أرسل|أرسلي} هذا الرمز لأهلك')}</h3><div class="code" id="cd"></div><a class="btn" id="wa" style="display:grid;place-items:center;text-decoration:none;background:#1f9d55;box-shadow:0 4px 0 #157a40;margin-bottom:10px" target="_blank" rel="noopener">${H('{أرسله|أرسليه} واتساب')} 💬</a><button class="btn sun" id="cp" style="width:100%">انسخ الرمز</button>`;$('#cd').textContent=code;$('#wa').href='https://wa.me/?text='+encodeURIComponent('نتيجة '+first(CUR.name)+' - '+(L.placement?'تقييم المستوى':'الدرس '+L.n)+'\n'+code);$('#cp').onclick=()=>copy(code)}
 }
