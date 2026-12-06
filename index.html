@@ -489,11 +489,11 @@ function homeView(L){
  const dm=doneMap();
  const others=LESSONS.slice().reverse();
  app.innerHTML=`<div class="hero"><svg aria-hidden="true" id="howl"><use href="#owl"/></svg><div class="bubble"><bdi dir="ltr">${esc(L.hello||'Hello!')}</bdi> يا ${esc(first(CUR.name))}! ${dm[L.n]!=null?H('{أنهيت|أنهيتِ} هذا الدرس، {تقدر|تقدرين} {تعيده|تعيدينه} وتجمع{|ي} نجوم أكثر ⭐'):H('درس اليوم جاهز {لك|لكِ} 🎉')}</div></div>
- ${(()=>{const at=LS.get('lvlAt.'+CUR.id,0);const rtd=LS.get('rtd.'+CUR.id,'');const need=!CUR.lv,due=!need&&(CUR.retest>at||(at&&Date.now()-at>14*864e5)||!!rtd||(CUR.lv>=7&&LS.get('plv.'+CUR.id,PRELV[CUR.id]?2:1)<PLACEMENT.v));if(!need&&!due)return'';return`<section class="today" style="margin-bottom:22px"><span class="num">${need?'قبل أول درس':'تقييم دوري'}</span><h1>${need?'تقييم المستوى':'كم {تطوّرت|تطوّرتِ}؟'.replace(/\{([^|]*)\|([^}]*)\}/,(_,m,f)=>CUR.g==='f'?f:m)}</h1><p>${H(need?'أسئلة تبدأ سهلة وتصعب شوي شوي (حوالي 5 دقائق) عشان تكون الدروس على قدّك بالضبط.':(CUR.lv>=7&&LS.get('plv.'+CUR.id,PRELV[CUR.id]?2:1)<PLACEMENT.v?'أضفنا أسئلة متقدمة للتقييم! {أعده|أعيديه} عشان نعرف مستواك بدقة 🎯':rtd==='up'?'{أنت|أنتِ} ماشي{|ة} صاروخ 🚀 تقييم قصير {وننقلك|وننقلك} لمستوى أعلى!':rtd==='down'?'تقييم قصير نتأكد فيه إن الدروس على قدّك بالضبط 🎯':'مرّ أسبوعين! تقييم قصير يقيس تقدّمك ويعدّل مستوى الدروس 📈'))}</p><button class="btn sun" id="pl">ابدأ التقييم ▶</button>${need?`<p style="margin:10px 0 0"><button class="who" id="skip" style="color:#fff">${H('{تخطّ|تخطّي} وابدأ من البداية')}</button></p>`:''}</section>`})()}
- <section class="today"${!CUR.lv?' style="opacity:.55"':''}><span class="num">الدرس ${L.n}</span><h1>${esc(L.title)}</h1><p>${H(L.intro)}</p><p class="muted" style="color:#e6defc;margin-top:-8px">⏱️ حوالي 12–15 دقيقة · ${countQ(L)} سؤال${L.steps.some(s=>s.type==='break')?' · جزآن':''}</p><button class="btn sun" id="go">ابدأ الدرس ▶</button></section>
+ ${(()=>{const at=LS.get('lvlAt.'+CUR.id,0);const rtd=LS.get('rtd.'+CUR.id,'');const need=!CUR.lv,due=!need&&(CUR.retest>at||(at&&Date.now()-at>14*864e5)||!!rtd||(CUR.lv>=7&&LS.get('plv.'+CUR.id,PRELV[CUR.id]?2:1)<PLACEMENT.v));if(!need&&!due)return'';return`<section class="today" style="margin-bottom:22px"><span class="num">${need?'قبل أول درس':'تقييم دوري'}</span><h1>${need?'تقييم المستوى':'كم {تطوّرت|تطوّرتِ}؟'.replace(/\{([^|]*)\|([^}]*)\}/,(_,m,f)=>CUR.g==='f'?f:m)}</h1><p>${H(need?'أسئلة تبدأ سهلة وتصعب شوي شوي (حوالي 5 دقائق) عشان تكون الدروس على قدّك بالضبط.':(CUR.lv>=7&&LS.get('plv.'+CUR.id,PRELV[CUR.id]?2:1)<PLACEMENT.v?'أضفنا أسئلة متقدمة للتقييم! {أعده|أعيديه} عشان نعرف مستواك بدقة 🎯':rtd==='up'?'{أنت|أنتِ} ماشي{|ة} صاروخ 🚀 تقييم قصير {وننقلك|وننقلك} لمستوى أعلى!':rtd==='down'?'تقييم قصير نتأكد فيه إن الدروس على قدّك بالضبط 🎯':'مرّ أسبوعين! تقييم قصير يقيس تقدّمك ويعدّل مستوى الدروس 📈'))}</p><button class="btn sun" id="pl">${getRun(0)?'كمّل التقييم ▶':'ابدأ التقييم ▶'}</button>${need?`<p style="margin:10px 0 0"><button class="who" id="skip" style="color:#fff">${H('{تخطّ|تخطّي} وابدأ من البداية')}</button></p>`:''}</section>`})()}
+ <section class="today"${!CUR.lv?' style="opacity:.55"':''}><span class="num">الدرس ${L.n}</span><h1>${esc(L.title)}</h1><p>${H(L.intro)}</p><p class="muted" style="color:#e6defc;margin-top:-8px">⏱️ حوالي 12–15 دقيقة · ${countQ(L)} سؤال${L.steps.some(s=>s.type==='break')?' · جزآن':''}</p>${getRun(L.n)?`<button class="btn sun" id="go">كمّل من وين وقفت ▶ (${getRun(L.n).i+1}/${getRun(L.n).q.length})</button><p style="margin:10px 0 0"><button class="who" id="fresh" style="color:#fff">ابدأ الدرس من جديد</button></p>`:`<button class="btn sun" id="go">ابدأ الدرس ▶</button>`}</section>
  ${others.length>1?`<h2>كل الدروس</h2><ul class="list">${others.map(l=>`<li><a href="#lesson-${l.n}" class="${dm[l.n]!=null?'dn':''}"><b>${dm[l.n]!=null?'✓':l.n}</b><span>${esc(l.title)}</span>${dm[l.n]!=null?`<small class="muted">${dm[l.n]}%</small>`:''}</a></li>`).join('')}</ul>`:''}`;
- $('#go').onclick=()=>{say(' ');tone('tap');start(L)};
- if($('#pl')){$('#pl').onclick=()=>{say(' ');tone('tap');start(PLACEMENT)};const sk=$('#skip');if(sk)sk.onclick=()=>{LS.set('lvl.'+CUR.id,1);CUR.lv=1;homeView(L)}}
+ $('#go').onclick=()=>{say(' ');tone('tap');const R=getRun(L.n);R?resume(R):start(L)};if($('#fresh'))$('#fresh').onclick=()=>{LS.set('run.'+CUR.id,null);say(' ');start(L)};
+ if($('#pl')){$('#pl').onclick=()=>{say(' ');tone('tap');const R=getRun(0);R?resume(R):start(PLACEMENT)};const sk=$('#skip');if(sk)sk.onclick=()=>{LS.set('lvl.'+CUR.id,1);CUR.lv=1;homeView(L)}}
 }
 function countQ(L){return buildQueue(L).reduce((a,i)=>a+i.pts,0)}
 
@@ -562,11 +562,15 @@ const lvOk=st=>!st.lvl||!CUR||!CUR.lv||st.lvl.includes(CUR.lv);
 function buildQueue(L){const q=smartReview(L);L.steps.filter(lvOk).forEach((st,si)=>expand(st,L).forEach((it,ii)=>{it.st=st;it.first=ii===0;q.push(it)}));return q}
 
 let S=null;
+function serSt(st){const i=S.L.steps.indexOf(st);return i>=0?i:{rev:1,type:st.type,title:st.title,tip:st.tip,review:st.review}}
+function saveRun(){try{if(!S||!CUR)return;LS.set('run.'+CUR.id,{n:S.L.n,i:S.i,day:today(),el:Date.now()-S.t0,score:S.score,correct:S.correct,total:S.total,missed:[...S.missed],ok:[...S.ok],sec:S.sec,secT:S.secT,sk:S.sk,res:S.res||null,q:S.q.map(it=>{const o={};for(const k in it)if(k!=='done'&&k!=='bad'&&k!=='st')o[k]=it[k];o.st=serSt(it.st);return o})})}catch(e){}}
+function getRun(n){const r=CUR?LS.get('run.'+CUR.id,null):null;return r&&r.n===n&&r.day===today()&&r.q&&r.i<r.q.length?r:null}
+function resume(R){const L=R.n===0?PLACEMENT:LESSONS.find(l=>l.n===R.n);if(!L)return;const rv={};S={L,q:R.q.map(o=>{const it={...o};if(typeof o.st==='number')it.st=L.steps[o.st]||{type:o.k};else{const key=(o.st&&o.st.title)||'r';it.st=rv[key]=rv[key]||o.st}return it}),i:R.i,score:R.score,correct:R.correct,total:R.total,missed:new Set(R.missed),ok:new Set(R.ok),sec:R.sec||{},secT:R.secT||{},sk:R.sk||{},res:R.res||undefined,run:0,lastSt:null,t0:Date.now()-(R.el||0)};VIEW='lesson';$('#bar').hidden=false;window.__EN={S};show();scrollTo(0,0)}
 function start(L){S={L,q:buildQueue(L),i:0,score:0,correct:0,total:0,missed:new Set(),ok:new Set(),sec:{},run:0,lastSt:null,t0:Date.now()};S.total=S.q.reduce((a,i)=>a+i.pts,0);S.secT={};S.sk={};S.q.forEach(i=>{if(i.st.sec)S.secT[i.st.sec]=(S.secT[i.st.sec]||0)+i.pts;if(i.pts){const k=skOf(i);S.sk[k]=S.sk[k]||{c:0,t:0};S.sk[k].t+=i.pts}});VIEW='lesson';$('#bar').hidden=false;window.__EN={S};show();scrollTo(0,0)}
 const praise=()=>G(['أحسنت{|ِ}! 🌟','ممتاز! 👏','رائع{|ة}! 🎉','{بطل|بطلة}! 💪','صح! كمّل{|ي} 🚀'][Math.floor(Math.random()*5)]);
 function owl(t,hop){const b=$('#ob');if(b)b.textContent=t;const o=$('#co');if(o&&hop&&!calm()){o.classList.remove('hop');void o.getBoundingClientRect();o.classList.add('hop')}}
 function show(){
- const it=S.q[S.i];if(!it)return finish();
+ const it=S.q[S.i];if(!it)return finish();saveRun();
  const st=it.st,c=COL[it.k];if(S.lastSt!==st){S.lastSt=st;S.run=0}
  $('#bar i').style.width=(100*S.i/S.q.length)+'%';
  app.style.setProperty('--c',c);
@@ -672,7 +676,7 @@ function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='='
 async function saveDb(rec){return TO(saveDb0(rec),10000).catch(()=>false)}
 async function saveDb0(rec){const db=await DBP,u=await UP;if(!db||!u)return false;try{const uid=await u.id();if(!uid)return false;const ref=db.doc('results/'+uid);const s=await ref.get();if(s.exists)await ref.update({attempts:{[rec.id]:rec}});else await ref.set({attempts:{[rec.id]:rec}});return true}catch(e){return false}}
 async function finish(){
- VIEW='end';$('#bar i').style.width='100%';
+ LS.set('run.'+CUR.id,null);VIEW='end';$('#bar i').style.width='100%';
  const secs=Math.round((Date.now()-S.t0)/1000),pct=S.total?Math.round(100*S.correct/S.total):100,L=S.L;
  const rec={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),child:CUR.id,name:CUR.name,g:CUR.g,nameEn:CUR.nameEn||'',lesson:L.n,title:L.title,score:S.score,correct:S.correct,total:S.total,pct,secs,missed:[...S.missed].slice(0,20),at:Date.now(),day:today()};
  const bk=bankGet(),td=today();
