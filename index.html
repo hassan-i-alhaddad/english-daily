@@ -625,12 +625,12 @@ function setupView(id,pickOnly){
  app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">أهلًا! أنا هوهو البومة 🦉 ${known?'مين يتعلّم اليوم؟':'وش اسمك؟'}</div></div>
  ${known?`<div class="list">${KIDS.map(k=>`<button class="btn ghost" data-k="${esc(k.id)}" style="width:100%;margin-bottom:8px">${esc(k.name)}</button>`).join('')}</div><h2>أو شخص جديد</h2>`:''}
  <form id="sf"><label class="field">الاسم<input id="nm" autocomplete="off" required maxlength="30"></label>
- <div class="seg" role="group" aria-label="ولد أو بنت"><button type="button" class="btn ghost" data-g="m">👦 ولد</button><button type="button" class="btn ghost" data-g="f">👧 بنت</button></div>
- <label class="field">الصف الدراسي<select id="gr"><option value="">—</option>${GRADES.map(x=>`<option>${x}</option>`).join('')}</select></label>
+ <div class="seg" role="group" aria-label="ذكر أو أنثى"><button type="button" class="btn ghost" data-g="m">👨 ذكر</button><button type="button" class="btn ghost" data-g="f">👩 أنثى</button></div>
+ <label class="field">الصف الدراسي (أو «بالغ» للكبار)<select id="gr"><option value="">—</option>${GRADES.map(x=>`<option>${x}</option>`).join('')}</select></label>
  <p><button class="btn sun" style="width:100%">يلا نبدأ!</button></p><p class="muted" id="err"></p></form>`;
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{LS.set('cur',b.dataset.k);route()});
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;app.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
- $('#sf').onsubmit=e=>{e.preventDefault();const name=$('#nm').value.trim();if(!name||!g){$('#err').textContent='اكتب الاسم واختر ولد أو بنت.';return}
+ $('#sf').onsubmit=e=>{e.preventDefault();const name=$('#nm').value.trim();if(!name||!g){$('#err').textContent='اكتب الاسم واختر ذكر أو أنثى.';return}
   const nid=id||('kid-'+Date.now().toString(36));LS.set('kid.'+nid,{id:nid,name,g,grade:$('#gr').value});LS.set('cur',nid);route()};
 }
 
@@ -904,7 +904,7 @@ async function parentView(){
   const pub=new Set(LESSONS.map(l=>l.unit).filter(Boolean));const wk=LESSONS.filter(l=>l.weekly).length;
   app.innerHTML=`<h1>لوحة ولي الأمر</h1><p class="muted">تظهر لك أنت فقط. النتائج تُحفظ تلقائيًا، والرموز التي يرسلها أولادك تلصقها هنا.</p>
   <h2>أولادك وروابطهم</h2>
-  ${kids.length?'':'<p class="muted">لم تضف أحدًا بعد. أضف كل ابن أو بنت هنا ليصير لهم رابط خاص.</p>'}
+  ${kids.length?'':'<p class="muted">لم تضف أحدًا بعد. أضف كل متعلّم هنا (الأبناء، أو أنت وزوجتك) ليصير لكل واحد رابط خاص.</p>'}
   ${kids.map(k=>{const pl=att.filter(a=>a.child===k.id&&a.lesson===0);const p=pl[0];return`<div class="kid"><div class="row"><b>${k.g==='f'?'👧':'👦'} ${esc(k.name)}</b><button class="btn ghost sm" data-del="${esc(k.id)}" style="margin-inline-start:auto">حذف</button></div>
    <div class="row">${grSel(k.grade||'',`data-gr="${esc(k.id)}" aria-label="الصف"`)}${lvSel(k.level,`data-lv="${esc(k.id)}" aria-label="المستوى"`)}</div>
    ${p?`<div><p style="margin:0 0 4px">آخر تقييم (${esc(new Date(p.at).toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'short'}))}): <b>المستوى ${esc(p.level)} من 10</b> · ${esc(LVN[+p.level]||'')}${pl[1]?` <span class="muted">(قبلها ${esc(pl[1].level)})</span>`:''}</p>${prof(p)}</div>`:'<p class="muted" style="margin:0">لم يحلّ التقييم بعد.</p>'}
@@ -913,14 +913,14 @@ async function parentView(){
     return`<div><p style="margin:6px 0 4px"><b>من الدروس</b> (آخر ${r5.length}): متوسط ${avg}%</p>${prof({skills:av})}${note?`<p style="margin:6px 0 0">${note}</p>`:''}${last.weak&&last.weak.length?`<p style="margin:6px 0 0">أخطاء يتدرّب عليها الآن: <span dir="ltr">${last.weak.map(esc).join(' · ')}</span></p>`:''}</div>`})()}
    <div class="row"><button class="btn ghost sm" data-rt="${esc(k.id)}">${k.retest&&(!p||p.at<k.retest)?'⏳ بانتظار إعادة التقييم':'اطلب إعادة التقييم'}</button></div>
    <div class="row"><input readonly value="${esc(link(k.id))}" aria-label="رابط ${esc(k.name)}"><button class="btn sm" data-cp="${esc(k.id)}">نسخ</button></div></div>`}).join('')}
-  <form id="kf" class="kid"><b>إضافة ابن أو بنت</b><label class="field">الاسم<input id="kn" required maxlength="30" style="direction:rtl;font-size:17px"></label>
-  <div class="seg"><button type="button" class="btn ghost sm" data-g="m">👦 ولد</button><button type="button" class="btn ghost sm" data-g="f">👧 بنت</button></div>
-  <label class="field">الصف الدراسي${grSel('','id="kg"')}</label><label class="field">المستوى${lvSel('','id="kl"')}</label><p class="muted" style="margin:0">أنصح بـ«حسب التقييم»: يحلّ ولدك تقييمًا متدرّجًا (حوالي 5 دقائق) قبل أول درس، يقيس 6 مهارات ويحدّد مستواه من 10. يتكرر كل أسبوعين لقياس التطور.</p>
+  <form id="kf" class="kid"><b>إضافة متعلّم جديد</b><label class="field">الاسم<input id="kn" required maxlength="30" style="direction:rtl;font-size:17px"></label>
+  <div class="seg"><button type="button" class="btn ghost sm" data-g="m">👨 ذكر</button><button type="button" class="btn ghost sm" data-g="f">👩 أنثى</button></div>
+  <label class="field">الصف الدراسي (أو «بالغ» للكبار)${grSel('','id="kg"')}</label><label class="field">المستوى${lvSel('','id="kl"')}</label><p class="muted" style="margin:0">أنصح بـ«حسب التقييم»: يحلّ المتعلّم تقييمًا متدرّجًا (حوالي 5 دقائق) قبل أول درس، يقيس 6 مهارات ويحدّد مستواه من 10. يتكرر كل أسبوعين لقياس التطور.</p>
   <button class="btn">إضافة</button><p class="muted" id="ke"></p></form>
   <h2>النتائج</h2>
   <div class="tabs">${kids.map(k=>`<button data-t="${esc(k.id)}" class="${k.id===tab?'on':''}">${esc(first(k.name))}</button>`).join('')}${others.length?`<button data-t="__o" class="${tab==='__o'?'on':''}">آخرون</button>`:''}</div>
   ${table(tab==='__o'?others:mine,kid)}
-  <h2>لصق رموز الأبناء</h2><p class="muted">الصق رسالة واتساب أو أكثر كما هي، ألتقط الرموز منها تلقائيًا.</p>
+  <h2>لصق رموز النتائج</h2><p class="muted">الصق رسالة واتساب أو أكثر كما هي، ألتقط الرموز منها تلقائيًا.</p>
   <textarea id="ct" rows="3" style="width:100%;direction:ltr;font-size:14px" placeholder="EN1.…"></textarea>
   <p><button class="btn sun" id="cb">إضافة النتيجة</button> <span class="muted" id="cm"></span></p>
   <h2>ملاحظاتك لتطوير البرنامج</h2>
@@ -933,7 +933,7 @@ async function parentView(){
   <p class="muted">الأحد إلى الخميس دروس جديدة، الجمعة مراجعة أسبوعية مع قصة وشهادة${wk?` (تم ${wk})`:''}، والسبت راحة. بعد الخطة: to be و have، الروتين اليومي، المضارع البسيط، وقصص أطول.</p>`;
   let g='';
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;app.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
-  $('#kf').onsubmit=async e=>{e.preventDefault();const name=$('#kn').value.trim();if(!name||!g){$('#ke').textContent='⚠️ اكتب الاسم واضغط «ولد» أو «بنت» قبل «إضافة».';$('#ke').style.color='var(--bad)';$('#ke').scrollIntoView({block:'center'});return}
+  $('#kf').onsubmit=async e=>{e.preventDefault();const name=$('#kn').value.trim();if(!name||!g){$('#ke').textContent='⚠️ اكتب الاسم واضغط «ذكر» أو «أنثى» قبل «إضافة».';$('#ke').style.color='var(--bad)';$('#ke').scrollIntoView({block:'center'});return}
    $('#ke').textContent='جارٍ الحفظ…';
    const n=kids.reduce((m,k)=>Math.max(m,+(String(k.id).match(/\d+/)||[0])[0]),0)+1;kids.push({id:'child'+n,name,g,level:$('#kl').value,grade:$('#kg').value});
    try{await saveKids();tab='child'+n;draw();toast('تمت الإضافة ✓ وهذا رابطه');setTimeout(()=>{const el=document.querySelector('[data-cp="child'+n+'"]');if(el)el.scrollIntoView({block:'center'})},60)}catch(er){kids.pop();$('#ke').textContent='تعذّر الحفظ ('+((er&&(er.code||er.message))||er)+'). حاول مرة ثانية.'}};
