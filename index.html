@@ -185,7 +185,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 {
 /* ===== الدروس: كل درس بيانات فقط. الدرس الجديد يُضاف قبل علامة NEXT_LESSON ===== */
 const LESSONS=[
-{n:1,unit:1,title:"التحية والتعارف",hello:"Hello!",
+{n:1,unit:1,maxLv:3,title:"التحية والتعارف",hello:"Hello!",
  intro:"اليوم {تتعلّم|تتعلّمين} كيف {تسلّم|تسلّمين} على الناس {وتعرّف|وتعرّفين} بنفسك بالإنجليزي. {اضغط|اضغطي} 🔊 في أي وقت {وكرّر|وكرّري} بصوت عالي.",
  words:[
   {en:"hello",ar:"مرحبًا",pic:"👋"},
@@ -563,8 +563,14 @@ let KIDS=CHILDREN.slice(),CUR=null,DBKIDS=false;
 const G=s=>String(s??'').replace(/\{([^{}|]*)\|([^{}]*)\}/g,(_,m,f)=>CUR&&CUR.g==='f'?f:m).replace(/@@/g,(CUR&&CUR.nameEn)||'Sam').replace(/@/g,CUR?first(CUR.name):'');
 const H=s=>{s=G(s);let o='',m,last=0;const re=/[A-Za-z][A-Za-z0-9'’ ,.?!…\/-]*[A-Za-z0-9.?!…]|[A-Za-z]/g;while(m=re.exec(s)){o+=esc(s.slice(last,m.index))+'<bdi dir="ltr">'+esc(m[0])+'</bdi>';last=re.lastIndex}return o+esc(s.slice(last))};
 const ALL=()=>{const m=new Map();LESSONS.forEach(l=>l.words.forEach(w=>m.has(w.en)||m.set(w.en,w)));return[...m.values()]};
-const AUD=()=>CUR&&/بالغ/.test(CUR.grade||'')?'adult':'kid';const MINE=()=>LESSONS.filter(l=>(l.aud||'kid')===AUD());
-const latest=()=>{const a=MINE();return a[a.length-1]||LESSONS[LESSONS.length-1]};
+const AUD=()=>CUR&&/بالغ/.test(CUR.grade||'')?'adult':'kid';
+/* مسار كل متعلّم مستقل: الدروس المشتركة لفئته + دروسه الخاصة (for:id)، بالترتيب، وما ينفتح درس إلا بعد إنهاء اللي قبله */
+const MINE=()=>LESSONS.filter(l=>l.for?l.for===(CUR&&CUR.id):((l.aud||'kid')===AUD()&&!(l.maxLv&&CUR&&CUR.lv>l.maxLv))).sort((a,b)=>a.n-b.n);
+const latest=()=>{const s=MINE(),dm=doneMap();return s.find(l=>dm[l.n]==null)||s[s.length-1]||LESSONS[LESSONS.length-1]};
+const lno=l=>MINE().indexOf(l)+1||l.no||l.n;
+const locked=l=>{const s=MINE();return s.indexOf(l)>s.indexOf(latest())};
+const lateDays=l=>l&&l.d?Math.max(0,Math.round((new Date(today())-new Date(l.d))/864e5)):0;
+const dd=n=>n==1?'يوم':n==2?'يومين':n<=10?n+' أيام':n+' يوم';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const cnt=(n,one,two,few,many)=>n===1?one+' واحد':n===2?two:n<=10?n+' '+few:n+' '+many;
@@ -613,7 +619,7 @@ function route(){
  const cid=LS.get('cur',null);
  if(!cid||!setCur(cid))return setupView(cid&&/^child\d+$/.test(cid)?cid:null);
  m=h.match(/^lesson-(\d+)$/);
- const L=(m&&LESSONS.find(l=>l.n===+m[1]))||latest();
+ let L=m&&LESSONS.find(l=>l.n===+m[1]);if(!L||(L.for&&L.for!==CUR.id)||locked(L))L=latest();
  homeView(L);
 }
 addEventListener('hashchange',route);
@@ -638,10 +644,10 @@ function homeView(L){
  VIEW='home';
  const dm=doneMap();
  const others=MINE().reverse();
- app.innerHTML=`<div class="hero"><svg aria-hidden="true" id="howl"><use href="#owl"/></svg><div class="bubble"><bdi dir="ltr">${esc(L.hello||'Hello!')}</bdi> يا ${esc(first(CUR.name))}! ${dm[L.n]!=null?H('{أنهيت|أنهيتِ} هذا الدرس، {تقدر|تقدرين} {تعيده|تعيدينه} وتجمع{|ي} نجوم أكثر ⭐'):H('درس اليوم جاهز {لك|لكِ} 🎉')}</div></div>
+ app.innerHTML=`<div class="hero"><svg aria-hidden="true" id="howl"><use href="#owl"/></svg><div class="bubble"><bdi dir="ltr">${esc(L.hello||'Hello!')}</bdi> يا ${esc(first(CUR.name))}! ${dm[L.n]!=null?H(L===latest()?'{أنهيت|أنهيتِ} درسك 👏 درسك الجديد ينزل بكرة الصبح، وإلى ذاك الوقت {تقدر|تقدرين} {تعيده|تعيدينه} وتجمع{|ي} نجوم أكثر ⭐':'{أنهيت|أنهيتِ} هذا الدرس، {تقدر|تقدرين} {تعيده|تعيدينه} وتجمع{|ي} نجوم أكثر ⭐'):lateDays(L)?H('{متأخر|متأخرة} '+dd(lateDays(L))+' عن هذا الدرس ⏰ {خلّصه|خلّصيه} اليوم عشان ينزل {لك|لكِ} الدرس الجديد 💪'):H('درس اليوم جاهز {لك|لكِ} 🎉')}</div></div>
  ${(()=>{const at=LS.get('lvlAt.'+CUR.id,0);const rtd=LS.get('rtd.'+CUR.id,'');const need=!CUR.lv,due=!need&&(CUR.retest>at||(at&&Date.now()-at>14*864e5)||!!rtd||(CUR.lv>=7&&LS.get('plv.'+CUR.id,PRELV[CUR.id]?2:1)<PLACEMENT.v));if(!need&&!due)return'';return`<section class="today" style="margin-bottom:22px"><span class="num">${need?'قبل أول درس':'تقييم دوري'}</span><h1>${need?'تقييم المستوى':'كم {تطوّرت|تطوّرتِ}؟'.replace(/\{([^|]*)\|([^}]*)\}/,(_,m,f)=>CUR.g==='f'?f:m)}</h1><p>${H(need?'أسئلة تبدأ سهلة وتصعب شوي شوي (حوالي 5 دقائق) عشان تكون الدروس على قدّك بالضبط.':(CUR.lv>=7&&LS.get('plv.'+CUR.id,PRELV[CUR.id]?2:1)<PLACEMENT.v?'أضفنا أسئلة متقدمة للتقييم! {أعده|أعيديه} عشان نعرف مستواك بدقة 🎯':rtd==='up'?'{أنت|أنتِ} ماشي{|ة} صاروخ 🚀 تقييم قصير {وننقلك|وننقلك} لمستوى أعلى!':rtd==='down'?'تقييم قصير نتأكد فيه إن الدروس على قدّك بالضبط 🎯':'مرّ أسبوعين! تقييم قصير يقيس تقدّمك ويعدّل مستوى الدروس 📈'))}</p><button class="btn sun" id="pl">${getRun(0)?'كمّل التقييم ▶':'ابدأ التقييم ▶'}</button>${need?`<p style="margin:10px 0 0"><button class="who" id="skip" style="color:#fff">${H('{تخطّ|تخطّي} وابدأ من البداية')}</button></p>`:''}</section>`})()}
- <section class="today"${!CUR.lv?' style="opacity:.55"':''}><span class="num">الدرس ${L.no||L.n}</span><h1>${esc(L.title)}</h1><p>${H(L.intro)}</p><p class="muted" style="color:#e6defc;margin-top:-8px">⏱️ حوالي 12–15 دقيقة · ${countQ(L)} سؤال${L.steps.some(s=>s.type==='break')?' · جزآن':''}</p>${getRun(L.n)?`<button class="btn sun" id="go">كمّل من وين وقفت ▶ (${getRun(L.n).i+1}/${getRun(L.n).q.length})</button><p style="margin:10px 0 0"><button class="who" id="fresh" style="color:#fff">ابدأ الدرس من جديد</button></p>`:`<button class="btn sun" id="go">ابدأ الدرس ▶</button>`}</section>
- ${others.length>1?`<h2>كل الدروس</h2><ul class="list">${others.map(l=>`<li><a href="#lesson-${l.n}" class="${dm[l.n]!=null?'dn':''}"><b>${dm[l.n]!=null?'✓':(l.no||l.n)}</b><span>${esc(l.title)}</span>${dm[l.n]!=null?`<small class="muted">${dm[l.n]}%</small>`:''}</a></li>`).join('')}</ul>`:''}`;
+ <section class="today"${!CUR.lv?' style="opacity:.55"':''}><span class="num">الدرس ${lno(L)}</span><h1>${esc(L.title)}</h1><p>${H(L.intro)}</p><p class="muted" style="color:#e6defc;margin-top:-8px">⏱️ حوالي 12–15 دقيقة · ${countQ(L)} سؤال${L.steps.some(s=>s.type==='break')?' · جزآن':''}</p>${getRun(L.n)?`<button class="btn sun" id="go">كمّل من وين وقفت ▶ (${getRun(L.n).i+1}/${getRun(L.n).q.length})</button><p style="margin:10px 0 0"><button class="who" id="fresh" style="color:#fff">ابدأ الدرس من جديد</button></p>`:`<button class="btn sun" id="go">ابدأ الدرس ▶</button>`}</section>
+ ${others.length>1?`<h2>كل الدروس</h2><ul class="list">${others.map(l=>`<li><a href="#lesson-${l.n}" class="${dm[l.n]!=null?'dn':''}"><b>${dm[l.n]!=null?'✓':locked(l)?'🔒':lno(l)}</b><span>${esc(l.title)}</span>${dm[l.n]!=null?`<small class="muted">${dm[l.n]}%</small>`:''}</a></li>`).join('')}</ul>`:''}`;
  $('#go').onclick=()=>{say(' ');tone('tap');const R=getRun(L.n);R?resume(R):start(L)};if($('#fresh'))$('#fresh').onclick=()=>{LS.set('run.'+CUR.id,null);say(' ');start(L)};
  if($('#pl')){$('#pl').onclick=()=>{say(' ');tone('tap');const R=getRun(0);R?resume(R):start(PLACEMENT)};const sk=$('#skip');if(sk)sk.onclick=()=>{LS.set('lvl.'+CUR.id,1);CUR.lv=1;homeView(L)}}
 }
