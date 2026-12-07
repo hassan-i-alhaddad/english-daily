@@ -496,6 +496,192 @@ const LESSONS=[
  learned:["My name is … / I'm from … = اسمي … / أنا من …","What do you do? = ما عملك؟","I work in … / I'm a … = أعمل في … / أنا …","Are you married? Do you have children? = أسئلة العائلة","She works / Does he …? = s مع he / she","I have worked here for / since … = المضارع التام مع for / since","I'm responsible for … = أنا مسؤول عن …","I look forward to + ing = أتطلع إلى …"],
  challenge:"اليوم {عرّف|عرّفي} بنفسك بالإنجليزي بصوت عالي (4 جمل: اسمك، من وين، شغلك، عائلتك)، {وسجّلها|وسجّليها} في جوالك {واسمعها|واسمعيها}. ولو {تقدر|تقدرين}، {جرّبها|جرّبيها} مع زوجك/زوجتك أو أولادك 🎤"
 },
+{n:3,for:"child1",no:2,unit:17,d:"2026-12-07",title:"مدرستي وفصلي",hello:"Good morning!",
+ intro:"اليوم نتكلم عن مدرستك وفصلك: كلمات جديدة، وقاعدة There is / There are، ونراجع الأخطاء اللي صارت في درس أمس (s مع he / she و does). كل قاعدة لها بطاقة شرح، وبعد كل جواب يطلع لك السبب 💡",
+ words:[
+  {en:"school",ar:"مدرسة",pic:"🏫"},
+  {en:"teacher",ar:"معلّمة / معلّم",pic:"🧑‍🏫"},
+  {en:"student",ar:"طالبة / طالب",pic:"🧑‍🎓"},
+  {en:"chair",ar:"كرسي",pic:"🪑"},
+  {en:"book",ar:"كتاب",pic:"📕"},
+  {en:"pencil",ar:"قلم رصاص",pic:"✏️"},
+  {en:"bag",ar:"حقيبة",pic:"🎒"},
+  {en:"ruler",ar:"مسطرة",pic:"📏"},
+  {en:"clock",ar:"ساعة حائط",pic:"🕒"},
+  {en:"window",ar:"نافذة",pic:"🪟"},
+  {en:"door",ar:"باب",pic:"🚪"},
+  {en:"science",ar:"العلوم",pic:"🔬"},
+  {en:"math",ar:"الرياضيات",pic:"➗"},
+  {en:"art",ar:"التربية الفنية",pic:"🎨"}
+ ],
+ steps:[
+  {type:"flash",tip:"اسمعي كل كلمة وردّديها مرتين بصوت عالي."},
+  {type:"meaning",count:4,noPic:true,words:["science","math","art","ruler","clock","window","student","chair"]},
+{type:"rule",title:"القاعدة: There is / There are",ar:"نستخدمها لما نقول «يوجد / فيه» شي في مكان.\n• شي واحد ← There is ← There is a clock.\n• أكثر من واحد ← There are ← There are two windows.\n• السؤال: Is there…? / Are there…?\n• النفي: There isn't… / There aren't…\nاختبار سريع: بعدها كلمة جمع (فيها s مثل books)؟ ← are. كلمة وحدة (a / an)؟ ← is.",ex:[{en:"There is a clock on the wall.",ar:"فيه ساعة على الجدار."},{en:"There are twenty students in my class.",ar:"فيه عشرين طالبة في فصلي."},{en:"Is there a library in your school?",ar:"هل فيه مكتبة في مدرستك؟"},{en:"There aren't any chairs in the hall.",ar:"ما فيه كراسي في القاعة."}]},
+  {type:"chat",skill:"G",title:"محادثة عن فصلي",tip:"شي واحد ← is، أكثر من واحد ← are. ومع she / he الفعل ياخذ s.",items:[
+   {q:"How many students are there in your class?",qa:"كم طالبة في فصلك؟",opts:["There are twenty students.","There is twenty students.","There have twenty students."],a:0,why:"students جمع (أكثر من واحدة) ← There are."},
+   {q:"Is there a clock in your classroom?",qa:"هل فيه ساعة في فصلك؟",opts:["Yes, there is.","Yes, there are.","Yes, it does."],a:0,why:"السؤال Is there…? فالجواب بنفس الكلمة: Yes, there is."},
+   {q:"Does your teacher speak English in class?",qa:"هل معلمتك تتكلم إنجليزي في الحصة؟",opts:["Yes, she does.","Yes, she is.","Yes, she do."],a:0,why:"السؤال بـ Does فالجواب: Yes, she does. (is مع الصفات والأسماء، مو مع الأفعال)."},
+   {q:"What does your friend bring to school?",qa:"ماذا تحضر صديقتك للمدرسة؟",opts:["She brings her bag and her books.","She bring her bag and her books.","She is bring her bag and her books."],a:0,why:"مع she نضيف s للفعل: she brings."},
+   {q:"Is your school big?",qa:"هل مدرستك كبيرة؟",opts:["Yes, it is.","Yes, it does.","Yes, it has."],a:0,why:"big صفة وما فيه فعل ← نستخدم is: Yes, it is."},
+   {q:"Do you like science?",qa:"هل تحبين العلوم؟",opts:["Yes, I do.","Yes, I does.","Yes, I am."],a:0,why:"السؤال Do you…? فالجواب Yes, I do. (does مع he / she فقط)."}
+  ]},
+  {type:"truefalse",skill:"G",title:"الجملة صحيحة أو فيها خطأ؟",tip:"احكمي على القواعد: هل الجملة مكتوبة صح؟",items:[
+   {pic:"🕒",en:"There is a clock on the wall.",ok:true,why:"صحيحة: clock شي واحد ← There is."},
+   {pic:"🪟",en:"There is three windows in my class.",ok:false,why:"three windows جمع ← There are three windows."},
+   {pic:"🧑‍🏫",en:"My teacher teach us math.",ok:false,why:"my teacher = she ← نضيف s: My teacher teaches us math."},
+   {pic:"🎒",en:"Does she bring her bag every day?",ok:true,why:"صحيحة: Does + she + الفعل بدون s (bring)."}
+  ]},
+  {type:"speak",items:[{en:"There is a clock on the wall.",ar:"فيه ساعة على الجدار.",pic:"🕒"},{en:"There are two windows.",ar:"فيه نافذتين.",pic:"🪟"},{en:"My favourite subject is science.",ar:"مادتي المفضلة العلوم.",pic:"🔬"}],title:"قولي الجملة"},
+  {type:"break"},
+{type:"rule",title:"تذكير مهم: متى نضيف s؟ ومتى does؟",ar:"أمس صار فيه خلط بين he / she والفعل، فخلّينا نثبّتها بطريقة جديدة:\n• اسألي نفسك: الفاعل شخص واحد غيري وغيرك؟ (my teacher, my friend, Sara, he, she) ← الفعل ياخذ s: teaches, goes, has\n• I / you / we / they ← الفعل بدون s: I go, we have\n• السؤال والنفي مع he / she: does / doesn't والفعل يرجع بدون s ← Does she go? She doesn't go.\n• فيه فعل؟ ← do / does. ما فيه فعل (صفة أو مكان أو اسم)؟ ← is / am / are.",ex:[{en:"My teacher teaches English.",ar:"معلمتي تدرّس إنجليزي."},{en:"We have art on Monday.",ar:"عندنا فنية يوم الاثنين."},{en:"Does Sara like math?",ar:"هل سارة تحب الرياضيات؟"},{en:"She doesn't go to school on Friday.",ar:"ما تروح المدرسة يوم الجمعة."},{en:"The library is big.",ar:"المكتبة كبيرة."}]},
+  {type:"story",title:"قصة: فصل نورة",pages:[
+   {en:"Noura is in grade five. Her school is big.",ar:"نورة في الصف الخامس. مدرستها كبيرة.",pic:"🏫"},
+   {en:"There are twenty-two students in her class.",ar:"في فصلها اثنتان وعشرون طالبة.",pic:"🧑‍🎓"},
+   {en:"There is a big clock on the wall and there are two windows.",ar:"فيه ساعة كبيرة على الجدار ونافذتان.",pic:"🕒"},
+   {en:"Her English teacher is kind. She teaches them songs.",ar:"معلمة الإنجليزي لطيفة. تعلّمهم أغاني.",pic:"🧑‍🏫"},
+   {en:"Noura loves art. She doesn't like math very much.",ar:"نورة تحب الفنية. وما تحب الرياضيات كثيرًا.",pic:"🎨"}
+  ]},
+  {type:"read",title:"اقرئي وجاوبي",tip:"اقرئي السؤال أول، بعدين دوري الجواب في القصة.",passage:{en:"Noura is in grade five. There are twenty-two students in her class. There is a big clock on the wall. Her English teacher is kind and she teaches them songs. Noura loves art, but she doesn't like math very much.",ar:"نورة في الصف الخامس. في فصلها اثنتان وعشرون طالبة. فيه ساعة كبيرة على الجدار. معلمة الإنجليزي لطيفة وتعلّمهم أغاني. نورة تحب الفنية لكنها لا تحب الرياضيات كثيرًا."},items:[
+   {q:"How many students are there in Noura's class?",opts:["Twenty-two.","Twelve.","Twenty."],a:0},
+   {q:"What does the English teacher teach them?",opts:["Songs.","Math.","Art."],a:0,why:"في القصة: she teaches them songs."},
+   {q:"Does Noura like math very much?",opts:["No, she doesn't.","Yes, she does.","No, she isn't."],a:0,why:"Does…? جوابها does / doesn't، وفي القصة she doesn't like math."}
+  ]},
+  {type:"build",skill:"G",items:[
+   {en:"There are two windows in my class.",ar:"في فصلي نافذتان.",why:"two windows جمع ← There are."},
+   {en:"My teacher teaches us science.",ar:"معلمتي تدرّسنا العلوم.",why:"my teacher = she ← teaches بـ s."},
+   {en:"Does your friend like art?",ar:"هل صديقتك تحب الفنية؟",why:"your friend = she والسؤال فيه فعل (like) ← Does، والفعل بدون s."},
+   {en:"She doesn't go to school on Friday.",ar:"هي لا تذهب للمدرسة يوم الجمعة.",why:"النفي مع she: doesn't + الفعل بدون s (go)."}
+  ]},
+  {type:"cloze",title:"أكملي الجملة (كتابة)",tip:"فكّري قبل ما تكتبين: الفاعل he / she؟ أضيفي s أو استخدمي does. شي واحد ← is، أكثر ← are.",items:[
+   {en:"There ___ a clock on the wall. (is / are)",ar:"فيه ساعة على الجدار.",a:["is"],why:"a clock شي واحد ← is."},
+   {en:"There ___ ten books on the desk. (is / are)",ar:"فيه عشرة كتب على الطاولة.",a:["are"],why:"ten books جمع ← are."},
+   {en:"My sister ___ to school by bus. (go)",ar:"أختي تذهب للمدرسة بالباص.",a:["goes"],why:"my sister = she ← go تصير goes."},
+   {en:"___ your teacher give you homework?",ar:"هل معلمتك تعطيك واجب؟",a:["does"],why:"your teacher = she والجملة فيها فعل (give) ← Does."}
+  ]},
+  {type:"write",count:3,words:["pencil","ruler","clock","door","school"],skill:"W",tip:"اسمعي الكلمة واكتبيها حرف حرف. تقدرين تضغطين 🔊 مرة ثانية."},
+  {type:"speak",items:[{en:"My teacher teaches us English.",ar:"معلمتي تدرّسنا إنجليزي.",pic:"🧑‍🏫"},{en:"She doesn't like math.",ar:"هي لا تحب الرياضيات.",pic:"➗"},{en:"Does your friend like art?",ar:"هل صديقتك تحب الفنية؟",pic:"🎨"}],title:"قولي الجملة"}
+ ],
+ learned:["school / teacher / student / book / pencil / ruler = أدوات وأماكن المدرسة","science / math / art = المواد","There is + شي واحد / There are + جمع = يوجد","Is there…? / Are there…? = هل يوجد؟","My teacher teaches… = s مع شخص واحد غيري","Does she…? / She doesn't… = الفعل يرجع بدون s"],
+ challenge:"اكتبي 3 جمل عن فصلك بالإنجليزي، مثل: There are 25 students in my class. There is a clock on the wall. My teacher teaches us English. واقريها لماما أو بابا 🏫"
+},
+{n:4,for:"child2",no:2,d:"2026-12-07",title:"التقنية في حياة الطالب",hello:"Hey!",
+ intro:"درس اليوم مبني على أخطائك في الدرس الماضي: تدريب على الفهم القرائي باستراتيجية واضحة، وشرح جديد للماضي المستمر مقابل الماضي البسيط، والمبني للمجهول، مع جمل عن التقنية والدراسة. بعد كل جواب يطلع لك السبب 💡",
+ words:[
+  {en:"laptop",ar:"حاسب محمول",pic:"💻"},
+  {en:"notification",ar:"إشعار",pic:"🔔"},
+  {en:"research",ar:"بحث",pic:"🔎"},
+  {en:"password",ar:"كلمة المرور",pic:"🔑"},
+  {en:"screen",ar:"شاشة",pic:"🖥️"},
+  {en:"battery",ar:"بطارية",pic:"🔋"},
+  {en:"presentation",ar:"عرض تقديمي",pic:"📊"},
+  {en:"source",ar:"مصدر",pic:"📚"},
+  {en:"reliable",ar:"موثوق",pic:"✅"},
+  {en:"distracted",ar:"مشتّت الانتباه",pic:"😵‍💫"}
+ ],
+ steps:[
+  {type:"flash",tip:"كلمات تحتاجها في الدراسة والمشاريع. ردّد كل كلمة مرتين."},
+  {type:"meaning",count:3,noPic:true,words:["notification","research","source","reliable","distracted","presentation"]},
+  {type:"read",title:"اقرأ وجاوب (استراتيجية الفهم)",tip:"الاستراتيجية: 1) اقرأ السؤال أولًا وحدّد الكلمة المفتاحية. 2) ارجع للنص ودوّر عليها. 3) سؤال الفكرة الرئيسية = عن النص كله، مو عن جملة وحدة. 4) سؤال «why» جوابه غالبًا بعد because / so.",passage:{en:"Last month, Yousef and his classmates were preparing a science presentation. While they were working on it, Yousef's phone kept showing notifications, so he often lost focus. One evening, he was searching for information when his laptop battery died, and he lost an hour of work. After that, the group decided to change their method. The tasks were divided by their teacher, and each student was asked to use only reliable sources, such as official websites. Yousef also turned off his notifications while he was studying. In the end, their presentation was chosen as the best in the class. Yousef says he is less distracted now than he used to be.",ar:"في الشهر الماضي، كان يوسف وزملاؤه يحضّرون عرضًا تقديميًا للعلوم. وبينما كانوا يعملون عليه، كان جوال يوسف يعرض إشعارات باستمرار، فكان يفقد تركيزه كثيرًا. وفي إحدى الأمسيات، كان يبحث عن معلومات عندما انتهت بطارية حاسبه، فخسر ساعة من العمل. بعد ذلك قررت المجموعة تغيير طريقتها: وُزّعت المهام من قبل المعلم، وطُلب من كل طالب أن يستخدم مصادر موثوقة فقط مثل المواقع الرسمية. وأطفأ يوسف الإشعارات أثناء مذاكرته. وفي النهاية اختير عرضهم كأفضل عرض في الفصل. ويقول يوسف إنه صار أقل تشتتًا مما كان."},items:[
+   {q:"Why did Yousef often lose focus?",opts:["Because his phone kept showing notifications.","Because the presentation was too long.","Because his classmates were noisy."],a:0,why:"الجواب بعد so في الجملة الثانية: his phone kept showing notifications, so he often lost focus."},
+   {q:"What was Yousef doing when his laptop battery died?",opts:["He was searching for information.","He was turning off his notifications.","He was presenting to the class."],a:0,why:"he was searching… when his laptop battery died: الحدث المستمر (was searching) قطعه حدث قصير (died)."},
+   {q:"Who divided the tasks?",opts:["The teacher.","Yousef.","The best student."],a:0,why:"The tasks were divided by their teacher: بعد by يجي الشخص اللي سوّى الفعل."},
+   {q:"What kind of sources were the students asked to use?",opts:["Reliable sources, such as official websites.","Any websites they found.","Only their science textbook."],a:0},
+   {q:"In the text, \"lost focus\" means…",opts:["stopped paying attention","lost his phone","finished his work"],a:0,why:"من السياق: الإشعارات تشتته ← lost focus = فقد التركيز."},
+   {q:"What is the main idea of the text?",opts:["Better study habits helped a group succeed.","Phones should be banned at school.","Laptop batteries are not reliable."],a:0,why:"الفكرة الرئيسية تغطي النص كله: مشكلة ← تغيير الطريقة ← نجاح. الخيارات الثانية تفاصيل أو مبالغة."}
+  ]},
+{type:"rule",title:"القاعدة: الماضي المستمر مقابل الماضي البسيط",ar:"تخيّل خط زمني:\n• الماضي المستمر was / were + ing = حدث «طويل» كان شغّال (مثل فيلم يعرض).\n• الماضي البسيط (V2) = حدث «قصير» صار في نقطة وقطعه.\n• while + الحدث الطويل ← While I was studying, my phone rang.\n• when + الحدث القصير ← I was studying when my phone rang.\n• I / he / she / it ← was، و you / we / they ← were.\nالخطأ الشائع: «I slept when…» أو «I am sleeping» للماضي. الصحيح: I was sleeping.",ex:[{en:"I was sleeping when my alarm rang.",ar:"كنت نايم لما رن المنبّه."},{en:"While she was reading, the bell rang.",ar:"وهي تقرأ رن الجرس."},{en:"We were working when the power went off.",ar:"كنا نشتغل لما انقطعت الكهرباء."},{en:"What were you doing at nine?",ar:"وش كنت تسوي الساعة تسع؟"}]},
+  {type:"chat",skill:"T",title:"ماضي مستمر أو بسيط؟",tip:"الحدث الطويل ← was / were + ing. الحدث القصير اللي قطعه ← V2.",items:[
+   {q:"What were you doing when I called you?",qa:"وش كنت تسوي لما اتصلت عليك؟",opts:["I was doing my homework.","I did my homework when.","I am doing my homework."],a:0,why:"السؤال بـ were you doing ← الجواب بالماضي المستمر: I was doing."},
+   {q:"What happened while you were studying?",qa:"وش صار وأنت تذاكر؟",opts:["My laptop suddenly stopped working.","My laptop was suddenly stop working.","My laptop suddenly stopping working."],a:0,why:"الحدث القصير اللي صار فجأة ← الماضي البسيط: stopped."},
+   {q:"Were your friends playing online last night?",qa:"هل كان أصدقاؤك يلعبون أونلاين البارحة؟",opts:["Yes, they were playing until midnight.","Yes, they was playing until midnight.","Yes, they were play until midnight."],a:0,why:"they ← were، وبعدها الفعل + ing: were playing."},
+   {q:"Why didn't you answer my message?",qa:"ليش ما رديت على رسالتي؟",opts:["Sorry, I was driving with my father.","Sorry, I drive with my father.","Sorry, I were driving with my father."],a:0,why:"حدث كان مستمر وقت الرسالة ← I was driving (مع I نستخدم was)."},
+   {q:"How did you lose your work?",qa:"كيف ضاع شغلك؟",opts:["The battery died while I was typing.","The battery was dying while I typed it.","The battery dies while I was typing."],a:0,why:"while + الحدث الطويل (was typing)، والحدث القصير بالماضي البسيط (died)."}
+  ]},
+  {type:"break"},
+{type:"rule",title:"القاعدة: المبني للمجهول (Passive)",ar:"نستخدمه لما يكون المهم «وش صار للشي» مو «مين سوّاه».\n• التركيب: be + التصريف الثالث (V3)\n  الحاضر: is / are + V3 ← Phones are used everywhere.\n  الماضي: was / were + V3 ← The tasks were divided.\n• نحط by إذا نبي نذكر الفاعل ← by the teacher.\n• تأكّد من be: بدونها تصير الجملة خطأ (they marked ✗ ← they are marked ✓).\n• وتأكّد من V3: write ← written، choose ← chosen، send ← sent.",ex:[{en:"The exams are marked by the teachers.",ar:"الاختبارات يصحّحها المعلمون."},{en:"The schedule was written last week.",ar:"الجدول انكتب الأسبوع الماضي."},{en:"Our presentation was chosen as the best.",ar:"عرضنا اختير الأفضل."},{en:"Millions of messages are sent every day.",ar:"ملايين الرسائل تنرسل كل يوم."}]},
+  {type:"truefalse",skill:"T",title:"الجملة صحيحة أو فيها خطأ؟",tip:"دوّر على be + V3 في المبني للمجهول، و was / were + ing في الماضي المستمر.",items:[
+   {pic:"📊",en:"The presentation was chosen by the teacher.",ok:true,why:"صحيحة: was + chosen (V3) + by."},
+   {pic:"🔑",en:"Passwords should changed every month.",ok:false,why:"ناقصة be: Passwords should be changed every month."},
+   {pic:"💻",en:"I was typing when the screen went black.",ok:true,why:"صحيحة: حدث طويل (was typing) قطعه حدث قصير (went)."},
+   {pic:"📚",en:"These books was written in 2010.",ok:false,why:"books جمع ← were written، مو was."}
+  ]},
+  {type:"build",skill:"T",items:[
+   {en:"The tasks were divided by our teacher.",ar:"وُزّعت المهام من قبل معلمنا.",why:"were + V3 (divided) + by + الفاعل."},
+   {en:"I was studying when the battery died.",ar:"كنت أذاكر عندما انتهت البطارية.",why:"الحدث الطويل was studying، والقصير died."},
+   {en:"My phone is less distracting than before.",ar:"جوالي صار أقل إلهاءً من قبل.",why:"المقارنة مع الصفات الطويلة: less / more + الصفة + than."}
+  ]},
+  {type:"cloze",tip:"اكتب الكلمة أو الكلمتين بالشكل الصحيح للفعل بين القوسين.",items:[
+   {en:"While I ___ , my laptop shut down. (type)",ar:"بينما كنت أكتب انطفأ حاسبي.",a:["was typing"],why:"بعد while الحدث الطويل ← was + ing."},
+   {en:"The results ___ by email yesterday. (send)",ar:"أُرسلت النتائج بالإيميل أمس.",a:["were sent"],why:"results جمع + أمس ← were + V3 (sent)."},
+   {en:"This website is ___ than that one. (reliable)",ar:"هذا الموقع أكثر موثوقية من ذاك.",a:["more reliable"],why:"reliable صفة طويلة ← more reliable than."},
+   {en:"If you turn off notifications, you ___ better. (focus)",ar:"إذا أطفأت الإشعارات ستركز أفضل.",a:["will focus"],why:"الشرط الأول: If + مضارع ← will + فعل."},
+   {en:"I ___ play games every night, but now I don't. (use)",ar:"كنت ألعب كل ليلة، لكن الآن لا.",a:["used to"],why:"عادة في الماضي وانتهت ← used to + فعل."}
+  ]},
+  {type:"write",count:3,words:["laptop","screen","source","battery","password"],tip:"اسمع الكلمة واكتبها بدون أخطاء إملائية."},
+  {type:"speak",items:[{en:"I was studying when my phone rang.",ar:"كنت أذاكر لما رن جوالي."},{en:"The tasks were divided by our teacher.",ar:"المهام وزّعها معلمنا."},{en:"I turn off notifications when I study.",ar:"أطفي الإشعارات لما أذاكر."},{en:"This source is more reliable.",ar:"هذا المصدر أوثق."},{en:"If I focus, I will finish early.",ar:"إذا ركزت بخلص بدري."}],title:"قل الجملة"}
+ ],
+ learned:["laptop / notification / research / source / reliable / distracted = كلمات الدراسة والتقنية","استراتيجية القراءة: السؤال أولًا ← الكلمة المفتاحية ← ارجع للنص","was / were + ing = حدث طويل في الماضي","while + الحدث الطويل / when + الحدث القصير","is / are / was / were + V3 = المبني للمجهول","more / less + صفة طويلة + than = المقارنة"],
+ challenge:"اكتب 3 جمل عن موقف صار لك مع جوالك أو جهازك، واحدة فيها was + ing وواحدة فيها مبني للمجهول، مثل: I was studying when my phone rang. My account was hacked last year. وقلها بصوت عالي 🎤"
+},
+{n:1002,for:"child3",no:2,aud:"adult",d:"2026-12-07",title:"يومي وجوالي",hello:"Good morning!",
+ intro:"درس اليوم له هدفين من أهدافك: تفهم وتجاوب أسئلة عن يومك وشغلك (ونصحّح أخطاء الدرس الماضي: s مع he / she، و do / does، و a قبل الوظيفة)، وتفهم كلمات إعدادات الجوال والتطبيقات. اضغط 🔊 أو 🐢 وردّد بصوت عالي.",
+ words:[
+  {en:"go to work",ar:"يروح الدوام",pic:"🚗"},
+  {en:"check email",ar:"يشيك على الإيميل",pic:"📧"},
+  {en:"settings",ar:"الإعدادات",pic:"⚙️"},
+  {en:"notifications",ar:"الإشعارات",pic:"🔔"},
+  {en:"battery",ar:"البطارية",pic:"🔋"},
+  {en:"Wi-Fi",ar:"شبكة الواي فاي",pic:"📶"},
+  {en:"update",ar:"تحديث",pic:"🔄"},
+  {en:"password",ar:"كلمة المرور",pic:"🔑"},
+  {en:"language",ar:"اللغة",pic:"🌐"},
+  {en:"download",ar:"تنزيل / تحميل",pic:"⬇️"}
+ ],
+ steps:[
+  {type:"flash",tip:"ردّد كل كلمة مرتين، واستخدم 🐢 لو الكلام سريع. هذي كلمات تشوفها كل يوم في الجوال."},
+  {type:"meaning",count:4,noPic:true,words:["settings","notifications","update","password","language","download"]},
+{type:"rule",title:"القاعدة: يومي ويومه (المضارع البسيط)",ar:"في الدرس الماضي صار خلط في هذي النقاط، فهذا شرح مختصر:\n• أنا / إحنا / هم (I, we, they) ← الفعل كما هو: I go, we live, I visit\n• شخص واحد غيري (he, she, my wife, my brother) ← الفعل + s: he goes, she works, he lives\n• السؤال: Do you…? / Does he…? والجواب بنفس الكلمة: Yes, I do. / No, I don't. / Yes, he does.\n• ما فيه فعل؟ نستخدم is: My brother is a doctor.\n• قبل الوظيفة لازم a / an: a doctor, an engineer (بالعربي نقول «طبيب» بس، بالإنجليزي a doctor).\n• بعد like / enjoy ← الفعل + ing: I like reading.",ex:[{en:"I go to work at seven.",ar:"أروح الدوام الساعة سبع."},{en:"My wife checks her email in the morning.",ar:"زوجتي تشيك على إيميلها الصبح."},{en:"Does your son go to school by bus?",ar:"هل ولدك يروح المدرسة بالباص؟"},{en:"No, I don't.",ar:"لا (جواب Do you…?)."},{en:"My brother is a doctor.",ar:"أخوي طبيب."}]},
+  {type:"chat",skill:"G",title:"اسمع السؤال وجاوب",tip:"اضغط 🔊 واسمع السؤال قبل ما تقرأ. Do you…? ← I do / I don't. Does he…? ← he does / he doesn't.",items:[
+   {q:"What time do you go to work?",qa:"متى تروح الدوام؟",opts:["I go to work at seven.","I goes to work at seven.","I going to work at seven."],a:0,why:"مع I الفعل بدون s: I go."},
+   {q:"Does your wife check her phone in the morning?",qa:"هل زوجتك تشيك على جوالها الصبح؟",opts:["Yes, she does.","Yes, she do.","Yes, she is."],a:0,why:"السؤال بـ Does فالجواب: Yes, she does."},
+   {q:"Do you work on Saturdays?",qa:"هل تداوم يوم السبت؟",opts:["No, I don't.","No, I doesn't.","No, I am not work."],a:0,why:"Do you…? ← No, I don't. (doesn't للـ he / she فقط)."},
+   {q:"What does your brother do?",qa:"وش شغل أخوك؟",opts:["He is an engineer.","He is engineer.","He engineer."],a:0,why:"قبل الوظيفة نحط a / an، و engineer تبدأ بصوت حرف علة ← an engineer."},
+   {q:"Where does your son live?",qa:"وين يسكن ولدك؟",opts:["He lives in Jeddah.","He live in Jeddah.","He is live in Jeddah."],a:0,why:"he ← نضيف s: lives. وما نحط is قبل فعل."}
+  ]},
+  {type:"truefalse",skill:"G",title:"الجملة صحيحة أو فيها خطأ؟",items:[
+   {pic:"📧",en:"My wife checks her email every morning.",ok:true,why:"صحيحة: my wife = she ← checks بـ s."},
+   {pic:"🚗",en:"He go to work by car.",ok:false,why:"الصحيح: He goes to work by car."},
+   {pic:"🩺",en:"My brother is a doctor.",ok:true,why:"صحيحة: فيها a قبل الوظيفة."},
+   {pic:"📖",en:"I like read in the evening.",ok:false,why:"بعد like نستخدم ing: I like reading."}
+  ]},
+  {type:"speak",items:[{en:"I go to work at seven.",ar:"أروح الدوام الساعة سبع."},{en:"My wife checks her email.",ar:"زوجتي تشيك على إيميلها."},{en:"My brother is a doctor.",ar:"أخوي طبيب."}],title:"قل الجملة"},
+  {type:"break"},
+{type:"rule",title:"كلمات الشاشة: إعدادات الجوال والتطبيقات",ar:"الأوامر في الجوال تجي بصيغة الأمر (فعل في أول الجملة):\n• Tap = اضغط (بإصبعك)  • Turn on / Turn off = شغّل / طفّي\n• Enter your password = أدخل كلمة المرور\n• Update now / Later = حدّث الآن / لاحقًا\n• Low battery = البطارية ضعيفة  • Connected = متصل\n• Settings ← Language = غيّر لغة الجوال\n• Download = تنزيل، Allow / Don't allow = اسمح / لا تسمح",ex:[{en:"Tap Settings.",ar:"اضغط الإعدادات."},{en:"Turn on Wi-Fi.",ar:"شغّل الواي فاي."},{en:"Enter your password.",ar:"أدخل كلمة المرور."},{en:"A new update is available.",ar:"فيه تحديث جديد متوفر."},{en:"Allow notifications?",ar:"تسمح بالإشعارات؟"}]},
+  {type:"read",title:"اقرأ رسائل الجوال وجاوب",tip:"هذي رسائل حقيقية تطلع لك في الجوال. اقرأ السؤال أول، بعدين دوّر الكلمة في الرسائل.",passage:{en:"🔋 Low battery: 10% remaining. Turn on Low Power Mode?  [Turn On] [Cancel]\n🔄 Software Update: iOS 18.2 is available. Your phone will restart.  [Update Now] [Later]\n🔔 \"WhatsApp\" would like to send you notifications.  [Allow] [Don't Allow]\n📶 Wi-Fi: Home_Network — Connected",ar:"🔋 البطارية ضعيفة: باقي 10٪. تشغيل وضع توفير الطاقة؟ [تشغيل] [إلغاء]\n🔄 تحديث النظام: الإصدار 18.2 متوفر. جوالك بيعيد التشغيل. [حدّث الآن] [لاحقًا]\n🔔 «واتساب» يبي يرسل لك إشعارات. [اسمح] [لا تسمح]\n📶 الواي فاي: شبكة البيت — متصل"},items:[
+   {q:"How much battery is left?",opts:["10%","18%","100%"],a:0,why:"remaining = الباقي: 10% remaining."},
+   {q:"You don't want to update now. What do you tap?",opts:["Later","Update Now","Allow"],a:0,why:"Later = لاحقًا، يعني مو الحين."},
+   {q:"What will happen if you update?",opts:["The phone will restart.","The battery will be full.","WhatsApp will close forever."],a:0,why:"في الرسالة: Your phone will restart = جوالك بيعيد التشغيل."},
+   {q:"Is the phone connected to Wi-Fi?",opts:["Yes, it is.","No, it isn't.","Yes, it does."],a:0,why:"مكتوب Connected = متصل. والسؤال بـ Is فالجواب: Yes, it is."}
+  ]},
+  {type:"cloze",title:"أكمل الجملة (كتابة)",tip:"فكّر قبل ما تكتب: الفاعل he / she؟ أضف s أو استخدم does. ما فيه فعل؟ is.",items:[
+   {en:"My son ___ to school by bus. (go)",ar:"ولدي يروح المدرسة بالباص.",a:["goes"],why:"my son = he ← go تصير goes."},
+   {en:"___ your wife work?",ar:"هل زوجتك تشتغل؟",a:["does"],why:"your wife = she والجملة فيها فعل (work) ← Does."},
+   {en:"We ___ in Riyadh. (live)",ar:"نسكن في الرياض.",a:["live"],why:"we ← الفعل بدون s."},
+   {en:"Tap ___ to change the language.",ar:"اضغط الإعدادات عشان تغيّر اللغة.",a:["settings"],why:"تغيير اللغة يكون من Settings (الإعدادات)."},
+   {en:"Turn ___ Wi-Fi to connect to the internet.",ar:"شغّل الواي فاي عشان تتصل بالإنترنت.",a:["on"],why:"Turn on = شغّل، Turn off = طفّي."}
+  ]},
+  {type:"write",count:3,words:["battery","update","password","language","download"],tip:"اسمع الكلمة واكتبها. هذي كلمات تكتبها أو تشوفها في الجوال كثير."},
+  {type:"build",skill:"G",items:[
+   {en:"My wife works in a school.",ar:"زوجتي تشتغل في مدرسة.",why:"my wife = she ← works بـ s."},
+   {en:"Do you have the Wi-Fi password?",ar:"عندك كلمة مرور الواي فاي؟",why:"السؤال مع you يبدأ بـ Do، و have بدون s."},
+   {en:"My phone needs an update.",ar:"جوالي يحتاج تحديث.",why:"my phone = it ← needs بـ s، و an قبل update لأنها تبدأ بصوت حرف علة."}
+  ]},
+  {type:"speak",title:"محادثة جاهزة: اطلب مساعدة",items:[{en:"Could you help me with my phone?",ar:"ممكن تساعدني في جوالي؟"},{en:"What is the Wi-Fi password?",ar:"وش كلمة مرور الواي فاي؟"},{en:"My battery is low.",ar:"بطاريتي ضعيفة."}]}
+ ],
+ learned:["I go / he goes = s مع شخص واحد غيري","Do you…? ← I do / I don't. Does he…? ← he does / he doesn't","He is a doctor / an engineer = a / an قبل الوظيفة","I like reading = like + ing","Settings / Notifications / Update / Password / Language / Download = كلمات الجوال","Tap / Turn on / Turn off / Enter / Allow / Later = أوامر الشاشة"],
+ challenge:"اليوم غيّر لغة جوالك للإنجليزي لمدة يوم كامل 📱 (Settings ← General ← Language & Region)، وكل ما شفت كلمة من درس اليوم قلها بصوت عالي. وقل لزوجتك أو أحد أولادك جملتين عن يومك: I go to work at… / I check my email…"
+},
 /*NEXT_LESSON*/
 ];
 
@@ -552,7 +738,7 @@ const PLACEMENT={n:0,v:2,placement:true,title:"تقييم المستوى",hello:
 const CHILDREN=/*KIDS*/[]/*END*/;
 const PRELV={"child1":6,"child2":8,"child3":6};
 /* الدروس المنجزة لكل معرّف (أرقام فقط، بدون أسماء) — تحدّثها المهمة اليومية، عشان لو انمسحت بيانات الجوال أو فتح من متصفح ثاني ما يضيع تقدّمه */
-const PREDONE={"child2":{"2":68},"child3":{"1001":66}};
+const PREDONE={"child1":{"2":71},"child2":{"2":68},"child3":{"1001":66}};
 const PAGE_URL="https://hassan-i-alhaddad.github.io/english-daily/";
 const APP=/github\.io$/.test(location.hostname);
 const DASH_URL="https://claude.ai/artifact/KuAGBtti7fLYNDg633cY4X";
