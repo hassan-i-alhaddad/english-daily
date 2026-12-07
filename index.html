@@ -613,7 +613,8 @@ function kidById(id){return KIDS.find(k=>k.id===id)||LS.get('kid.'+id,null)}
 function setCur(id){const k=kidById(id);if(!k)return false;const loc=LS.get('kid.'+id,{})||{};CUR={id,name:k.name,g:k.g,nameEn:loc.nameEn||k.nameEn||'',grade:k.grade||loc.grade||'',retest:+k.retest||0,lv:+(k.level||LS.get('lvl.'+id,0)||PRELV[id]||0)||0};LS.set('cur',id);head();return true}
 function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});return(k.d===today()||k.d===yday())?k.n:0}
 function head(){const p=$('#pts'),w=$('#who'),sk=$('#stk');const n=streak();sk.hidden=!n;sk.textContent='🔥 '+n;if(CUR){p.hidden=false;p.textContent='⭐ '+(LS.get('pts.'+CUR.id,0));w.hidden=false;w.textContent=first(CUR.name)}else{p.hidden=true;w.hidden=true}}
-$('#who').onclick=()=>{LS.set('cur',null);CUR=null;head();if(location.hash.length>1)location.hash='';else setupView(null,true)};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+$('#who').onclick=()=>{if(!confirm('تبي تبدّل المتعلّم؟ (تقدّمك محفوظ وتقدر ترجع له)'))return;LS.set('cur',null);CUR=null;head();if(location.hash.length>1)location.hash='';else setupView(null,true)};
 const doneMap=()=>CUR?Object.assign({},PREDONE[CUR.id]||{},LS.get('done.'+CUR.id,{})):{};
 
 /* ===== التوجيه ===== */
@@ -634,18 +635,20 @@ addEventListener('hashchange',route);
 
 function setupView(id,pickOnly){
  VIEW='setup';CUR=null;head();
- const known=KIDS.length&&!id;
+ const loc=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^en\.kid\./.test(k)){const v=JSON.parse(localStorage.getItem(k));if(v&&v.id&&v.name&&!KIDS.some(x=>x.id===v.id))loc.push(v)}}}catch(e){}
+ const ALLK=KIDS.concat(loc);const known=ALLK.length&&!id;
  let g='';
  app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">أهلًا! أنا هوهو البومة 🦉 ${known?'مين يتعلّم اليوم؟':'وش اسمك؟'}</div></div>
- ${known?`<div class="list">${KIDS.map(k=>`<button class="btn ghost" data-k="${esc(k.id)}" style="width:100%;margin-bottom:8px">${esc(k.name)}</button>`).join('')}</div><h2>أو شخص جديد</h2>`:''}
+ ${known?`<div class="list">${ALLK.map(k=>`<button class="btn ghost" data-k="${esc(k.id)}" style="width:100%;margin-bottom:8px">${esc(k.name)}</button>`).join('')}</div><h2>أو شخص جديد</h2>`:''}
  <form id="sf"><label class="field">الاسم<input id="nm" autocomplete="off" required maxlength="30"></label>
  <div class="seg" role="group" aria-label="ذكر أو أنثى"><button type="button" class="btn ghost" data-g="m">👨 ذكر</button><button type="button" class="btn ghost" data-g="f">👩 أنثى</button></div>
+ ${id?'':`<label class="field">رقمك (آخر رقم في رابطك الخاص، مثلًا #child3 يعني 3)<select id="cn"><option value="">— ما عندي رابط —</option>${[1,2,3,4,5,6,7,8,9].map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>`}
  <label class="field">الصف الدراسي (أو «بالغ» للكبار)<select id="gr"><option value="">—</option>${GRADES.map(x=>`<option>${x}</option>`).join('')}</select></label>
  <p><button class="btn sun" style="width:100%">يلا نبدأ!</button></p><p class="muted" id="err"></p></form>`;
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{LS.set('cur',b.dataset.k);route()});
  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{g=b.dataset.g;app.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b))});
  $('#sf').onsubmit=e=>{e.preventDefault();const name=$('#nm').value.trim();if(!name||!g){$('#err').textContent='اكتب الاسم واختر ذكر أو أنثى.';return}
-  const nid=id||('kid-'+Date.now().toString(36));LS.set('kid.'+nid,{id:nid,name,g,grade:$('#gr').value});LS.set('cur',nid);route()};
+  const cn=$('#cn')&&$('#cn').value;const nid=id||(cn?'child'+cn:'kid-'+Date.now().toString(36));LS.set('kid.'+nid,{id:nid,name,g,grade:$('#gr').value});LS.set('cur',nid);route()};
 }
 
 function homeView(L){
