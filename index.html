@@ -1170,6 +1170,17 @@ let DEFERRED=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFERRED=e;const b=$('#inst');if(b)b.hidden=false});
 document.addEventListener('click',e=>{if(e.target.closest('#inst')&&DEFERRED){DEFERRED.prompt();DEFERRED.userChoice.finally(()=>{DEFERRED=null;const b=$('#inst');if(b)b.hidden=true})}});
 if(APP&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* الدروس الجديدة تنزل يوميًا من جدول Google عام (بدون أسماء): صف state فيه PRELV/PREDONE، وكل صف lesson فيه درس JSON */
+const LESSONS_SHEET='1F1AnJ_yZq7MynBdzpPcLpEMCLM8s2g816vzSUMK4Rmw';
+function applyRemote(rows){let ch=0;(rows||[]).forEach(r=>{try{const c=(r&&r.c)||[];const k=c[0]&&c[0].v,j=c[2]&&c[2].v;if(!j)return;const o=JSON.parse(j);
+ if(k==='state'){if(o.PRELV)Object.assign(PRELV,o.PRELV);if(o.PREDONE)for(const id in o.PREDONE)PREDONE[id]=Object.assign(PREDONE[id]||{},o.PREDONE[id]);ch++}
+ else if(o&&o.n&&Array.isArray(o.steps)&&!LESSONS.some(l=>l.n===o.n)){LESSONS.push(o);ch++}}catch(e){}});return ch}
+function loadRemote(){try{applyRemote(LS.get('remote',[]))}catch(e){}
+ const cb='__rl'+Date.now(),s=document.createElement('script');
+ window[cb]=res=>{try{delete window[cb];s.remove();const rows=res&&res.table&&res.table.rows;if(!rows)return;LS.set('remote',rows);if(applyRemote(rows)&&(VIEW==='home'||VIEW==='setup'))route()}catch(e){}};
+ s.onerror=()=>{try{delete window[cb]}catch(e){}};
+ s.src='https://docs.google.com/spreadsheets/d/'+LESSONS_SHEET+'/gviz/tq?tqx=responseHandler:'+cb+'&sheet=lessons&headers=1&t='+Date.now();document.head.appendChild(s)}
+try{loadRemote()}catch(e){}
 if(!location.hash.slice(1)){app.innerHTML='<p class="muted">…</p>';DBP.then(db=>{if(db&&!location.hash.slice(1))location.hash='parent';else route()})}else route();
 }
 </script>
