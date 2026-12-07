@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>إنجليزي كل يوم</title>
 <link rel="manifest" href="manifest.webmanifest">
+<script>/* كل متعلّم يثبّت نسخته: التطبيق المثبّت يفتح على رقمه دائمًا */(function(){var m=(location.hash.match(/^#child(\d)$/)||[])[1]||((location.search.match(/[?&]u=child(\d)/)||[])[1]);if(m)document.querySelector('link[rel=manifest]').href='manifest-child'+m+'.webmanifest'})();</script>
 <meta name="theme-color" content="#5b3cc4">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -624,6 +625,7 @@ function route(){
  $('#bar').hidden=true;
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==='parent')return parentView();
+ const uq=(location.search.match(/[?&]u=(child\d+)/)||[])[1];if(uq&&!h)LS.set('cur',uq);
  let m=h.match(/^child(\d+)$/);if(m)LS.set('cur','child'+m[1]);
  const cid=LS.get('cur',null);
  if(!cid||!setCur(cid))return setupView(cid&&/^child\d+$/.test(cid)?cid:null);
