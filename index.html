@@ -549,7 +549,9 @@ const PLACEMENT={n:0,v:2,placement:true,title:"تقييم المستوى",hello:
  ]};
 /* الأبناء (تُحدَّث يوميًا من لوحة ولي الأمر) */
 const CHILDREN=/*KIDS*/[]/*END*/;
-const PRELV={"child1":6,"child2":8};
+const PRELV={"child1":6,"child2":8,"child3":6};
+/* الدروس المنجزة لكل معرّف (أرقام فقط، بدون أسماء) — تحدّثها المهمة اليومية، عشان لو انمسحت بيانات الجوال أو فتح من متصفح ثاني ما يضيع تقدّمه */
+const PREDONE={"child2":{"2":68},"child3":{"1001":66}};
 const PAGE_URL="https://hassan-i-alhaddad.github.io/english-daily/";
 const APP=/github\.io$/.test(location.hostname);
 const DASH_URL="https://claude.ai/artifact/KuAGBtti7fLYNDg633cY4X";
@@ -612,7 +614,7 @@ function setCur(id){const k=kidById(id);if(!k)return false;const loc=LS.get('kid
 function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});return(k.d===today()||k.d===yday())?k.n:0}
 function head(){const p=$('#pts'),w=$('#who'),sk=$('#stk');const n=streak();sk.hidden=!n;sk.textContent='🔥 '+n;if(CUR){p.hidden=false;p.textContent='⭐ '+(LS.get('pts.'+CUR.id,0));w.hidden=false;w.textContent=first(CUR.name)}else{p.hidden=true;w.hidden=true}}
 $('#who').onclick=()=>{LS.set('cur',null);CUR=null;head();if(location.hash.length>1)location.hash='';else setupView(null,true)};
-const doneMap=()=>CUR?LS.get('done.'+CUR.id,{}):{};
+const doneMap=()=>CUR?Object.assign({},PREDONE[CUR.id]||{},LS.get('done.'+CUR.id,{})):{};
 
 /* ===== التوجيه ===== */
 let VIEW='';
