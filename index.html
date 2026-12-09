@@ -764,7 +764,7 @@ const AUD=()=>CUR&&/بالغ/.test(CUR.grade||'')?'adult':'kid';
 /* مسار كل متعلّم مستقل: الدروس المشتركة لفئته + دروسه الخاصة (for:id)، بالترتيب، وما ينفتح درس إلا بعد إنهاء اللي قبله */
 const MINE=()=>LESSONS.filter(l=>l.for?l.for===(CUR&&CUR.id):((l.aud||'kid')===AUD()&&!(l.maxLv&&CUR&&CUR.lv>l.maxLv))).sort((a,b)=>a.n-b.n);
 const latest=()=>{const s=MINE(),dm=doneMap();return s.find(l=>dm[l.n]==null)||s[s.length-1]||LESSONS[LESSONS.length-1]};
-const lno=l=>MINE().indexOf(l)+1||l.no||l.n;
+const lno=l=>l.num||MINE().indexOf(l)+1||l.no||l.n;
 const locked=l=>{const s=MINE();return s.indexOf(l)>s.indexOf(latest())};
 const lateDays=l=>l&&l.d?Math.max(0,Math.round((new Date(today())-new Date(l.d))/864e5)):0;
 const dd=n=>n==1?'يوم':n==2?'يومين':n<=10?n+' أيام':n+' يوم';
@@ -1219,7 +1219,7 @@ function syncState(o){try{
  if(o.FAMILY)FAMILY=o.FAMILY}catch(e){}}
 function applyRemote(rows){let ch=0;(rows||[]).forEach(r=>{try{const c=(r&&r.c)||[];const k=c[0]&&c[0].v,j=c[2]&&c[2].v;if(!j)return;const o=JSON.parse(j);
  if(k==='state'){if(o.PRELV)Object.assign(PRELV,o.PRELV);if(o.PREDONE)for(const id in o.PREDONE)PREDONE[id]=Object.assign(PREDONE[id]||{},o.PREDONE[id]);syncState(o);ch++}
- else if(o&&o.n&&Array.isArray(o.steps)&&!LESSONS.some(l=>l.n===o.n)){LESSONS.push(o);ch++}}catch(e){}});return ch}
+ else if(o&&o.n&&Array.isArray(o.steps)){const ix=LESSONS.findIndex(l=>l.n===o.n);o._r=1;if(ix<0){LESSONS.push(o);ch++}else if(LESSONS[ix]._r&&JSON.stringify(LESSONS[ix])!==JSON.stringify(o)){LESSONS[ix]=o;ch++}}}catch(e){}});return ch}
 function loadRemote(){try{applyRemote(LS.get('remote',[]))}catch(e){}
  const cb='__rl'+Date.now(),s=document.createElement('script');
  window[cb]=res=>{try{delete window[cb];s.remove();const rows=res&&res.table&&res.table.rows;if(!rows)return;LS.set('remote',rows);if(applyRemote(rows)&&(VIEW==='home'||VIEW==='setup'))route()}catch(e){}};
