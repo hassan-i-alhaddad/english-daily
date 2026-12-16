@@ -710,7 +710,7 @@ const GRADES=['بالغ','روضة','أول ابتدائي','ثاني ابتدا
 const PLACEMENT={n:0,v:2,form:"KA",placement:true,title:"تقييم المستوى",hello:"Hi!",
  intro:"أسئلة تبدأ سهلة وتصعب شوي شوي (من الحروف لين القواعد المتقدمة)، وتوقف لما توصل حدّك. عادي لو ما {عرفت|عرفتِ}، {اختر|اختاري} اللي {تحسّه|تحسّينه} صح.",
  words:[{en:"sun",ar:"شمس",pic:"☀️"},{en:"bed",ar:"سرير",pic:"🛏️"},{en:"fish",ar:"سمكة",pic:"🐟"},{en:"hat",ar:"قبعة",pic:"🎩"},{en:"map",ar:"خريطة",pic:"🗺️"},{en:"dog",ar:"كلب",pic:"🐶"},{en:"pen",ar:"قلم",pic:"🖊️"},{en:"cup",ar:"كوب",pic:"☕"},{en:"cat",ar:"قطة",pic:"🐱"},{en:"bus",ar:"باص",pic:"🚌"},{en:"box",ar:"صندوق",pic:"📦"},{en:"leg",ar:"رجل",pic:"🦵"},
-  {en:"school",ar:"مدرسة",pic:""},{en:"teacher",ar:"معلّم",pic:""},{en:"family",ar:"عائلة",pic:""},{en:"water",ar:"ماء",pic:""},{en:"happy",ar:"سعيد",pic:""},{en:"house",ar:"بيت",pic:""},{en:"friend",ar:"صديق",pic:""},{en:"eat",ar:"يأكل",pic:""}],
+  {en:"breakfast",ar:"فطور",pic:""},{en:"library",ar:"مكتبة",pic:""},{en:"sometimes",ar:"أحيانًا",pic:""},{en:"dangerous",ar:"خطير",pic:""},{en:"holiday",ar:"إجازة",pic:""},{en:"cousin",ar:"ولد العم / الخال",pic:""},{en:"quiet",ar:"هادئ",pic:""},{en:"borrow",ar:"يستلف",pic:""}],
  steps:[
   {type:"letterlisten",letters:["A","B","D","E","G","H","J","M","P","R","S","T","W","Y"],count:4,sec:"L",title:"أي حرف {سمعت|سمعتِ}؟"},
   {type:"casematch",letters:["A","B","D","E","G","H","J","M","Q","R","T"],sec:"L"},
@@ -719,15 +719,15 @@ const PLACEMENT={n:0,v:2,form:"KA",placement:true,title:"تقييم المستو
   {type:"write",words:["sun","dog","map"],count:2,sec:"D"},
   {type:"truefalse",sec:"S",items:[{pic:"🐶",en:"It is a dog.",ok:true},{pic:"☀️",en:"It is a cup.",ok:false},{pic:"🚌",en:"This is a bus.",ok:true},{pic:"📖",en:"I can see a hat.",ok:false}]},
   {type:"build",sec:"S",items:[{en:"I like my cat.",ar:"أحب قطتي."},{en:"This is a big book.",ar:"هذا كتاب كبير."}]},
-  {type:"meaning",words:["school","teacher","family","water","happy","house","friend","eat"],count:5,noPic:true,sec:"V"},
+  {type:"meaning",words:["breakfast","library","sometimes","dangerous","holiday","cousin","quiet","borrow"],count:5,noPic:true,sec:"V"},
   {type:"chat",sec:"G",items:[
-   {q:"Are you a student?",qa:"هل أنت طالب؟",opts:["Yes, I am.","Yes, I is.","Yes, I are."],a:0},
-   {q:"How old are you?",qa:"كم عمرك؟",opts:["I am ten years old.","I have ten years.","I ten old."],a:0},
-   {q:"What do you do every morning?",qa:"ماذا تفعل كل صباح؟",opts:["I go to school.","I goes to school.","I going school."],a:0},
+   {q:"Did you watch TV yesterday?",qa:"هل شاهدت التلفزيون أمس؟",opts:["Yes, I did.","Yes, I watched.","Yes, I do."],a:0},
+   {q:"How often do you visit your grandma?",qa:"كم مرة تزور جدتك؟",opts:["I visit her every Friday.","I visiting her every Friday.","I visits her every Friday."],a:0},
+   {q:"What do you do every morning?",qa:"ماذا تفعل كل صباح؟",opts:["I go to school.","I goes to school.","I am go to school."],a:0},
    {q:"Does your brother like football?",qa:"هل يحب أخوك كرة القدم؟",opts:["Yes, he does.","Yes, he do.","Yes, he like."],a:0},
    {q:"Where were you yesterday?",qa:"أين كنت أمس؟",opts:["I was at home.","I am at home yesterday.","I were at home."],a:0}]},
   {type:"read",sec:"C",passage:{en:"Omar lives in Jeddah with his family. Every Friday, he goes to the beach with his father and his little sister. Last week, the weather was very hot, so they swam in the sea and ate ice cream. Omar wants to be a marine scientist when he grows up because he loves fish."},items:[
-   {q:"Where does Omar live?",opts:["In Jeddah.","In Riyadh.","In Dammam."],a:0},
+   {q:"In the text, \"grows up\" means…",opts:["becomes an adult","gets taller today","goes to the beach"],a:0},
    {q:"When do they go to the beach?",opts:["Every Friday.","Every Monday.","Every morning."],a:0},
    {q:"Why did they swim last week?",opts:["Because it was very hot.","Because it was cold.","Because Omar was sick."],a:0},
    {q:"What does Omar want to be?",opts:["A marine scientist.","A teacher.","A pilot."],a:0}]},
@@ -747,7 +747,7 @@ const PLACEMENT={n:0,v:2,form:"KA",placement:true,title:"تقييم المستو
 const PL_KB={n:0,v:2,form:"KB",placement:true,title:"تقييم المستوى",hello:"Hi!",
  intro:"أسئلة تبدأ سهلة وتصعب شوي شوي (من الحروف لين القواعد المتقدمة)، وتوقف لما توصل حدّك. عادي لو ما {عرفت|عرفتِ}، {اضغط|اضغطي} «ما أعرف» بدل التخمين.",
  words:[{en:"pig",ar:"خنزير",pic:"🐷"},{en:"van",ar:"شاحنة صغيرة",pic:"🚐"},{en:"web",ar:"شبكة عنكبوت",pic:"🕸️"},{en:"jam",ar:"مربّى",pic:"🍓"},{en:"top",ar:"قمّة",pic:"🏔️"},{en:"net",ar:"شبكة",pic:"🥅"},{en:"hen",ar:"دجاجة",pic:"🐔"},{en:"bag",ar:"حقيبة",pic:"👜"},{en:"pin",ar:"دبوس",pic:"📌"},{en:"fox",ar:"ثعلب",pic:"🦊"},{en:"bat",ar:"خفاش",pic:"🦇"},{en:"sun",ar:"شمس",pic:"☀️"},{en:"cat",ar:"قطة",pic:"🐱"},{en:"bed",ar:"سرير",pic:"🛏️"},
-  {en:"window",ar:"نافذة",pic:""},{en:"mother",ar:"أم",pic:""},{en:"hungry",ar:"جائع",pic:""},{en:"street",ar:"شارع",pic:""},{en:"sleep",ar:"ينام",pic:""},{en:"big",ar:"كبير",pic:""},{en:"run",ar:"يركض",pic:""},{en:"book",ar:"كتاب",pic:""}],
+  {en:"kitchen",ar:"مطبخ",pic:""},{en:"dentist",ar:"طبيب أسنان",pic:""},{en:"usually",ar:"عادةً",pic:""},{en:"careful",ar:"حذِر",pic:""},{en:"village",ar:"قرية",pic:""},{en:"neighbor",ar:"جار",pic:""},{en:"empty",ar:"فاضي",pic:""},{en:"forget",ar:"ينسى",pic:""}],
  steps:[
   {type:"letterlisten",letters:["B","C","F","K","L","N","O","P","U","V","Z","I","D","S"],count:4,sec:"L",title:"أي حرف {سمعت|سمعتِ}؟"},
   {type:"casematch",letters:["B","F","K","L","N","P","U","Y","Z","E","G"],sec:"L"},
@@ -756,15 +756,15 @@ const PL_KB={n:0,v:2,form:"KB",placement:true,title:"تقييم المستوى",
   {type:"write",words:["cat","sun","bed"],count:2,sec:"D"},
   {type:"truefalse",sec:"S",items:[{pic:"🐱",en:"It is a cat.",ok:true},{pic:"🚌",en:"It is a fish.",ok:false},{pic:"🍓",en:"This is a red apple.",ok:false},{pic:"🛏️",en:"This is a bed.",ok:true}]},
   {type:"build",sec:"S",items:[{en:"My bag is red.",ar:"حقيبتي حمراء."},{en:"I can see a big dog.",ar:"أشوف كلب كبير."}]},
-  {type:"meaning",words:["window","mother","hungry","street","sleep","big","run","book"],count:5,noPic:true,sec:"V"},
+  {type:"meaning",words:["kitchen","dentist","usually","careful","village","neighbor","empty","forget"],count:5,noPic:true,sec:"V"},
   {type:"chat",sec:"G",items:[
-   {q:"Is your sister at school?",qa:"هل أختك في المدرسة؟",opts:["Yes, she is.","Yes, she are.","Yes, she am."],a:0},
-   {q:"What's your favorite color?",qa:"ما لونك المفضل؟",opts:["My favorite color is blue.","My favorite is color blue.","I blue favorite."],a:0},
-   {q:"What does your father do on Friday?",qa:"ماذا يفعل أبوك يوم الجمعة؟",opts:["He goes to the mosque.","He go to the mosque.","He going mosque."],a:0},
+   {q:"Where did you go last weekend?",qa:"وين رحت نهاية الأسبوع الماضي؟",opts:["I went to the park.","I go to the park last weekend.","I goed to the park."],a:0},
+   {q:"Are there any apples in the fridge?",qa:"فيه تفاح في الثلاجة؟",opts:["Yes, there are some.","Yes, there is some.","Yes, they are some."],a:0},
+   {q:"What does your father do on Friday?",qa:"ماذا يفعل أبوك يوم الجمعة؟",opts:["He goes to the mosque.","He go to the mosque.","He is go to the mosque."],a:0},
    {q:"Do you like milk?",qa:"هل تحب الحليب؟",opts:["No, I don't.","No, I doesn't.","No, I not."],a:0},
    {q:"What did you eat yesterday?",qa:"ماذا أكلت أمس؟",opts:["I ate rice and chicken.","I eat rice yesterday.","I eated rice."],a:0}]},
   {type:"read",sec:"C",passage:{en:"Sara is eleven years old. She lives in Abha with her parents and two brothers. Every morning, she walks to school with her friend Huda. Yesterday it rained a lot, so her father drove them to school. Sara loves reading stories, and she wants to be a writer one day."},items:[
-   {q:"How old is Sara?",opts:["Eleven.","Twelve.","Ten."],a:0},
+   {q:"What can we guess about Sara?",opts:["She likes books.","She doesn't like school.","She lives alone."],a:0},
    {q:"How does Sara usually go to school?",opts:["She walks.","She takes the bus.","Her father drives her."],a:0},
    {q:"Why did her father drive them yesterday?",opts:["Because it rained a lot.","Because Sara was late.","Because Huda was sick."],a:0},
    {q:"What does Sara want to be?",opts:["A writer.","A doctor.","A teacher."],a:0}]},
@@ -784,7 +784,7 @@ const PL_KB={n:0,v:2,form:"KB",placement:true,title:"تقييم المستوى",
 const PL_AA={n:0,v:2,form:"AA",aud:"adult",placement:true,title:"تقييم المستوى",hello:"Hello!",
  intro:"أسئلة من الحياة اليومية تبدأ سهلة وتصعب شوي شوي، وأولها استماع لجمل قصيرة. إذا ما {عرفت|عرفتِ} الجواب {اضغط|اضغطي} «ما أعرف» بدل التخمين، عشان تطلع الدروس على قدّك بالضبط.",
  words:[{en:"phone",ar:"جوال",pic:"📱"},{en:"car",ar:"سيارة",pic:"🚗"},{en:"key",ar:"مفتاح",pic:"🔑"},{en:"bag",ar:"حقيبة",pic:"👜"},{en:"bed",ar:"سرير",pic:"🛏️"},{en:"cup",ar:"كوب",pic:"☕"},{en:"map",ar:"خريطة",pic:"🗺️"},{en:"bus",ar:"باص",pic:"🚌"},{en:"pen",ar:"قلم",pic:"🖊️"},
-  {en:"work",ar:"عمل / يعمل",pic:""},{en:"money",ar:"فلوس",pic:""},{en:"price",ar:"سعر",pic:""},{en:"doctor",ar:"طبيب",pic:""},{en:"weekend",ar:"نهاية الأسبوع",pic:""},{en:"cheap",ar:"رخيص",pic:""},{en:"busy",ar:"مشغول",pic:""},{en:"order",ar:"يطلب / طلب",pic:""}],
+  {en:"receipt",ar:"إيصال",pic:""},{en:"delivery",ar:"توصيل",pic:""},{en:"borrow",ar:"يستلف",pic:""},{en:"enough",ar:"كافي",pic:""},{en:"salary",ar:"راتب",pic:""},{en:"available",ar:"متوفر",pic:""},{en:"refund",ar:"استرجاع المبلغ",pic:""},{en:"crowded",ar:"زحمة",pic:""}],
  steps:[
   {type:"chat",listen:true,sec:"A",nogate:true,title:"اسمع وجاوب 🎧",tip:"اضغط 🔊 واسمع السؤال، وتقدر تسمعه مرة ثانية.",items:[
    {q:"What's your name?",qa:"ما اسمك؟",opts:["My name is Ahmed.","I'm fine, thanks.","Yes, I am."],a:0},
@@ -797,15 +797,15 @@ const PL_AA={n:0,v:2,form:"AA",aud:"adult",placement:true,title:"تقييم ال
   {type:"write",words:["car","bus","pen"],count:2,sec:"D"},
   {type:"truefalse",sec:"S",items:[{pic:"📱",en:"This is a phone.",ok:true},{pic:"🔑",en:"This is a car.",ok:false},{pic:"☕",en:"The coffee is hot.",ok:true},{pic:"🚌",en:"I can see a red key.",ok:false}]},
   {type:"build",sec:"S",items:[{en:"I work in Riyadh.",ar:"أشتغل في الرياض."},{en:"My phone is new.",ar:"جوالي جديد."}]},
-  {type:"meaning",words:["work","money","price","doctor","weekend","cheap","busy","order"],count:5,noPic:true,sec:"V"},
+  {type:"meaning",words:["receipt","delivery","borrow","enough","salary","available","refund","crowded"],count:5,noPic:true,sec:"V"},
   {type:"chat",sec:"G",items:[
-   {q:"Are you married?",qa:"هل أنت متزوج؟",opts:["Yes, I am.","Yes, I is.","Yes, I married."],a:0},
-   {q:"What do you do?",qa:"وش شغلك؟",opts:["I'm a teacher.","I do fine.","I'm thirty."],a:0},
-   {q:"What time do you usually wake up?",qa:"متى تصحى عادةً؟",opts:["I usually wake up at six.","I usually wakes up at six.","I waking up six."],a:0},
+   {q:"Did you call the bank yesterday?",qa:"اتصلت على البنك أمس؟",opts:["Yes, I did.","Yes, I called.","Yes, I do."],a:0},
+   {q:"How often do you go to the gym?",qa:"كم مرة تروح النادي؟",opts:["I go twice a week.","I going twice a week.","I goes twice a week."],a:0},
+   {q:"What time do you usually wake up?",qa:"متى تصحى عادةً؟",opts:["I usually wake up at six.","I usually wakes up at six.","I am usually wake up at six."],a:0},
    {q:"Does your wife drink coffee?",qa:"هل زوجتك تشرب قهوة؟",opts:["Yes, she does.","Yes, she do.","Yes, she drink."],a:0},
    {q:"Where were you last weekend?",qa:"وين كنت نهاية الأسبوع الماضي؟",opts:["I was in Jeddah.","I am in Jeddah last weekend.","I were in Jeddah."],a:0}]},
   {type:"read",sec:"C",passage:{en:"Khalid ordered a new phone from an online store on Sunday. The website said it would arrive in three days, but the delivery came on Thursday. The box was fine, but the phone charger was missing. Khalid called customer service, and they sent him a new charger for free."},items:[
-   {q:"Where did Khalid buy the phone?",opts:["From an online store.","From a shop in the mall.","From his friend."],a:0},
+   {q:"Was the delivery on time?",opts:["No, it was late.","Yes, it came early.","Yes, it came on Sunday."],a:0},
    {q:"When did the delivery arrive?",opts:["On Thursday.","On Sunday.","After three weeks."],a:0},
    {q:"What was the problem?",opts:["The charger was missing.","The box was broken.","The phone was the wrong color."],a:0},
    {q:"How did customer service help?",opts:["They sent a new charger for free.","They gave him his money back.","They sent a new phone."],a:0}]},
@@ -825,7 +825,7 @@ const PL_AA={n:0,v:2,form:"AA",aud:"adult",placement:true,title:"تقييم ال
 const PL_AB={n:0,v:2,form:"AB",aud:"adult",placement:true,title:"تقييم المستوى",hello:"Hello!",
  intro:"أسئلة من الحياة اليومية تبدأ سهلة وتصعب شوي شوي، وأولها استماع لجمل قصيرة. إذا ما {عرفت|عرفتِ} الجواب {اضغط|اضغطي} «ما أعرف» بدل التخمين، عشان تطلع الدروس على قدّك بالضبط.",
  words:[{en:"door",ar:"باب",pic:"🚪"},{en:"watch",ar:"ساعة يد",pic:"⌚"},{en:"chair",ar:"كرسي",pic:"🪑"},{en:"bread",ar:"خبز",pic:"🍞"},{en:"plane",ar:"طيارة",pic:"✈️"},{en:"book",ar:"كتاب",pic:"📖"},{en:"cat",ar:"قطة",pic:"🐱"},{en:"bag",ar:"حقيبة",pic:"👜"},{en:"cup",ar:"كوب",pic:"☕"},
-  {en:"office",ar:"مكتب",pic:""},{en:"bill",ar:"فاتورة",pic:""},{en:"appointment",ar:"موعد",pic:""},{en:"pharmacy",ar:"صيدلية",pic:""},{en:"traffic",ar:"زحمة",pic:""},{en:"expensive",ar:"غالي",pic:""},{en:"tired",ar:"تعبان",pic:""},{en:"pay",ar:"يدفع",pic:""}],
+  {en:"booking",ar:"حجز",pic:""},{en:"discount",ar:"خصم",pic:""},{en:"colleague",ar:"زميل عمل",pic:""},{en:"nearby",ar:"قريب",pic:""},{en:"spend",ar:"يصرف",pic:""},{en:"fix",ar:"يصلّح",pic:""},{en:"bill",ar:"فاتورة",pic:""},{en:"appointment",ar:"موعد",pic:""}],
  steps:[
   {type:"chat",listen:true,sec:"A",nogate:true,title:"اسمع وجاوب 🎧",tip:"اضغط 🔊 واسمع السؤال، وتقدر تسمعه مرة ثانية.",items:[
    {q:"Where are you from?",qa:"من وين أنت؟",opts:["I'm from Saudi Arabia.","I'm thirty years old.","I'm at home."],a:0},
@@ -838,15 +838,15 @@ const PL_AB={n:0,v:2,form:"AB",aud:"adult",placement:true,title:"تقييم ال
   {type:"write",words:["cat","bag","cup"],count:2,sec:"D"},
   {type:"truefalse",sec:"S",items:[{pic:"✈️",en:"This is a plane.",ok:true},{pic:"🍞",en:"This is a chair.",ok:false},{pic:"⌚",en:"My watch is new.",ok:true},{pic:"🚪",en:"The bread is on the table.",ok:false}]},
   {type:"build",sec:"S",items:[{en:"My office is near.",ar:"مكتبي قريب."},{en:"I pay the bill online.",ar:"أدفع الفاتورة أونلاين."}]},
-  {type:"meaning",words:["office","bill","appointment","pharmacy","traffic","expensive","tired","pay"],count:5,noPic:true,sec:"V"},
+  {type:"meaning",words:["booking","discount","colleague","nearby","spend","fix","bill","appointment"],count:5,noPic:true,sec:"V"},
   {type:"chat",sec:"G",items:[
    {q:"Is your office far from home?",qa:"هل مكتبك بعيد عن البيت؟",opts:["No, it isn't.","No, it doesn't.","No, it not."],a:0},
-   {q:"How many children do you have?",qa:"كم عندك من الأولاد؟",opts:["I have three children.","I am three children.","I have three childs."],a:0},
-   {q:"How do you usually go to work?",qa:"كيف تروح الدوام عادةً؟",opts:["I usually drive.","I usually drives.","I driving usually."],a:0},
+   {q:"Are there any restaurants near your house?",qa:"فيه مطاعم قريبة من بيتك؟",opts:["Yes, there are a few.","Yes, there is a few.","Yes, they are a few."],a:0},
+   {q:"How do you usually go to work?",qa:"كيف تروح الدوام عادةً؟",opts:["I usually drive.","I usually drives.","I am usually drive."],a:0},
    {q:"Does your manager speak English?",qa:"هل مديرك يتكلم إنجليزي؟",opts:["Yes, he does.","Yes, he do.","Yes, he speak."],a:0},
    {q:"What did you do yesterday evening?",qa:"وش سويت أمس المغرب؟",opts:["I visited my parents.","I visit my parents yesterday.","I visiting my parents."],a:0}]},
   {type:"read",sec:"C",passage:{en:"Nora booked a doctor's appointment through a health app for Monday at four. On Monday, there was heavy traffic, so she arrived fifteen minutes late. The receptionist was kind and moved her appointment to five o'clock. After the visit, Nora picked up her medicine from the pharmacy next door."},items:[
-   {q:"How did Nora book the appointment?",opts:["Through a health app.","By phone.","At the hospital."],a:0},
+   {q:"What time did Nora see the doctor?",opts:["At five.","At four.","At four fifteen."],a:0},
    {q:"Why was she late?",opts:["Because of heavy traffic.","Because she was sick.","Because the app was slow."],a:0},
    {q:"What did the receptionist do?",opts:["She moved the appointment to five.","She cancelled the appointment.","She asked Nora to come tomorrow."],a:0},
    {q:"Where did Nora get her medicine?",opts:["From the pharmacy next door.","From the doctor.","From an online store."],a:0}]},
@@ -1076,7 +1076,7 @@ function showWhy(w,btn){const q=$('#qb');if(!q)return;let b=$('#why');if(!b){b=d
 function autoWhy(it){try{if(!it||!it.bad||S.L.placement||!['chat','cloze','build'].includes(it.k))return null;const q=qInfo(it);if(!q)return null;const qa=(it.c&&(it.c.qa||it.c.ar))||(it.s&&it.s.ar)||'';return 'الجواب الصحيح: '+q.a+(qa?'\nالمعنى: '+G(qa):'')+'\n'+G('{اقرأ|اقرئي} الجواب {وقله|وقوليه} بصوت عالي مرة 🔁')}catch(e){return null}}
 function nx(ms){const it=S.q[S.i],i0=S.i;let n=0;setTimeout(function w(){if(S.i!==i0||VIEW!=='lesson')return;const wy=whyOf(it)||autoWhy(it);if(wy&&!S.L.placement){showWhy(wy,true);return}try{if(speechSynthesis.speaking&&++n<40)return setTimeout(w,250)}catch(e){}next()},ms)}
 function next(){const cur=S.q[S.i];S.i++;
- if(cur&&S.L.placement){const sec=cur.st.sec,nx=S.q[S.i];if(!nx||nx.st.sec!==sec){const p=(S.sec[sec]||0)/(S.secT[sec]||1);S.res=S.res||{};S.res[sec]=Math.round(100*p);if(p<.7&&!cur.st.nogate){if(p>=.5&&!S.border)S.border=sec;else{S.stop=sec;S.i=S.q.length}}}}
+ if(cur&&S.L.placement){const sec=cur.st.sec,nx=S.q[S.i];if(!nx||nx.st.sec!==sec){const p=(S.sec[sec]||0)/(S.secT[sec]||1);S.res=S.res||{};S.pace=S.pace||{};S.pace[sec]=Math.round((Date.now()-(S.st0||S.t0))/100/(S.secT[sec]||1))/10;S.st0=Date.now();S.res[sec]=Math.round(100*p);if(p<.7&&!cur.st.nogate){if(p>=.5&&!S.border)S.border=sec;else{S.stop=sec;S.i=S.q.length}}}}
  if(cur&&cur.st.count>=5&&S.run>=4&&(CUR.lv||0)>=4&&!S.L.placement){let sk=0;while(S.q[S.i]&&S.q[S.i].st===cur.st){S.correct+=S.q[S.i].pts;if(S.sk[skOf(S.q[S.i])])S.sk[skOf(S.q[S.i])].c+=S.q[S.i].pts;sk++;S.i++}if(sk)toast(G('{متقن|متقنة}! تخطّينا '+sk+' أسئلة ⚡'))}
  show();scrollTo(0,0)}
 function good(it,el,key){if(!it.bad&&!it.isAlt){S.run++;if(key)S.ok.add(key);if(it.key)S.ok.add(it.key);if(S.sk&&S.sk[skOf(it)])S.sk[skOf(it)].c++;if(it.st.sec)S.sec[it.st.sec]=(S.sec[it.st.sec]||0)+1;S.correct++;S.score+=10;LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head()}tone('ok');if(!GROWN())confetti(el,26);owl(praise(),!GROWN())}
@@ -1234,7 +1234,7 @@ async function finish(){
  const sk=LS.get('streak.'+CUR.id,{d:'',n:0});if(sk.d!==today()){if(sk.d===yday())sk.n++;else if(sk.d===addDays(-2)&&(sk.fz||0)>0){sk.fz--;sk.n++;sk.used=today()}else sk.n=1;if(sk.n%7===0)sk.fz=Math.min(2,(sk.fz||0)+1);sk.d=today();LS.set('streak.'+CUR.id,sk)}head();
  rec.pts=LS.get('pts.'+CUR.id,0);rec.streak=LS.get('streak.'+CUR.id,null);if(!L.placement){rec.bank=bk;if(rec.live&&Object.keys(rec.live).length){const pl=LS.get('live.'+CUR.id,{})||{},nl={...pl};for(const k in rec.live)nl[k]=pl[k]==null?rec.live[k]:Math.round(pl[k]*.6+rec.live[k]*.4);LS.set('live.'+CUR.id,nl)}}if(S.free&&S.free.length)rec.free=S.free;
  rec.level=CUR.lv||0;rec.grade=CUR.grade||'';
- if(L.placement){const ad=/^A/.test(L.form||''),order=ad?['D','S','V','G','C','T','W']:['L','P','D','S','V','G','C','T','W'],R0=S.res||{};let lv=ad?3:1;const ks=order.filter(k=>R0[k]!=null);for(let i=0;i<ks.length;i++){const r=R0[ks[i]];if(r>=70)lv++;else if(r>=50&&ks[i]===S.border&&(R0[ks[i+1]]||0)>=70)lv++;else break}lv=Math.min(10,lv);LS.set('plc.'+CUR.id,LS.get('plc.'+CUR.id,LS.get('lvlAt.'+CUR.id,0)||PRELV[CUR.id]?1:0)+1);rec.level=lv;rec.skills=R0;rec.missed=[];LS.set('lvlAt.'+CUR.id,Date.now());LS.set('plv.'+CUR.id,PLACEMENT.v);LS.set('hist.'+CUR.id,[]);LS.set('lvl.'+CUR.id,lv);CUR.lv=lv;const lk=LS.get('kid.'+CUR.id,null);if(lk)LS.set('kid.'+CUR.id,{...lk,lv});
+ if(L.placement){const ad=/^A/.test(L.form||''),order=ad?['D','S','V','G','C','T','W']:['L','P','D','S','V','G','C','T','W'],R0=S.res||{};let lv=ad?3:1;const ks=order.filter(k=>R0[k]!=null);for(let i=0;i<ks.length;i++){const r=R0[ks[i]];if(r>=70)lv++;else if(r>=50&&ks[i]===S.border&&(R0[ks[i+1]]||0)>=70)lv++;else break}lv=Math.min(10,lv);LS.set('plc.'+CUR.id,LS.get('plc.'+CUR.id,LS.get('lvlAt.'+CUR.id,0)||PRELV[CUR.id]?1:0)+1);rec.level=lv;rec.skills=R0;rec.form=L.form||'';rec.pace=S.pace||{};rec.rushed=Object.keys(rec.pace).filter(k=>rec.pace[k]<3);rec.missed=[];LS.set('lvlAt.'+CUR.id,Date.now());LS.set('plv.'+CUR.id,PLACEMENT.v);LS.set('hist.'+CUR.id,[]);LS.set('lvl.'+CUR.id,lv);CUR.lv=lv;const lk=LS.get('kid.'+CUR.id,null);if(lk)LS.set('kid.'+CUR.id,{...lk,lv});
   tone('end');setTimeout(()=>confetti(null,90),150);
   app.innerHTML=`<div class="end"><div class="hero" style="text-align:start"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">${H('شكرًا يا @! الحين {أعرف|أعرف} من وين نبدأ 🎯')}</div></div><div class="box"><h3>${H('مستواك الآن: '+lv+' من 10')}</h3><p style="margin:0 0 8px">${esc(LVN[lv])}</p>${(R0.A!=null?['A']:[]).concat(order).filter(k=>R0[k]!=null).map(k=>`<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><span style="width:9em;font-size:15px">${SKN[k]}</span><span style="flex:1;height:12px;background:var(--line);border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${R0[k]}%;background:${R0[k]>=70?'var(--ok)':'var(--sun)'}"></i></span><b class="en" style="width:3em;text-align:end">${R0[k]}%</b></div>`).join('')}<p class="muted" style="margin:8px 0 0">${H('الدروس بتكون على قدّك، {ونعيد|ونعيد} التقييم كل شهرين تقريبًا، أو بدري لو تغيّر أداؤك في الدروس 📈')}</p></div><div class="box" id="sv"><p class="muted" style="margin:0">جارٍ الحفظ…</p></div><a class="btn sun" href="#" id="home" style="display:grid;place-items:center;text-decoration:none">ابدأ أول درس ▶</a></div>`;
   $('#home').onclick=e=>{e.preventDefault();route()};
