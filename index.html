@@ -65,10 +65,10 @@ button{cursor:pointer}
 .who{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
 .bar{height:10px;background:rgba(255,255,255,.2)}
 .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
-.top{background:light-dark(#fff,#132230);color:light-dark(#3d6f99,#cfe2f1)}.top::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#6D9DC5 0%,#6D9DC5 28%,#7FDED8 50%,#6D9DC5 72%,#6D9DC5 100%)}.top .brand{color:inherit}.top .bt b{color:light-dark(#3d6f99,#e6f0f8)}.top .bt small{color:#6D9DC5;opacity:1}.top .brand .lg{box-shadow:none}.top .pts{background:light-dark(#eef4fa,#1f3a4f);color:inherit}.top .who{color:inherit}.top .bar{background:light-dark(#e3ecf5,#1f3a4f)}
+.top{background:light-dark(#fff,#132230);color:light-dark(#3d6f99,#cfe2f1)}.top::after{content:"";display:block;height:4px;background:linear-gradient(90deg,#6D9DC5 0%,#6D9DC5 28%,#7FDED8 50%,#6D9DC5 72%,#6D9DC5 100%)}.top .brand{color:inherit}.top .bt b{color:light-dark(#3d6f99,#e6f0f8)}.top .bt small{color:#6D9DC5;opacity:1}.top .brand .lg{box-shadow:none}.top .pts{background:light-dark(#eef4fa,#1f3a4f);color:inherit}.top .who{color:inherit}.top .bar{background:light-dark(#e3ecf5,#1f3a4f)}@media(max-width:440px){.top .wrap{gap:6px}.top .pts{padding:3px 8px;font-size:14px}.brand{font-size:15.5px;gap:8px}.brand .lg{width:40px;height:40px}.top .who{font-size:14px;padding:0 2px}.bt small{font-size:11px}}
 </style>
 <header class="top">
-  <div class="wrap"><a class="brand" href="#"><svg class="lg" aria-hidden="true"><use href="#owl"/></svg><span class="bt"><b>إنجليزي كل يوم</b><small dir="ltr">English Every Day</small></span></a><span class="pts" id="stk" hidden></span><span class="pts" id="pts" hidden></span><button class="who" id="who" hidden></button><button class="pts" id="inst" hidden style="border:0">📲 ثبّت</button></div>
+  <div class="wrap"><a class="brand" href="#"><svg class="lg" aria-hidden="true"><use href="#owl"/></svg><span class="bt"><b>إنجليزي كل يوم</b><small dir="ltr">English Every Day</small></span></a><span class="pts" id="stk" hidden></span><span class="pts" id="pts" hidden></span><button class="who" id="who" hidden></button><button class="pts" id="inst" hidden style="border:0;background:#6D9DC5;color:#fff">📲 ثبّت</button></div>
   <div class="bar" id="bar" hidden><i></i></div>
 </header>
 
@@ -1220,7 +1220,11 @@ async function parentView(){
 
 let DEFERRED=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEFERRED=e;const b=$('#inst');if(b)b.hidden=false});
-document.addEventListener('click',e=>{if(e.target.closest('#inst')&&DEFERRED){DEFERRED.prompt();DEFERRED.userChoice.finally(()=>{DEFERRED=null;const b=$('#inst');if(b)b.hidden=true})}});
+const STANDALONE=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+setTimeout(()=>{const b=$('#inst');if(b&&!STANDALONE())b.hidden=false},1200);
+addEventListener('appinstalled',()=>{DEFERRED=null;const b=$('#inst');if(b)b.hidden=true});
+function instHelp(){const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),sam=/SamsungBrowser/i.test(navigator.userAgent);let d=document.getElementById('ih');if(d){d.remove();return}d=document.createElement('div');d.id='ih';d.style.cssText='position:fixed;inset:auto 12px 16px 12px;z-index:50;background:var(--bg);color:var(--ink);border:2px solid #6D9DC5;border-radius:18px;padding:16px 18px;box-shadow:0 8px 0 #7FDED8;max-width:520px;margin:0 auto;font-size:15px;line-height:1.8';d.innerHTML='<b style="display:block;font-size:17px;margin-bottom:4px;color:#24557a">📲 تثبيت التطبيق</b>'+(ios?'من Safari اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية».':sam?'الأفضل تفتح الرابط في <b>Chrome</b>، وبعدها من القائمة ⋮ اختر «تثبيت التطبيق».':'من قائمة Chrome ⋮ فوق اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.<br><span style="color:var(--mut);font-size:13px">إذا كتب لك «فتح في التطبيق» فالتطبيق مثبّت عندك من قبل.</span>')+'<button class="btn sun" style="width:100%;margin-top:10px;min-height:44px;font-size:16px">تمام</button>';d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)}
+document.addEventListener('click',e=>{if(!e.target.closest('#inst'))return;if(DEFERRED){DEFERRED.prompt();DEFERRED.userChoice.finally(()=>{DEFERRED=null;if(STANDALONE()){const b=$('#inst');if(b)b.hidden=true}})}else instHelp()});
 if(APP&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* الدروس الجديدة تنزل يوميًا من جدول Google عام (بدون أسماء): صف state فيه PRELV/PREDONE، وكل صف lesson فيه درس JSON */
 const LESSONS_SHEET='1F1AnJ_yZq7MynBdzpPcLpEMCLM8s2g816vzSUMK4Rmw';
