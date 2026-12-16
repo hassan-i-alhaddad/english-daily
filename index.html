@@ -13,19 +13,17 @@
 <meta name="apple-mobile-web-app-title" content="إنجليزي">
 <link rel="apple-touch-icon" href="icon3-192.png">
 <link rel="icon" href="icon3-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Readex';font-style:normal;font-weight:400;font-display:swap;size-adjust:90%;src:url(fonts/rp-ar-400.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Readex';font-style:normal;font-weight:400;font-display:swap;size-adjust:90%;src:url(fonts/rp-la-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Readex';font-style:normal;font-weight:500;font-display:swap;size-adjust:90%;src:url(fonts/rp-ar-500.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Readex';font-style:normal;font-weight:500;font-display:swap;size-adjust:90%;src:url(fonts/rp-la-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Readex';font-style:normal;font-weight:600;font-display:swap;size-adjust:90%;src:url(fonts/rp-ar-600.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Readex';font-style:normal;font-weight:600;font-display:swap;size-adjust:90%;src:url(fonts/rp-la-600.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Readex';font-style:normal;font-weight:700;font-display:swap;size-adjust:90%;src:url(fonts/rp-ar-700.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Readex';font-style:normal;font-weight:700;font-display:swap;size-adjust:90%;src:url(fonts/rp-la-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 /* VOICE: a cheerful coach, playful but not babyish.
    IDEA: a sticker workbook: one page per exercise, a coloured tab for each kind.
    PICTURE: Hoot the owl beside a big question card.
    COLOUR and TYPE: violet ground band, sunny yellow, coral accent; Baloo Bhaijaan 2 for Arabic, Fredoka for English.
    LAYOUT: one centred column, phone first. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a24);--ink:light-dark(#1c2b3a,#eaf2f9);--mut:light-dark(#5a6b7c,#a9bccd);--card:light-dark(#eef4fa,#1a2a38);--line:light-dark(#d6e4f1,#2c4153);--pri:#6D9DC5;--sun:#7FDED8;--acc:#ff5a5f;--ok:#17a36d;--bad:#e5484d;--en:'Readex Pro',system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a24);--ink:light-dark(#1c2b3a,#eaf2f9);--mut:light-dark(#5a6b7c,#a9bccd);--card:light-dark(#eef4fa,#1a2a38);--line:light-dark(#d6e4f1,#2c4153);--pri:#6D9DC5;--sun:#7FDED8;--acc:#ff5a5f;--ok:#17a36d;--bad:#e5484d;--en:'Readex',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Readex Pro',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Readex',system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 .en,[dir=ltr]{font-family:var(--en)}
@@ -45,7 +43,7 @@ button{cursor:pointer}
 <style>
 .top{background:var(--pri);color:#fff}
 .top .wrap{display:flex;align-items:center;gap:12px;min-height:68px}.brand .lg{width:44px;height:44px;flex:none;border-radius:11px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}.bt{display:flex;flex-direction:column;line-height:1.2;min-width:0}.bt b{font-weight:800;overflow:hidden;text-overflow:ellipsis}.bt small{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.3px;opacity:.92;text-align:right}.top .pts{background:rgba(255,255,255,.28)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:#fff}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:#fff}
 .pts{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-weight:700;white-space:nowrap}
 .who{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
 .bar{height:10px;background:rgba(255,255,255,.2)}
@@ -131,7 +129,7 @@ h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
 .msg{display:flex;gap:8px;align-items:flex-end}
 .msg svg{width:46px;height:46px;flex:none}
 .msg .b{background:var(--c);color:#fff;border-radius:18px 18px 18px 4px;padding:10px 16px;font-size:22px}
-.msg .b small{display:block;font-family:'Readex Pro',sans-serif;font-size:15px;opacity:.85}
+.msg .b small{display:block;font-family:'Readex',sans-serif;font-size:15px;opacity:.85}
 .mic{width:76px;height:76px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:34px;box-shadow:0 5px 0 #b3363a}
 .mic.rec{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,90,95,.25)}}
 .heard{direction:ltr;min-height:28px;color:var(--mut);font-family:var(--en)}
@@ -144,7 +142,7 @@ h2{font-size:24px;line-height:1.2;margin:28px 0 10px}
 </style>
 <style>
 [hidden]{display:none!important}
-:root.grown{--en:'Readex Pro',system-ui,sans-serif}:root.grown body{font-family:'Readex Pro',system-ui,sans-serif}
+:root.grown{--en:'Readex',system-ui,sans-serif}:root.grown body{font-family:'Readex',system-ui,sans-serif}
 .end{text-align:center}
 .stars{font-size:52px;letter-spacing:6px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
