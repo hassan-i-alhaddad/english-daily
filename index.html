@@ -44,7 +44,7 @@ button{cursor:pointer}
 
 <style>
 .top{background:var(--pri);color:#fff}
-.top .wrap{display:flex;align-items:center;gap:12px;min-height:68px}.brand .lg{width:44px;height:44px;flex:none;border-radius:11px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}.top .pts{background:rgba(255,255,255,.28)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:68px}.brand .lg{width:44px;height:44px;flex:none;border-radius:11px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}.bt{display:flex;flex-direction:column;line-height:1.2;min-width:0}.bt b{font-weight:800;overflow:hidden;text-overflow:ellipsis}.bt small{font:600 12px/1.2 system-ui,sans-serif;letter-spacing:.3px;opacity:.92;text-align:right}.top .pts{background:rgba(255,255,255,.28)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none;color:#fff}
 .pts{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;font-weight:700;white-space:nowrap}
 .who{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
@@ -52,7 +52,7 @@ button{cursor:pointer}
 .bar i{display:block;height:100%;width:0;background:var(--sun);transition:width .4s}
 </style>
 <header class="top">
-  <div class="wrap"><a class="brand" href="#"><svg class="lg" aria-hidden="true"><use href="#owl"/></svg>إنجليزي كل يوم</a><span class="pts" id="stk" hidden></span><span class="pts" id="pts" hidden></span><button class="who" id="who" hidden></button><button class="pts" id="inst" hidden style="border:0;color:#fff">📲 ثبّت</button></div>
+  <div class="wrap"><a class="brand" href="#"><svg class="lg" aria-hidden="true"><use href="#owl"/></svg><span class="bt"><b>إنجليزي كل يوم</b><small dir="ltr">English Every Day</small></span></a><span class="pts" id="stk" hidden></span><span class="pts" id="pts" hidden></span><button class="who" id="who" hidden></button><button class="pts" id="inst" hidden style="border:0;color:#fff">📲 ثبّت</button></div>
   <div class="bar" id="bar" hidden><i></i></div>
 </header>
 
