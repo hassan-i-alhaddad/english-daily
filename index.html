@@ -154,8 +154,14 @@ h2{font-size:20px;font-weight:700;line-height:1.3;margin:28px 0 12px}
 .story{font-family:var(--en);font-size:clamp(26px,7vw,34px);line-height:1.5;direction:ltr}
 .story button{font:inherit;border:0;background:none;padding:0 3px;border-radius:8px;color:inherit}
 .story button:active{background:var(--sun)}
-.cert{border:6px double var(--sun);border-radius:22px;padding:22px;margin:16px 0;background:light-dark(#f3f9fd,#152430)}
-.cert h3{font-size:26px;margin:0}
+@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+.cert2{position:relative;width:100%;max-width:560px;margin:16px auto;aspect-ratio:4/3;background:#fff url(cert.webp) center/100% 100% no-repeat;container-type:inline-size;border-radius:12px;box-shadow:0 2px 12px #0002;text-align:center;font-family:Cairo,sans-serif;color-scheme:light}
+.cert2>p{position:absolute;left:12%;right:12%;margin:0}
+.cert2 .c-s{top:45.5%;font:400 2.5cqw Cairo,sans-serif;color:#5a7a96}
+.cert2 .c-n{top:51.5%;font:700 6cqw/1.3 Cairo,sans-serif;color:#1d9a92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cert2 .c-a{top:66%;font:700 2.9cqw Cairo,sans-serif;color:#24557a}
+.cert2 .c-f{top:77.5%;display:flex;justify-content:space-between;font:400 2.2cqw Cairo,sans-serif;color:#5a7a96}
+.cert2 .c-f b{font-weight:700;color:#366791}
 .inp{width:100%;font-size:26px;text-align:center;min-height:60px;border:3px solid var(--c);border-radius:16px;background:var(--bg);font-family:var(--en)}
 </style>
 <style>
@@ -1248,7 +1254,7 @@ async function finish(){
  ${Object.keys(rec.live).length?`<div class="box"><h3>📊 ${H('مهاراتك في هذا الدرس')}</h3>${Object.entries(rec.live).map(([k,v])=>`<div style="display:flex;gap:8px;align-items:center;margin:3px 0"><span style="width:9em;font-size:15px">${SKN[k]}</span><span style="flex:1;height:10px;background:var(--line);border-radius:9px;overflow:hidden"><i style="display:block;height:100%;width:${v}%;background:${v>=80?'var(--ok)':v>=60?'var(--sun)':'var(--acc)'}"></i></span><b class="en" style="width:3em;text-align:end">${v}%</b></div>`).join('')}</div>`:''}
  <div class="box"><h3>📚 ${H('ماذا {تعلّمت|تعلّمتِ} اليوم؟')}</h3><ul>${(L.learned||[]).map(x=>`<li>${H(x)}</li>`).join('')}</ul></div>
  ${rec.missed.length?`<div class="box"><h3>🔁 ${H('بنراجعها {معك|معكِ} في الأيام الجاية')}</h3><p dir="ltr" style="text-align:right;margin:0">${rec.missed.map(esc).join(' · ')}</p></div>`:''}
- ${L.weekly?`<div class="cert"><div style="font-size:44px">🏅</div><h3>شهادة إنجاز الأسبوع</h3><p style="font-size:22px;margin:6px 0">${esc(CUR.name)}</p><p style="margin:0">${H('{أنهى|أنهت}')} ${cnt(wkN,'درس','درسين','دروس','درسًا')} هذا الأسبوع · 🔥 ${cnt(sk.n,'يوم','يومين','أيام','يومًا')} ${sk.n>1?'متتالية':''}</p><p class="muted" style="margin:6px 0 0">${esc(new Date().toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}))}</p></div><p class="muted">${H('{صوّر|صوّري} الشهادة {وأرسلها|وأرسليها} لأهلك 📸')}</p>`:''}
+ ${L.weekly?`<div class="cert2"><p class="c-s">تُمنح هذه الشهادة لـ</p><p class="c-n">${esc(CUR.name)}</p><p class="c-a">${H('{أنهى|أنهت}')} ${cnt(wkN,'درس','درسين','دروس','درسًا')} هذا الأسبوع · 🔥 ${cnt(sk.n,'يوم','يومين','أيام','يومًا')} ${sk.n>1?'متتالية':''}</p><p class="c-f"><span>${esc(new Date().toLocaleDateString('ar-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}))}</span>${CUR.lv?`<b>المستوى ${CUR.lv} · ${(l=>l<=3?'Pre-A1':l<=5?'A1':l<=7?'A2':l===8?'A2+':l===9?'B1':'B1+')(CUR.lv)}</b>`:''}</p></div><p class="muted">${H('{صوّر|صوّري} الشهادة {وأرسلها|وأرسليها} لأهلك 📸')}</p>`:''}
  <div class="box ch"><h3>🏆 تحدّي اليوم</h3><p style="margin:0">${H(L.challenge||'')}</p></div>
  <div class="box" id="sv"><p class="muted" style="margin:0">جارٍ حفظ النتيجة…</p></div>
  <div class="nav"><button class="btn ghost" id="again">أعد الدرس</button><a class="btn" href="#" id="home" style="display:grid;place-items:center;text-decoration:none">الرئيسية</a></div></div>`;
