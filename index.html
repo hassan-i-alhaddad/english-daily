@@ -935,7 +935,7 @@ loadKids();
 /* ===== الأبناء ===== */
 function kidById(id){return KIDS.find(k=>k.id===id)||LS.get('kid.'+id,null)}
 function setCur(id){const k=kidById(id);if(!k)return false;const loc=LS.get('kid.'+id,{})||{};CUR={id,name:k.name,g:k.g,nameEn:loc.nameEn||k.nameEn||'',grade:k.grade||loc.grade||'',retest:+k.retest||0,lv:+(k.level||LS.get('lvl.'+id,0)||PRELV[id]||0)||0};LS.set('cur',id);head();return true}
-function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});if(CUR.id==='child1'&&!LS.get('stkfix1.'+CUR.id,0)&&k.d==='2026-12-18'&&k.n<6){k.n=6;LS.set('streak.'+CUR.id,k);LS.set('stkfix1.'+CUR.id,1)}return(k.d===today()||k.d===yday()||k.d===addDays(-1))?k.n:0}
+function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});if(CUR.id==='child1'&&!LS.get('stkfix2.'+CUR.id,0)&&today()<='2026-12-20'){k.d=k.d==='2026-12-19'?k.d:'2026-12-18';k.n=Math.max(6,Math.min(k.n||0,7));LS.set('streak.'+CUR.id,k);LS.set('stkfix2.'+CUR.id,1)}return(k.d===today()||k.d===yday()||k.d===addDays(-1))?k.n:0}
 function head(){try{document.documentElement.classList.toggle('grown',GROWN())}catch(e){}const p=$('#pts'),w=$('#who'),sk=$('#stk');const n=streak();sk.hidden=!n;sk.textContent='🔥 '+n+(CUR&&(LS.get('streak.'+CUR.id,{}).fz||0)?' 🧊'+LS.get('streak.'+CUR.id,{}).fz:'');if(CUR){p.hidden=false;p.textContent='⭐ '+(LS.get('pts.'+CUR.id,0));w.hidden=false;w.textContent=first(CUR.name)}else{p.hidden=true;w.hidden=true}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('#who').onclick=()=>{if(!confirm('تبي تبدّل المتعلّم؟ (تقدّمك محفوظ وتقدر ترجع له)'))return;LS.set('cur',null);CUR=null;head();if(location.hash.length>1)location.hash='';else setupView(null,true)};
