@@ -904,7 +904,7 @@ const locked=l=>{const s=MINE();return s.indexOf(l)>s.indexOf(latest())};
 const lateDays=l=>l&&l.d?Math.max(0,Math.round((new Date(today())-new Date(l.d))/864e5)):0;
 const dd=n=>n==1?'يوم':n==2?'يومين':n<=10?n+' أيام':n+' يوم';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);if(d.getDay()===6)d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const cnt=(n,one,two,few,many)=>n===1?one+' واحد':n===2?two:n<=10?n+' '+few:n+' '+many;
 const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
@@ -935,7 +935,7 @@ loadKids();
 /* ===== الأبناء ===== */
 function kidById(id){return KIDS.find(k=>k.id===id)||LS.get('kid.'+id,null)}
 function setCur(id){const k=kidById(id);if(!k)return false;const loc=LS.get('kid.'+id,{})||{};CUR={id,name:k.name,g:k.g,nameEn:loc.nameEn||k.nameEn||'',grade:k.grade||loc.grade||'',retest:+k.retest||0,lv:+(k.level||LS.get('lvl.'+id,0)||PRELV[id]||0)||0};LS.set('cur',id);head();return true}
-function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});return(k.d===today()||k.d===yday())?k.n:0}
+function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});return(k.d===today()||k.d===yday()||k.d===addDays(-1))?k.n:0}
 function head(){try{document.documentElement.classList.toggle('grown',GROWN())}catch(e){}const p=$('#pts'),w=$('#who'),sk=$('#stk');const n=streak();sk.hidden=!n;sk.textContent='🔥 '+n+(CUR&&(LS.get('streak.'+CUR.id,{}).fz||0)?' 🧊'+LS.get('streak.'+CUR.id,{}).fz:'');if(CUR){p.hidden=false;p.textContent='⭐ '+(LS.get('pts.'+CUR.id,0));w.hidden=false;w.textContent=first(CUR.name)}else{p.hidden=true;w.hidden=true}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('#who').onclick=()=>{if(!confirm('تبي تبدّل المتعلّم؟ (تقدّمك محفوظ وتقدر ترجع له)'))return;LS.set('cur',null);CUR=null;head();if(location.hash.length>1)location.hash='';else setupView(null,true)};
@@ -1033,7 +1033,7 @@ function expand(st,L){
 }
 const SKT={abc:'L',letterlisten:'L',casematch:'L',vowels:'P',starts:'P',pair:'P',readpic:'D',spell:'D',write:'D',name:'D',build:'S',story:'S',meaning:'V',listen:'V',match:'V',flash:'V',speak:'O',chat:'G',read:'C',cloze:'W'};
 const skOf=it=>it.st.skill||(it.k==='truefalse'?(it.custom?'S':'V'):SKT[it.k])||'V';
-const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pday=k=>{const d=new Date();let i=0;while(i<k){d.setDate(d.getDate()-1);if(d.getDay()!==6)i++}return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const bankGet=()=>CUR?LS.get('bank.'+CUR.id,{}):{};
 /* يبحث عن تمرين يناسب مفتاح الخطأ: كلمة، حرف، جملة، رد محادثة، أو زوج أصوات */
 function itemFor(key,st,i){const all=ALL();
@@ -1237,7 +1237,7 @@ async function finish(){
  if(!L.placement){const hs=LS.get('hist.'+CUR.id,[]);hs.push({n:L.n,p:pct,d:today()});LS.set('hist.'+CUR.id,hs.slice(-10));const l3=hs.slice(-3),l2=hs.slice(-2);
   const up=l3.length===3&&l3.every(h=>h.p>=90)&&(CUR.lv||1)<7,down=l2.length===2&&l2.every(h=>h.p<50);
   if(up||down)LS.set('rtd.'+CUR.id,up?'up':'down');rec.flag=up?'up':down?'down':''}else LS.set('rtd.'+CUR.id,'');
- const sk=LS.get('streak.'+CUR.id,{d:'',n:0});if(sk.d!==today()){if(sk.d===yday())sk.n++;else if(sk.d===addDays(-2)&&(sk.fz||0)>0){sk.fz--;sk.n++;sk.used=today()}else sk.n=1;if(sk.n%7===0)sk.fz=Math.min(2,(sk.fz||0)+1);sk.d=today();LS.set('streak.'+CUR.id,sk)}head();
+ const sk=LS.get('streak.'+CUR.id,{d:'',n:0});if(sk.d!==today()){if(sk.d===yday()||sk.d===addDays(-1))sk.n++;else if(sk.d===pday(2)&&(sk.fz||0)>0){sk.fz--;sk.n++;sk.used=today()}else sk.n=1;if(sk.n%7===0)sk.fz=Math.min(2,(sk.fz||0)+1);sk.d=today();LS.set('streak.'+CUR.id,sk)}head();
  rec.pts=LS.get('pts.'+CUR.id,0);rec.streak=LS.get('streak.'+CUR.id,null);if(!L.placement){rec.bank=bk;if(rec.live&&Object.keys(rec.live).length){const pl=LS.get('live.'+CUR.id,{})||{},nl={...pl};for(const k in rec.live)nl[k]=pl[k]==null?rec.live[k]:Math.round(pl[k]*.6+rec.live[k]*.4);LS.set('live.'+CUR.id,nl)}}if(S.free&&S.free.length)rec.free=S.free;
  rec.level=CUR.lv||0;rec.grade=CUR.grade||'';
  if(L.placement){const ad=/^A/.test(L.form||''),order=ad?['D','S','V','G','C','T','W']:['L','P','D','S','V','G','C','T','W'],R0=S.res||{};let lv=ad?3:1;const ks=order.filter(k=>R0[k]!=null);for(let i=0;i<ks.length;i++){const r=R0[ks[i]];if(r>=70)lv++;else if(r>=50&&ks[i]===S.border&&(R0[ks[i+1]]||0)>=70)lv++;else break}lv=Math.min(10,lv);LS.set('plc.'+CUR.id,LS.get('plc.'+CUR.id,LS.get('lvlAt.'+CUR.id,0)||PRELV[CUR.id]?1:0)+1);rec.level=lv;rec.skills=R0;rec.form=L.form||'';rec.pace=S.pace||{};rec.rushed=Object.keys(rec.pace).filter(k=>rec.pace[k]<3);rec.missed=[];LS.set('lvlAt.'+CUR.id,Date.now());LS.set('plv.'+CUR.id,PLACEMENT.v);LS.set('hist.'+CUR.id,[]);LS.set('lvl.'+CUR.id,lv);CUR.lv=lv;const lk=LS.get('kid.'+CUR.id,null);if(lk)LS.set('kid.'+CUR.id,{...lk,lv});
