@@ -1141,7 +1141,7 @@ function senHome(L){VIEW='home';setTimeout(()=>senPre(L),500);const dm=doneMap()
  $('#go').onclick=()=>{tone('tap');sayQ([{k:'start'}]);setTimeout(()=>R0?resume(R0):start(L),900)}}
 /* صفحة الأهل: تسجيل الجمل العربية بأصواتهم */
 function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
- const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v33</p>
+ const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v34</p>
  ${SENP.map(([k,t])=>{const r=!!senRec(k);return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;padding:10px;border-radius:14px;background:var(--card)"><span style="flex:1;font-size:17px">${r?'✅ ':''}${esc(t)}</span><button class="btn ghost sm" data-p="${k}" aria-label="اسمع">▶</button><button class="btn sm${recK===k?' sun':''}" data-r="${k}" aria-label="سجّل">${recK===k?'⏹':'🎙️'}</button>${r?`<button class="btn ghost sm" data-d="${k}" aria-label="احذف">🗑️</button>`:''}</div>`}).join('')}
  <button class="btn sun" id="vb" style="margin-top:12px">رجوع</button></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sayQ([{k:b.dataset.p}]));
@@ -1157,16 +1157,23 @@ function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
   $('#vb').onclick=()=>{if(mr)try{mr.stop()}catch(e){}route()}};
  draw()}
 const SEN_R={};SEN_R.sw=(it,el)=>{const w=it.w;el.innerHTML=`<div class="senc"><div class="senpic">${esc(w.pic||'')}</div><div class="senen" dir="ltr">${esc(w.en)}</div><div class="senar">${esc(w.ar||'')}</div></div>
- <div class="senrow"><button class="senb s1" id="ss" aria-label="اسمعي">🔊</button>${DICT?'<button class="senb s2" id="mic" aria-label="قوليها">🎤</button>':''}</div><p class="heard" id="hd" dir="ltr" style="text-align:center;min-height:1.4em;margin:4px 0"></p>
+ <div class="senrow"><button class="senb s1" id="ss" aria-label="اسمعي">🔊</button>${(window.SpeechRecognition||window.webkitSpeechRecognition)?'<button class="senb s2" id="mic" aria-label="قوليها">🎤</button>':''}</div><p class="heard" id="hd" dir="ltr" style="text-align:center;min-height:1.4em;margin:4px 0"></p>
  <button class="sennx" id="sn" aria-label="التالي">◀</button>`;
  const play=()=>sayQ([{t:w.en},w.ar?{t:arSay(w),ar:true}:null,{k:'say'},{t:w.en,rate:.5}]);setTimeout(play,250);$('#ss').onclick=play;$('#sn').onclick=()=>{tone('tap');sayQ([]);next()};
- const sm=$('#mic');if(sm)sm.onclick=()=>{let got=false,heard='';const want=norm(w.en);
-  const judge=t=>{if(got||it.sdone)return;got=true;onHeard=null;try{DICT&&DICT.stop().catch(()=>{})}catch(e){}const hit=match(want,t).filter(Boolean).length;
+ let tries=0;const sm=$('#mic');if(sm)sm.onclick=()=>{if(sm.classList.contains('rec'))return;let got=false,heard='',r=null;const want=norm(w.en),hd=$('#hd');if(hd)hd.textContent='';
+  const advance=()=>{let gone=false;const go=()=>{if(!gone&&S.q[S.i]===it){gone=true;next()}};return go};
+  const judge=t=>{if(got)return;got=true;sm.classList.remove('rec');try{r&&r.abort()}catch(e){}const hit=match(want,t).filter(Boolean).length;tries++;
    tone('ok');LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head();try{confetti(sm,26)}catch(e){}
-   if(hit){let gone=false;const go=()=>{if(!gone&&S.q[S.i]===it){gone=true;next()}};sayQ([senPraise(),{t:w.en}],()=>setTimeout(go,500));setTimeout(go,7000)}else sayQ([{k:'close'},{t:w.en,rate:.5}])};
-  sayQ([]);onHeard=(t,fin)=>{if(got)return;if(String(t||'').trim())heard=t;if(fin&&heard)judge(heard)};
-  try{DICT.start().catch(()=>{})}catch(e){}
-  setTimeout(()=>{if(got||!sm.isConnected)return;if(heard){judge(heard);return}if(!sm.classList.contains('rec')){got=true;onHeard=null;sayQ([{k:'nohear'}])}},9000)}};
+   if(hit||tries>=2){const go=advance();sayQ([senPraise(),{t:w.en}],()=>setTimeout(go,500));setTimeout(go,7000)}else sayQ([{k:'close'},{t:w.en,rate:.5}])};
+  const none=()=>{if(got)return;got=true;sm.classList.remove('rec');try{r&&r.abort()}catch(e){}sayQ([{k:'nohear'}])};
+  sayQ([]);onHeard=null;try{DICT&&DICT.stop()}catch(e){}
+  const Rc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!Rc){none();return}
+  setTimeout(()=>{try{r=new Rc();r.lang='en-US';r.interimResults=true;r.maxAlternatives=5;r.continuous=false;
+   r.onstart=()=>sm.classList.add('rec');
+   r.onresult=e=>{let t='',fin=false;for(const x of e.results){t+=' '+[...x].map(a=>a.transcript).join(' ');if(x.isFinal)fin=true}t=t.trim();if(t){heard=t;if(hd)hd.textContent=e.results[0][0].transcript}if(fin&&heard)judge(heard)};
+   r.onerror=()=>{};r.onend=()=>{sm.classList.remove('rec');if(got)return;heard?judge(heard):none()};
+   r.start()}catch(e){none()}},350);
+  setTimeout(()=>{if(!got&&sm.isConnected){heard?judge(heard):none()}},12000)}};
 SEN_R.sp=(it,el)=>{const w=it.w;let tries=0;el.innerHTML=`<div class="senq"><button class="senb s1" id="ss" aria-label="اسمعي">🔊</button></div><div class="sen2">${it.opts.map((o,i)=>`<button class="senop" data-i="${i}">${esc(o.pic||'')}</button>`).join('')}</div>`;
  const ask=()=>sayQ([{k:'where'},{t:w.en},{k:'tap'}]);setTimeout(ask,250);$('#ss').onclick=ask;
  el.querySelectorAll('.senop').forEach(b=>b.onclick=()=>{if(it.done)return;const o=it.opts[+b.dataset.i];
