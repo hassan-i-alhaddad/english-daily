@@ -1132,7 +1132,7 @@ function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.fl
  $('#go').onclick=()=>{tone('tap');sayQ([{k:'start'}]);setTimeout(()=>R0?resume(R0):start(L),900)}}
 /* صفحة الأهل: تسجيل الجمل العربية بأصواتهم */
 function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
- const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل الصوت الآلي. (الإنجليزي يبقى بصوت Google)</p>
+ const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل الصوت الآلي. (الإنجليزي يبقى بصوت Google)</p><p id="vc" style="margin:0 0 10px;font-weight:700"></p>
  ${SENP.map(([k,t])=>{const r=!!senRec(k);return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;padding:10px;border-radius:14px;background:var(--card)"><span style="flex:1;font-size:17px">${r?'✅ ':''}${esc(t)}</span><button class="btn ghost sm" data-p="${k}" aria-label="اسمع">▶</button><button class="btn sm${recK===k?' sun':''}" data-r="${k}" aria-label="سجّل">${recK===k?'⏹':'🎙️'}</button>${r?`<button class="btn ghost sm" data-d="${k}" aria-label="احذف">🗑️</button>`:''}</div>`}).join('')}
  <button class="btn sun" id="vb" style="margin-top:12px">رجوع</button></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sayQ([{k:b.dataset.p}]));
@@ -1143,6 +1143,7 @@ function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
     mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
     mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const bl=new Blob(chunks,{type:mr.mimeType||'audio/webm'});const fr=new FileReader();fr.onload=()=>{try{localStorage.setItem('en.senrec.'+k,fr.result)}catch(e){toast('المساحة ما تكفي')}mr=null;recK=null;draw();sayQ([{k}])};fr.readAsDataURL(bl)};
     mr.start();setTimeout(()=>{if(mr&&recK===k){try{mr.stop()}catch(e){}}},12000)}catch(e){mr=null;recK=null;draw();toast('ما قدرت أفتح المايك، اسمح للتطبيق بالمايك من إعدادات Chrome')}});
+  try{const vs=speechSynthesis.getVoices(),na=vs.filter(x=>/^ar/i.test(x.lang)).length;$('#vc').textContent=na?('✅ الجوال فيه '+na+' صوت عربي — الصوت الآلي بيشتغل'):('❌ الجوال ما فيه صوت عربي يشوفه المتصفح (كل الأصوات: '+vs.length+')')}catch(e){}
   $('#vb').onclick=()=>{if(mr)try{mr.stop()}catch(e){}route()}};
  draw()}
 const SEN_R={};SEN_R.sw=(it,el)=>{const w=it.w;el.innerHTML=`<div class="senc"><div class="senpic">${esc(w.pic||'')}</div><div class="senen" dir="ltr">${esc(w.en)}</div><div class="senar">${esc(w.ar||'')}</div></div>
