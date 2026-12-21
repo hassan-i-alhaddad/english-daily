@@ -1113,7 +1113,7 @@ const arSay=w=>w.arS||AR_SAY[w.ar]||w.ar;
 const senTxt=k=>(SENP.find(x=>x[0]===k)||[,''])[1];
 const senRec=k=>{try{return localStorage.getItem('en.senrec.'+k)||''}catch(e){return''}};
 let SENQ=0,SENA=null,SEN_GT_OFF=false;const SEN_AC={};
-const senAud=t=>{let a=SEN_AC[t];if(!a){a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t));a.preload='auto';SEN_AC[t]=a}a.onplaying=a.onended=a.onerror=null;return a};
+const senAud=t=>{let a=SEN_AC[t];if(!a){a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t));a.preload='none';SEN_AC[t]=a}a.onplaying=a.onended=a.onerror=null;return a};
 const senPre=L=>{try{SENP.forEach(([k,t])=>{if(!senRec(k))senAud(t)});(L&&L.words||[]).forEach(w=>w.ar&&senAud(arSay(w)))}catch(e){}};
 function sayQ(parts,done){const id=++SENQ;try{speechSynthesis.cancel()}catch(e){}try{if(SENA){SENA.pause();SENA=null}}catch(e){}
  const a=parts.filter(p=>p&&(p.t||p.k));let i=0;
@@ -1130,7 +1130,7 @@ function sayQ(parts,done){const id=++SENQ;try{speechSynthesis.cancel()}catch(e){
  step()}
 const senNm=()=>String((CUR&&CUR.name)||'').trim();
 const senPraise=()=>({k:['p1','p2','p3','p4','p5','p6'][Math.floor(Math.random()*6)]});
-function senHome(L){VIEW='home';setTimeout(()=>senPre(L),500);const dm=doneMap(),done=dm[L.n]!=null,st=Math.floor((LS.get('pts.'+CUR.id,0)||0)/10),R0=getRun(L.n),nm=senNm();
+function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.floor((LS.get('pts.'+CUR.id,0)||0)/10),R0=getRun(L.n),nm=senNm();
  app.innerHTML=`<div class="senh"><div class="senhero"><div class="senring"><span class="senav">🧕</span></div><span class="fl f1">🌸</span><span class="fl f2">🌷</span><span class="fl f3">🌼</span><span class="fl f4">🌺</span></div>
  <div class="senwel">يا هلا ومرحبا</div><div class="sennm">${esc(nm)}</div>
  <button class="sengo" id="go" aria-label="ابدئي">▶</button><p class="senhint">${done?'🌟 خلّصتِ درس اليوم':'اضغطي الزر الأخضر'}</p>
@@ -1141,7 +1141,7 @@ function senHome(L){VIEW='home';setTimeout(()=>senPre(L),500);const dm=doneMap()
  $('#go').onclick=()=>{tone('tap');sayQ([{k:'start'}]);setTimeout(()=>R0?resume(R0):start(L),900)}}
 /* صفحة الأهل: تسجيل الجمل العربية بأصواتهم */
 function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
- const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v34</p>
+ const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v35</p>
  ${SENP.map(([k,t])=>{const r=!!senRec(k);return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;padding:10px;border-radius:14px;background:var(--card)"><span style="flex:1;font-size:17px">${r?'✅ ':''}${esc(t)}</span><button class="btn ghost sm" data-p="${k}" aria-label="اسمع">▶</button><button class="btn sm${recK===k?' sun':''}" data-r="${k}" aria-label="سجّل">${recK===k?'⏹':'🎙️'}</button>${r?`<button class="btn ghost sm" data-d="${k}" aria-label="احذف">🗑️</button>`:''}</div>`}).join('')}
  <button class="btn sun" id="vb" style="margin-top:12px">رجوع</button></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sayQ([{k:b.dataset.p}]));
