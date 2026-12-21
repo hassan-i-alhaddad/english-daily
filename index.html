@@ -155,17 +155,24 @@ h2{font-size:20px;font-weight:700;line-height:1.3;margin:28px 0 12px}
 .story button{font:inherit;border:0;background:none;padding:0 3px;border-radius:8px;color:inherit}
 .story button:active{background:var(--sun)}
 @font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Cairo';font-weight:400;font-display:swap;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}@font-face{font-family:'Cairo';font-weight:700;font-display:swap;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
-.sen .qhead,.sen .coach{display:none}
-.senh{display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 30px}.senst{align-self:flex-start;font-size:26px;font-weight:700;color:light-dark(#24557a,#cfe6f7)}
-.senav{font-size:120px;line-height:1.1;margin-top:6px}.sennm{font-size:36px;font-weight:800;color:light-dark(#24557a,#cfe6f7)}
-.sengo{width:210px;height:210px;border-radius:50%;border:0;background:#17a36d;color:#fff;font-size:100px;margin-top:26px;box-shadow:0 10px 0 #0f7a51;padding-inline-start:18px}
-.sengo:active{transform:translateY(6px);box-shadow:0 4px 0 #0f7a51}.senhint{font-size:22px;color:var(--mut);margin:18px 0 6px}
-.senspk{width:84px;height:84px;border-radius:50%;border:0;background:var(--card);font-size:40px}
-.senc{text-align:center;margin-top:8px}.senpic{font-size:170px;line-height:1.15}.senen{font:700 54px var(--en);color:light-dark(#24557a,#cfe6f7)}.senar{font-size:24px;color:var(--mut)}
-.senrow{display:flex;justify-content:center;gap:26px;margin:22px 0}.senb{width:120px;height:120px;border-radius:50%;border:0;font-size:58px;box-shadow:0 6px 0 rgba(0,0,0,.15)}.s1{background:#6D9DC5}.s2{background:#7FDED8}.s2.on{outline:6px solid #e5484d}
-.sennx{display:block;width:100%;height:84px;border:0;border-radius:24px;background:#17a36d;color:#fff;font-size:48px;box-shadow:0 6px 0 #0f7a51}
-.senq{display:flex;justify-content:center;margin:10px 0 18px}.sen2{display:flex;flex-direction:column;gap:18px}
-.senop{height:200px;border-radius:30px;border:5px solid var(--line);background:var(--card);font-size:130px}.senop.ok{border-color:var(--ok);background:light-dark(#e3f6ee,#123a2b)}.senop.no{opacity:.45}.senop.hint{border-color:var(--ok);animation:senp 1s infinite}
+html.sen,html.sen body{-webkit-text-size-adjust:none;text-size-adjust:none}
+.sen .qhead,.sen .coach,.sen #pts,.sen #stk,.sen #who{display:none!important}
+.senh{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 24px}
+.senhero{position:relative;width:min(56vw,230px);height:min(56vw,230px);margin-top:4px}
+.senring{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#fffaf2,#fde6ee 70%);border:6px solid #f6c3d4;box-shadow:0 10px 26px rgba(214,120,160,.25);display:grid;place-items:center;overflow:hidden}
+.senav{font-size:min(30vw,120px);line-height:1;margin-top:8%}
+.fl{position:absolute;font-size:min(10vw,40px);line-height:1}.f1{top:-4%;inset-inline-start:2%}.f2{top:6%;inset-inline-end:-4%}.f3{bottom:2%;inset-inline-start:-4%}.f4{bottom:-4%;inset-inline-end:8%}
+.senwel{font-size:min(7vw,28px);font-weight:700;color:#c0587f;margin-top:14px}
+.sennm{font-size:min(10vw,40px);font-weight:800;color:light-dark(#24557a,#cfe6f7);line-height:1.3}
+.sengo{width:min(48vw,200px);height:min(48vw,200px);border-radius:50%;border:0;background:#17a36d;color:#fff;font-size:min(22vw,92px);margin-top:18px;box-shadow:0 10px 0 #0f7a51;padding-inline-start:4%}
+.sengo:active{transform:translateY(6px);box-shadow:0 4px 0 #0f7a51}.senhint{font-size:min(5.6vw,22px);color:var(--mut);margin:16px 0 8px}
+.senft{display:flex;align-items:center;gap:18px}.senspk{width:min(20vw,80px);height:min(20vw,80px);border-radius:50%;border:0;background:var(--card);font-size:min(10vw,38px)}
+.senst{font-size:min(6.5vw,26px);font-weight:700;color:light-dark(#24557a,#cfe6f7)}
+.senc{text-align:center;margin-top:4px}.senpic{font-size:min(40vw,22vh,170px);line-height:1.15}.senen{font:700 min(12vw,52px)/1.2 var(--en);color:light-dark(#24557a,#cfe6f7);overflow-wrap:anywhere}.senar{font-size:min(6vw,24px);color:var(--mut)}
+.senrow{display:flex;justify-content:center;gap:min(6vw,26px);margin:min(4vh,22px) 0}.senb{width:min(28vw,116px);height:min(28vw,116px);border-radius:50%;border:0;font-size:min(13vw,54px);box-shadow:0 6px 0 rgba(0,0,0,.15)}.s1{background:#6D9DC5}.s2{background:#7FDED8}.s2.rec{outline:6px solid #e5484d;animation:senp 1s infinite}
+.sennx{display:block;width:100%;height:min(20vw,84px);border:0;border-radius:24px;background:#17a36d;color:#fff;font-size:min(11vw,46px);box-shadow:0 6px 0 #0f7a51}
+.senq{display:flex;justify-content:center;margin:6px 0 16px}.sen2{display:flex;flex-direction:column;gap:min(4vw,18px)}
+.senop{height:min(26vh,48vw,200px);border-radius:30px;border:5px solid var(--line);background:var(--card);font-size:min(30vw,16vh,130px);line-height:1}.senop.ok{border-color:var(--ok);background:light-dark(#e3f6ee,#123a2b)}.senop.no{opacity:.45}.senop.hint{border-color:var(--ok);animation:senp 1s infinite}
 @keyframes senp{50%{transform:scale(1.04)}}
 .exam{margin:0 0 22px;padding:16px;border-radius:22px;background:light-dark(#f0f8fb,#15262f);border:2px solid var(--sun)}.exam h2{margin:0 0 2px;font-size:22px}.exam>p{margin:0 0 10px}.exb{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:2px solid transparent;border-radius:14px;background:var(--bg);color:var(--ink);text-align:start;margin:6px 0;box-shadow:0 2px 0 var(--line)}.exb.cur{border-color:var(--pri)}.exb b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#24557a;flex:none}.exb span{flex:1;font-weight:600;font-size:16px}.exb small{color:var(--mut);font-size:13px}.exb:disabled{opacity:.5}
 .cert2{position:relative;width:100%;max-width:560px;margin:16px auto;aspect-ratio:4/3;background:#fff url(cert.webp) center/100% 100% no-repeat;container-type:inline-size;border-radius:12px;box-shadow:0 2px 12px #0002;text-align:center;font-family:Cairo,sans-serif;color-scheme:light}
@@ -978,7 +985,7 @@ function route(){
  if(!cid||!setCur(cid))return setupView(cid&&/^child\d+$/.test(cid)?cid:null);
  m=h.match(/^lesson-(\d+)$/);
  let L=m&&LESSONS.find(l=>l.n===+m[1]);if(!L||L.extra||(L.for&&L.for!==CUR.id)||locked(L))L=latest();
- document.body.classList.toggle('sen',isSen());
+ document.body.classList.toggle('sen',isSen());document.documentElement.classList.toggle('sen',isSen());
  if(isSen())return senHome(L);
  homeView(L);
 }
@@ -1101,20 +1108,27 @@ try{pickAr();speechSynthesis.addEventListener('voiceschanged',pickAr)}catch(e){}
 function sayQ(parts,done){try{speechSynthesis.cancel();const a=parts.filter(p=>p&&p.t);a.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.t);if(p.ar){u.lang='ar-SA';if(VOICE_AR)u.voice=VOICE_AR;u.rate=.92}else{u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=p.rate||.6}if(i===a.length-1&&done)u.onend=done;speechSynthesis.speak(u)})}catch(e){done&&done()}}
 const senNm=()=>String((CUR&&CUR.name)||'').trim();
 const senPraise=()=>{const n=senNm(),a=['ما شاء الله عليك'+(n?' يا '+n:''),'أحسنتِ','برافو عليك','الله يعطيك العافية، صح','زين، صح'];return a[Math.floor(Math.random()*a.length)]};
-function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.floor((LS.get('pts.'+CUR.id,0)||0)/10),R0=getRun(L.n);
- app.innerHTML=`<div class="senh"><div class="senst">⭐ <b class="en">${st}</b></div><div class="senav">🧕</div><div class="sennm">${esc(senNm())}</div>
+function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.floor((LS.get('pts.'+CUR.id,0)||0)/10),R0=getRun(L.n),nm=senNm();
+ app.innerHTML=`<div class="senh"><div class="senhero"><div class="senring"><span class="senav">🧕</span></div><span class="fl f1">🌸</span><span class="fl f2">🌷</span><span class="fl f3">🌼</span><span class="fl f4">🌺</span></div>
+ <div class="senwel">يا هلا ومرحبا</div><div class="sennm">${esc(nm)}</div>
  <button class="sengo" id="go" aria-label="ابدئي">▶</button><p class="senhint">${done?'🌟 خلّصتِ درس اليوم':'اضغطي الزر الأخضر'}</p>
- <button class="senspk" id="hs" aria-label="اسمعي">🔊</button></div>`;
- const greet=()=>sayQ([{ar:true,t:'هلا والله'+(senNm()?' يا '+senNm():'')+'. '+(done?'خلّصتِ درس اليوم، ما شاء الله. تبين تعيدينه؟ اضغطي الزر الأخضر':'اضغطي الزر الأخضر ونبدأ')}]);
- $('#hs').onclick=greet;$('#go').onclick=()=>{tone('tap');sayQ([{ar:true,t:'يلا نبدأ'}]);setTimeout(()=>R0?resume(R0):start(L),700)}}
+ <div class="senft"><button class="senspk" id="hs" aria-label="اسمعي">🔊</button><span class="senst">⭐ <b class="en">${st}</b></span></div></div>`;
+ const greet=()=>sayQ([{ar:true,t:'يا هلا ومرحبا'+(nm?' يا '+nm:'')+'، نوّرتِ. '+(done?'ما شاء الله عليك، خلّصتِ درس اليوم. تبين تعيدينه؟ اضغطي الزر الأخضر.':'اليوم نتعلم كلمات حلوة مع بعض. اضغطي الزر الأخضر ونبدأ.')}]);
+ $('#hs').onclick=greet;let gd=false;app.addEventListener('pointerdown',e=>{if(gd||VIEW!=='home'||e.target.closest('button'))return;gd=true;greet()},{once:false});
+ $('#go').onclick=()=>{tone('tap');sayQ([{ar:true,t:'يلا نبدأ'}]);setTimeout(()=>R0?resume(R0):start(L),700)}}
 const SEN_R={};SEN_R.sw=(it,el)=>{const w=it.w;el.innerHTML=`<div class="senc"><div class="senpic">${esc(w.pic||'')}</div><div class="senen" dir="ltr">${esc(w.en)}</div><div class="senar">${esc(w.ar||'')}</div></div>
- <div class="senrow"><button class="senb s1" id="ss" aria-label="اسمعي">🔊</button>${('webkitSpeechRecognition'in window||'SpeechRecognition'in window)?'<button class="senb s2" id="sm" aria-label="قوليها">🎤</button>':''}</div>
+ <div class="senrow"><button class="senb s1" id="ss" aria-label="اسمعي">🔊</button>${(DICT||window.webkitSpeechRecognition||window.SpeechRecognition)?'<button class="senb s2" id="mic" aria-label="قوليها">🎤</button>':''}</div>
  <button class="sennx" id="sn" aria-label="التالي">◀</button>`;
  const play=()=>sayQ([{ar:true,t:(w.ar||'')+'، بالإنجليزي'},{t:w.en},{ar:true,t:'قوليها معي'},{t:w.en,rate:.5}]);setTimeout(play,250);$('#ss').onclick=play;$('#sn').onclick=()=>{tone('tap');next()};
- const sm=$('#sm');if(sm)sm.onclick=()=>{try{speechSynthesis.cancel();const Rc=window.SpeechRecognition||window.webkitSpeechRecognition,r=new Rc();r.lang='en-US';r.maxAlternatives=5;sm.classList.add('on');
-  r.onresult=e=>{const al=[...e.results[0]].map(x=>x.transcript.toLowerCase());const tw=w.en.toLowerCase().replace(/[^a-z ]/g,'').trim();const ok=al.some(a=>a.replace(/[^a-z ]/g,'').includes(tw)||tw.split(' ').every(x=>a.includes(x)));
-   if(ok){tone('ok');confetti(sm,26);LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head();sayQ([{ar:true,t:senPraise()}])}else sayQ([{ar:true,t:'زين، اسمعيها مرة ثانية'},{t:w.en,rate:.5}])};
-  r.onend=()=>sm.classList.remove('on');r.onerror=()=>{sm.classList.remove('on');sayQ([{ar:true,t:'ما سمعتك، اضغطي المايك وقوليها'}])};r.start()}catch(e){}}};
+ const sm=$('#mic');if(sm)sm.onclick=()=>{let got=false;const tw=w.en.toLowerCase().replace(/[^a-z ]/g,'').trim();
+  const judge=t=>{const a=String(t||'').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);const ok=tw.split(' ').every(x=>a.some(y=>y===x||(x.length>3&&lev(x,y)<=1)));
+   if(ok){tone('ok');try{confetti(sm,26)}catch(e){}LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head();sayQ([{ar:true,t:senPraise()}])}else sayQ([{ar:true,t:'زين، اسمعيها مرة ثانية'},{t:w.en,rate:.5}])};
+  const miss=()=>{if(got)return;got=true;sm.classList.remove('rec');sayQ([{ar:true,t:'ما سمعتك زين، اضغطي المايك وقوليها بصوت عالي'}])};
+  try{speechSynthesis.cancel()}catch(e){}
+  if(DICT){onHeard=(t,fin)=>{if(!fin||got)return;got=true;onHeard=null;try{DICT.stop()}catch(e){}judge(t)};setTimeout(()=>{try{DICT.start()}catch(e){}},300);setTimeout(()=>{if(!got){onHeard=null;try{DICT.stop()}catch(e){}miss()}},8000)}
+  else{try{const Rc=window.SpeechRecognition||window.webkitSpeechRecognition,r=new Rc();r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;
+   r.onresult=e=>{if(got)return;got=true;sm.classList.remove('rec');judge([...e.results[0]].map(x=>x.transcript).join(' '))};r.onend=()=>{sm.classList.remove('rec');setTimeout(miss,400)};r.onerror=()=>{sm.classList.remove('rec')};
+   sm.classList.add('rec');setTimeout(()=>{try{r.start()}catch(e){miss()}},300)}catch(e){miss()}}}};
 SEN_R.sp=(it,el)=>{const w=it.w;let tries=0;el.innerHTML=`<div class="senq"><button class="senb s1" id="ss" aria-label="اسمعي">🔊</button></div><div class="sen2">${it.opts.map((o,i)=>`<button class="senop" data-i="${i}">${esc(o.pic||'')}</button>`).join('')}</div>`;
  const ask=()=>sayQ([{ar:true,t:'وين'},{t:w.en},{ar:true,t:'؟ اضغطي عليها'}]);setTimeout(ask,250);$('#ss').onclick=ask;
  el.querySelectorAll('.senop').forEach(b=>b.onclick=()=>{if(it.done)return;const o=it.opts[+b.dataset.i];
