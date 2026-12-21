@@ -1112,7 +1112,7 @@ const AR_SAY={'تفاحة':'تُفّاحَة','موز':'مَوْز','برتقا�
 const arSay=w=>w.arS||AR_SAY[w.ar]||w.ar;
 const senTxt=k=>(SENP.find(x=>x[0]===k)||[,''])[1];
 const senRec=k=>{try{return localStorage.getItem('en.senrec.'+k)||''}catch(e){return''}};
-let SENQ=0,SENA=null,SEN_GT_OFF=false;const SEN_AC={};
+let SENQ=0,SENA=null,SEN_GT_OFF=false,SEN_GTF=0;const SEN_AC={};
 const senAud=t=>{let a=SEN_AC[t];if(!a){a=new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q='+encodeURIComponent(t));a.preload='none';SEN_AC[t]=a}a.onplaying=a.onended=a.onerror=null;return a};
 const senPre=L=>{try{SENP.forEach(([k,t])=>{if(!senRec(k))senAud(t)});(L&&L.words||[]).forEach(w=>w.ar&&senAud(arSay(w)))}catch(e){}};
 function sayQ(parts,done){const id=++SENQ;try{speechSynthesis.cancel()}catch(e){}try{if(SENA){SENA.pause();SENA=null}}catch(e){}
@@ -1121,9 +1121,12 @@ function sayQ(parts,done){const id=++SENQ;try{speechSynthesis.cancel()}catch(e){
   const rec=p.k?senRec(p.k):'';
   if(rec){try{const au=new Audio(rec);SENA=au;au.onended=()=>setTimeout(step,150);au.onerror=step;au.play().catch(step)}catch(e){step()}return}
   const t=p.k?senTxt(p.k):p.t;if(!t){step();return}
-  if((p.k||p.ar)&&!SEN_GT_OFF){let ok=false,fb=false;const tts=()=>{if(fb||ok||id!==SENQ)return;fb=true;speakT()};
-   try{const au=senAud(t);try{au.currentTime=0}catch(e){}SENA=au;
-    try{au.preservesPitch=true;au.playbackRate=1.25}catch(e){}au.onplaying=()=>{ok=true;try{au.playbackRate=1.25}catch(e){}};au.onended=()=>{if(!fb){fb=true;setTimeout(step,150)}};au.onerror=()=>{delete SEN_AC[t];if(!navigator.onLine)SEN_GT_OFF=true;tts()};au.play().catch(()=>tts());setTimeout(()=>{if(!ok&&!navigator.onLine)tts()},12000)}catch(e){tts()}return}
+  if((p.k||p.ar)&&!SEN_GT_OFF){let tries=0,fin=false;const done=()=>{if(fin)return;fin=true;setTimeout(step,150)};
+   /* إذا تعطّل رابط Google: نعيد المحاولة، وما نحوّل لصوت الجوال إلا إذا Google واقف تمامًا (عشان الصوت ما يتغير) */
+   const fail=()=>{if(fin||id!==SENQ)return;delete SEN_AC[t];if(++tries<3){setTimeout(()=>{if(!fin&&id===SENQ)tryG()},900*tries);return}fin=true;SEN_GTF++;if(SEN_GTF>=4||!navigator.onLine){SEN_GT_OFF=true;speakT()}else setTimeout(step,150)};
+   const tryG=()=>{let ok=false;try{const au=senAud(t);try{au.currentTime=0}catch(e){}SENA=au;try{au.preservesPitch=true;au.playbackRate=1.25}catch(e){}
+    au.onplaying=()=>{ok=true;SEN_GTF=0;try{au.playbackRate=1.25}catch(e){}};au.onended=done;au.onerror=fail;au.play().catch(e=>{if(e&&e.name==='NotAllowedError')done();else fail()});setTimeout(()=>{if(!ok&&!fin&&SENA===au)fail()},8000)}catch(e){fail()}};
+   tryG();return}
   speakT();function speakT(){
   try{const u=new SpeechSynthesisUtterance(t);if(p.k||p.ar){u.lang=VOICE_AR?VOICE_AR.lang.replace('_','-'):'ar';u.rate=1.05}else{u.lang='en-US';if(VOICE)u.voice=VOICE;u.rate=p.rate||.6}
    let fired=false;const nx=()=>{if(fired)return;fired=true;setTimeout(step,120)};u.onend=nx;u.onerror=nx;speechSynthesis.speak(u);setTimeout(nx,Math.max(2500,t.length*140))}catch(e){step()}}};
@@ -1141,7 +1144,7 @@ function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.fl
  $('#go').onclick=()=>{tone('tap');sayQ([{k:'start'}]);setTimeout(()=>R0?resume(R0):start(L),900)}}
 /* صفحة الأهل: تسجيل الجمل العربية بأصواتهم */
 function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
- const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v35</p>
+ const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v36</p>
  ${SENP.map(([k,t])=>{const r=!!senRec(k);return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;padding:10px;border-radius:14px;background:var(--card)"><span style="flex:1;font-size:17px">${r?'✅ ':''}${esc(t)}</span><button class="btn ghost sm" data-p="${k}" aria-label="اسمع">▶</button><button class="btn sm${recK===k?' sun':''}" data-r="${k}" aria-label="سجّل">${recK===k?'⏹':'🎙️'}</button>${r?`<button class="btn ghost sm" data-d="${k}" aria-label="احذف">🗑️</button>`:''}</div>`}).join('')}
  <button class="btn sun" id="vb" style="margin-top:12px">رجوع</button></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sayQ([{k:b.dataset.p}]));
