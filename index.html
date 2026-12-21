@@ -1144,7 +1144,7 @@ function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.fl
  $('#go').onclick=()=>{tone('tap');sayQ([{k:'start'}]);setTimeout(()=>R0?resume(R0):start(L),900)}}
 /* صفحة الأهل: تسجيل الجمل العربية بأصواتهم */
 function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
- const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v39</p>
+ const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v40</p>
  ${SENP.map(([k,t])=>{const r=!!senRec(k);return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;padding:10px;border-radius:14px;background:var(--card)"><span style="flex:1;font-size:17px">${r?'✅ ':''}${esc(t)}</span><button class="btn ghost sm" data-p="${k}" aria-label="اسمع">▶</button><button class="btn sm${recK===k?' sun':''}" data-r="${k}" aria-label="سجّل">${recK===k?'⏹':'🎙️'}</button>${r?`<button class="btn ghost sm" data-d="${k}" aria-label="احذف">🗑️</button>`:''}</div>`}).join('')}
  <button class="btn sun" id="vb" style="margin-top:12px">رجوع</button></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sayQ([{k:b.dataset.p}]));
@@ -1342,7 +1342,10 @@ R.break=(it,el)=>{owl(G('{أنهيت|أنهيتِ} الجزء الأول! 🎉')
 /* ===== النهاية والحفظ ===== */
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
-async function postSheet(rec){if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))return false;try{const r=await TO(fetch(SHEET_URL,{method:'POST',body:JSON.stringify({k:SHEET_KEY,rec:(({bank,...o})=>bank?{...o,bank}:o)(rec)})}),15000);const j=await r.json();return !!(j&&j.ok)}catch(e){return false}}
+/* سجل أخطاء التطبيق: آخر 5 أخطاء تنرسل مع النتيجة عشان تنصلح */
+function logErr(m){try{const el=LS.get('errlog',[]);const t=String(m||'').slice(0,160);if(!el.some(x=>x.m===t)){el.push({m:t,v:'v40',d:today(),u:CUR?CUR.id:''});LS.set('errlog',el.slice(-5))}}catch(e){}}
+window.addEventListener('error',e=>logErr((e.message||'')+' @'+(e.lineno||'')));window.addEventListener('unhandledrejection',e=>logErr('promise: '+((e.reason&&e.reason.message)||e.reason)));
+async function postSheet(rec){if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))return false;try{if(!rec.errs){const el=LS.get('errlog',[]);if(el.length){rec.errs=el.slice(-5);LS.set('errlog',[])}}const r=await TO(fetch(SHEET_URL,{method:'POST',body:JSON.stringify({k:SHEET_KEY,rec:(({bank,...o})=>bank?{...o,bank}:o)(rec)})}),15000);const j=await r.json();return !!(j&&j.ok)}catch(e){return false}}
 async function sendSheet(rec){const ok=await postSheet(rec);if(!ok){const ob=LS.get('outbox',[]);if(!ob.find(x=>x.id===rec.id))ob.push(rec);LS.set('outbox',ob.slice(-20))}return ok}
 async function flushOutbox(){const ob=LS.get('outbox',[]);if(!ob.length)return;const left=[];for(const r of ob){if(!(await postSheet(r)))left.push(r)}LS.set('outbox',left)}
 if(APP)setTimeout(flushOutbox,3000);
