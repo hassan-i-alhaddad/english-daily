@@ -974,16 +974,16 @@ const doneMap=()=>CUR?Object.assign({},PREDONE[CUR.id]||{},LS.get('done.'+CUR.id
 /* ===== التوجيه ===== */
 let VIEW='';
 /* ===== رابط الزميلات: الدرس الكبير بس (?g=1) — يوصل الاسم والدخول بس، بدون درجات ===== */
-const GUEST=/[?&]g=1(&|$)/.test(location.search);
+const GUEST=/[?&]g=1(&|$)/.test(location.search),TEACHER=GUEST&&/[?&]t=1(&|$)/.test(location.search);
 function guestLessons(){LESSONS.filter(l=>l.for==='child1'&&l.extra==='exam').forEach(l=>{const n=l.n+100;const g=JSON.parse(JSON.stringify(l));g.n=n;g.for='guest';g.until='';g.steps=g.steps.filter(st=>!/أخطا/.test(st.title||'')&&!(st.type==='spell'&&(st.words||[]).includes('soap')));g.intro=String(g.intro||'').replace('أوراق مذاكرتك','أوراق المذاكرة');const c=LESSONS.find(x=>x.n===n);if(c)Object.keys(c).forEach(k=>delete c[k]),Object.assign(c,g);else LESSONS.push(g)})}
-function guestView(){VIEW='home';document.body.classList.add('guest');const gs=LS.get('guest',null);
+function guestView(){VIEW='home';document.body.classList.add('guest');const gs=TEACHER?{name:'الأستاذة',t:1}:LS.get('guest',null);
  if(!gs||!gs.name){CUR=null;head();app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">أهلًا وسهلًا 👋 مراجعة اختبار الإنجليزي للصف الخامس</div></div>
  <form id="gf"><label class="field">اكتبي اسمك<input id="gn" autocomplete="off" required maxlength="30"></label>
  <button class="btn sun" style="width:100%">ابدئي المراجعة ◀</button></form>`;
   $('#gf').onsubmit=e=>{e.preventDefault();const nm=$('#gn').value.trim().replace(/\s+/g,' ').slice(0,30);if(!nm)return;LS.set('guest',{name:nm});guestView()};return}
  CUR={id:'guest',name:gs.name,g:'f',nameEn:'',grade:'خامس',retest:0,lv:6};head();guestLessons();
- if(LS.get('gvisit','')!==today()){postSheet({id:'gv'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),child:'guest',guest:1,name:gs.name,lesson:-1,title:'دخول رابط المراجعة',at:Date.now(),day:today()}).then(ok=>{if(ok)LS.set('gvisit',today())}).catch(()=>{})}
- app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">أهلًا ${esc(first(gs.name))} 👋 هذي مراجعة الاختبار من أوراق الأستاذة، جزء جزء، وبعد كل جزء اختبار قصير 💪</div></div>${exHome()}
+ if(!TEACHER&&LS.get('gvisit','')!==today()){postSheet({id:'gv'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),child:'guest',guest:1,name:gs.name,lesson:-1,title:'دخول رابط المراجعة',at:Date.now(),day:today()}).then(ok=>{if(ok)LS.set('gvisit',today())}).catch(()=>{})}
+ app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">${TEACHER?'أهلًا أستاذة 🌸 هذي مراجعة الاختبار اللي سوّتها كوثر من أوراقك. كل الأجزاء مفتوحة لك تراجعينها، وعند الطالبات تنفتح بالترتيب بعد كل جزء.':`أهلًا ${esc(first(gs.name))} 👋 هذي مراجعة الاختبار من أوراق الأستاذة، جزء جزء، وبعد كل جزء اختبار قصير 💪`}</div></div>${exHome()}
  <p class="muted" style="text-align:center;font-size:14px;margin-top:14px">مع تحيات كوثر 🌸</p>`;
  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const X=LESSONS.find(l=>l.n===+b.dataset.ex);if(!X)return;say(' ');tone('tap');const R=getRun(X.n);R?resume(R):start(X)})}
 function route(){
@@ -1037,7 +1037,7 @@ function homeView(L){
  if($('#pl')){$('#pl').onclick=()=>{say(' ');tone('tap');const R=getRun(0);R?resume(R):start(pickPL())};const sk=$('#skip');if(sk)sk.onclick=()=>{LS.set('lvl.'+CUR.id,1);CUR.lv=1;homeView(L)}}
 }
 function exHome(){try{if(!CUR)return'';const X=LESSONS.filter(l=>l.extra==='exam'&&l.for===CUR.id&&(!l.until||today()<=l.until)).sort((a,b)=>a.n-b.n);if(!X.length)return'';const dm=doneMap(),eq=LS.get('exq.'+CUR.id,{})||{};if(CUR.id==='child1'&&eq[5001]===25&&!LS.get('exqfix1',0)){delete eq[5001];LS.set('exq.'+CUR.id,eq);LS.set('exqfix1',1)}const cur=X.find(l=>dm[l.n]==null),dn=X.filter(l=>dm[l.n]!=null).length;
- return`<section class="exam"><h2>📚 مراجعة الاختبار</h2><p class="muted">${H('من أوراق مذاكرتك بالضبط · {خلّصت|خلّصتِ} '+dn+' من '+X.length+' أجزاء')}</p>${X.map((l,i)=>{const d=dm[l.n]!=null,lk=!d&&l!==cur,R=getRun(l.n),qq=eq[l.n];return`<button class="exb${l===cur?' cur':''}" data-ex="${l.n}"${lk?' disabled':''}><b>${d?'✓':lk?'🔒':R?'▶':i+1}</b><span>${esc(l.title)}</span><small>${d?(qq!=null?'🎯 '+qq+'%':dm[l.n]+'%'):R?(R.i+1)+' من '+R.q.length:l===cur?'ابدئي ◀'.replace('ابدئي',CUR.g==='f'?'ابدئي':'ابدأ'):''}</small></button>`}).join('')}</section>`}catch(e){return''}}
+ return`<section class="exam"><h2>📚 مراجعة الاختبار</h2><p class="muted">${H('من أوراق مذاكرتك بالضبط · {خلّصت|خلّصتِ} '+dn+' من '+X.length+' أجزاء')}</p>${X.map((l,i)=>{const d=dm[l.n]!=null,lk=!d&&l!==cur&&!TEACHER,R=getRun(l.n),qq=eq[l.n];return`<button class="exb${l===cur?' cur':''}" data-ex="${l.n}"${lk?' disabled':''}><b>${d?'✓':lk?'🔒':R?'▶':i+1}</b><span>${esc(l.title)}</span><small>${d?(qq!=null?'🎯 '+qq+'%':dm[l.n]+'%'):R?(R.i+1)+' من '+R.q.length:l===cur?'ابدئي ◀'.replace('ابدئي',CUR.g==='f'?'ابدئي':'ابدأ'):''}</small></button>`}).join('')}</section>`}catch(e){return''}}
 function countQ(L){return buildQueue(L).reduce((a,i)=>a+i.pts,0)}
 
 /* ===== المحرّك ===== */
