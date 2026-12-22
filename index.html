@@ -979,7 +979,6 @@ function guestLessons(){LESSONS.filter(l=>l.for==='child1'&&l.extra==='exam').fo
 function guestView(){VIEW='home';document.body.classList.add('guest');const gs=LS.get('guest',null);
  if(!gs||!gs.name){CUR=null;head();app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">أهلًا وسهلًا 👋 مراجعة اختبار الإنجليزي للصف الخامس</div></div>
  <form id="gf"><label class="field">اكتبي اسمك<input id="gn" autocomplete="off" required maxlength="30"></label>
- <p class="muted" style="font-size:14px;margin:4px 0 12px">🔒 اسمك بس يوصل لأهل كوثر عشان يعرفون مين جرّبت المراجعة. درجاتك وإجاباتك تبقى في جوالك ما تنرسل.</p>
  <button class="btn sun" style="width:100%">ابدئي المراجعة ◀</button></form>`;
   $('#gf').onsubmit=e=>{e.preventDefault();const nm=$('#gn').value.trim().replace(/\s+/g,' ').slice(0,30);if(!nm)return;LS.set('guest',{name:nm});guestView()};return}
  CUR={id:'guest',name:gs.name,g:'f',nameEn:'',grade:'خامس',retest:0,lv:6};head();guestLessons();
