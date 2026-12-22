@@ -1143,7 +1143,7 @@ function senHome(L){VIEW='home';const dm=doneMap(),done=dm[L.n]!=null,st=Math.fl
  $('#go').onclick=()=>{tone('tap');sayQ([{k:'start'}]);setTimeout(()=>R0?resume(R0):start(L),900)}}
 /* صفحة الأهل: تسجيل الجمل العربية بأصواتهم */
 function senRecPage(){VIEW='home';let mr=null,chunks=[],recK=null;
- const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v43</p>
+ const draw=()=>{app.innerHTML=`<div class="senh" style="align-items:stretch;text-align:start"><h2 style="margin:0 0 4px">🎙️ سجّلوا الجمل بأصواتكم</h2><p class="muted" style="margin:0 0 10px">هذي الصفحة للأهل. اضغط 🎙️ وقل الجملة، واضغطه مرة ثانية لما تخلص. اللي تسجّلونه ينشغل بدل صوت Google. (اختياري: بدون تسجيل يتكلم التطبيق بصوت Google العربي)</p><p id="vc" style="margin:0 0 4px;font-weight:700"></p><p id="vg" style="margin:0 0 4px;font-weight:700">🌐 صوت Google العربي: …</p><p class="muted" style="margin:0 0 10px">نسخة v44</p>
  ${SENP.map(([k,t])=>{const r=!!senRec(k);return`<div style="display:flex;gap:8px;align-items:center;margin:6px 0;padding:10px;border-radius:14px;background:var(--card)"><span style="flex:1;font-size:17px">${r?'✅ ':''}${esc(t)}</span><button class="btn ghost sm" data-p="${k}" aria-label="اسمع">▶</button><button class="btn sm${recK===k?' sun':''}" data-r="${k}" aria-label="سجّل">${recK===k?'⏹':'🎙️'}</button>${r?`<button class="btn ghost sm" data-d="${k}" aria-label="احذف">🗑️</button>`:''}</div>`}).join('')}
  <button class="btn sun" id="vb" style="margin-top:12px">رجوع</button></div>`;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>sayQ([{k:b.dataset.p}]));
@@ -1209,7 +1209,7 @@ function next(){const cur=S.q[S.i];S.i++;
  if(cur&&cur.st.count>=5&&S.run>=4&&(CUR.lv||0)>=4&&!S.L.placement&&!S.L.extra){let sk=0;while(S.q[S.i]&&S.q[S.i].st===cur.st){S.correct+=S.q[S.i].pts;if(S.sk[skOf(S.q[S.i])])S.sk[skOf(S.q[S.i])].c+=S.q[S.i].pts;sk++;S.i++}if(sk)toast(G('{متقن|متقنة}! تخطّينا '+sk+' أسئلة ⚡'))}
  show();scrollTo(0,0)}
 function good(it,el,key){if(!it.bad&&!it.isAlt&&!it.exOk){S.run++;if(key)S.ok.add(key);if(it.key)S.ok.add(it.key);if(S.sk&&S.sk[skOf(it)])S.sk[skOf(it)].c++;if(it.st.sec)S.sec[it.st.sec]=(S.sec[it.st.sec]||0)+1;S.correct++;S.score+=10;LS.set('pts.'+CUR.id,LS.get('pts.'+CUR.id,0)+10);head()}tone('ok');if(!GROWN())confetti(el,26);owl(praise(),!GROWN())}
-function bad(it,el,key){it.bad=true;S.run=0;if(it.key)S.missed.add(it.key);if(S.L.placement){if(it.done)return;it.done=true;owl(G('تمام، نكمل 👍'));const c=document.querySelector('#qb [data-c]');if(c)c.classList.add('ok');nx(900);return}S.missed.add(key);tone('bad');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}owl(G('قريب! حاول{|ي} مرة ثانية 🙂'));const wy=whyOf(it);if(wy)showWhy(wy,false);try{const al=it.c&&it.c.alt;if(al&&!it.altQ&&!it.isAlt){it.altQ=1;S.q.splice(S.i+1,0,{k:it.k,c:Object.assign({},al),st:it.st,pts:0,bad:true,isAlt:1,key:it.key})}}catch(e){}}
+function bad(it,el,key){if(it.exOk){S.run=0;tone('bad');return}it.bad=true;S.run=0;if(it.key)S.missed.add(it.key);if(S.L.placement){if(it.done)return;it.done=true;owl(G('تمام، نكمل 👍'));const c=document.querySelector('#qb [data-c]');if(c)c.classList.add('ok');nx(900);return}S.missed.add(key);tone('bad');if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}owl(G('قريب! حاول{|ي} مرة ثانية 🙂'));const wy=whyOf(it);if(wy)showWhy(wy,false);try{const al=it.c&&it.c.alt;if(al&&!it.altQ&&!it.isAlt){it.altQ=1;S.q.splice(S.i+1,0,{k:it.k,c:Object.assign({},al),st:it.st,pts:0,bad:true,isAlt:1,key:it.key})}}catch(e){}}
 
 /* ===== «ما أعرف» + «اسأل Claude»: بدل التخمين، يشوف الجواب والسبب ويرجع له في المراجعة ===== */
 function qInfo(it){try{const c=it.c,G2=x=>G(String(x||''));
@@ -1321,11 +1321,10 @@ R.speak=(it,el)=>{const t=G(it.t),KM=!!(it.keys&&it.keys.length&&it.q),MM=it.mod
  $('#mic').onclick=()=>{try{DICT.start().catch(e=>{if(e&&e.code==='not_granted'){DICT=null;R.speak(it,el)}})}catch(e){}};
  $('#sk').onclick=()=>{onHeard=null;try{DICT.stop().catch(()=>{})}catch(e){}if(!it.bad){it.bad=true;S.missed.add(t)}next()}};
 /* الدرس الكبير (مراجعة الاختبار): النطق تمرين بس، دايم صح وما يدخل في التقييم */
-{const _spk=R.speak;R.speak=(it,el)=>{_spk(it,el);if(!it.exOk)return;const t=G(it.t);const fin=()=>{if(it.done)return;it.done=true;onHeard=null;try{DICT&&DICT.stop().catch(()=>{})}catch(e){}tone('ok');owl(praise(),false);setTimeout(()=>{if(S.q[S.i]===it)next()},1300)};
- if(DICT){onHeard=(text,f)=>{const hd=$('#hd');if(hd)hd.textContent=text;if(f&&String(text||'').trim())fin()}}
- const vc=$('#vc');if(vc)vc.onclick=fin;const vt=$('#vt');if(vt){vt.oninput=()=>{};vt.onkeydown=e=>{if(e.key==='Enter')fin()}}
- const sk=$('#sk');if(sk){sk.hidden=false;sk.textContent='التالي ◀';sk.style.color='var(--pri)';sk.onclick=fin}
- const hm=$('#hm');if(hm)hm.insertAdjacentHTML('afterend','<p class="muted" style="font-size:14px">🎤 تمرين نطق بس، ما يدخل في الدرجة</p>')}}
+{const _spk=R.speak;R.speak=(it,el)=>{_spk(it,el);if(!it.exOk)return;
+ /* المايك يسمع ويصحّح عادي، بس ما يدخل في الدرجة؛ وزر «التالي» دايم ظاهر */
+ const sk=$('#sk');if(sk){sk.hidden=false;sk.textContent='التالي ◀';sk.style.color='var(--pri)';sk.onclick=()=>{if(it.done)return;it.done=true;onHeard=null;try{DICT&&DICT.stop().catch(()=>{})}catch(e){}next()}}
+ const hm=$('#hm')||$('#hd');if(hm)hm.insertAdjacentHTML('afterend','<p class="muted" style="font-size:14px">🎤 تمرين نطق، ما يدخل في الدرجة</p>')}}
 R.write=(it,el)=>{const w=it.w.en.toLowerCase();let tries=0;el.innerHTML=`<div class="card"><div class="pic">${esc(it.w.pic)}</div>${spk(it.w.en,1)}<p class="muted" dir="ltr" id="wh">${w.split('').map(()=>'_').join(' ')}</p><input class="inp" id="wi" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12"><p><button class="btn sun" id="wb" style="width:100%">تحقّق ✓</button></p></div>`;say(it.w.en);
  const chk=()=>{if(it.done)return;const v=$('#wi').value.trim().toLowerCase();if(!v)return;if(v===w){it.done=true;good(it,$('#wb'),it.w.en);say(it.w.en);nx(1200)}else{tries++;bad(it,$('#wi'),it.w.en);$('#wh').textContent=tries>=2?w.split('').join(' '):w[0]+' '+w.slice(1).split('').map(()=>'_').join(' ');$('#wi').value='';say(it.w.en,.65)}};
  $('#wb').onclick=chk;$('#wi').onkeydown=e=>{if(e.key==='Enter')chk()}};
@@ -1348,7 +1347,7 @@ R.break=(it,el)=>{owl(G('{أنهيت|أنهيتِ} الجزء الأول! 🎉')
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
 /* سجل أخطاء التطبيق (أم رياض بس): آخر 5 أخطاء تنرسل مع النتيجة عشان تنصلح */
-function logErr(m){try{if(!(CUR&&isSen()))return;const el=LS.get('errlog',[]);const t=String(m||'').slice(0,160);if(!el.some(x=>x.m===t)){el.push({m:t,v:'v43',d:today(),u:CUR?CUR.id:''});LS.set('errlog',el.slice(-5))}}catch(e){}}
+function logErr(m){try{if(!(CUR&&isSen()))return;const el=LS.get('errlog',[]);const t=String(m||'').slice(0,160);if(!el.some(x=>x.m===t)){el.push({m:t,v:'v44',d:today(),u:CUR?CUR.id:''});LS.set('errlog',el.slice(-5))}}catch(e){}}
 window.addEventListener('error',e=>logErr((e.message||'')+' @'+(e.lineno||'')));window.addEventListener('unhandledrejection',e=>logErr('promise: '+((e.reason&&e.reason.message)||e.reason)));
 async function postSheet(rec){if(!/^https:\/\/script\.google\.com\//.test(SHEET_URL))return false;try{if(!rec.errs&&CUR&&isSen()){const el=LS.get('errlog',[]);if(el.length){rec.errs=el.slice(-5);LS.set('errlog',[])}}const r=await TO(fetch(SHEET_URL,{method:'POST',body:JSON.stringify({k:SHEET_KEY,rec:(({bank,...o})=>bank?{...o,bank}:o)(rec)})}),15000);const j=await r.json();return !!(j&&j.ok)}catch(e){return false}}
 async function sendSheet(rec){const ok=await postSheet(rec);if(!ok){const ob=LS.get('outbox',[]);if(!ob.find(x=>x.id===rec.id))ob.push(rec);LS.set('outbox',ob.slice(-20))}return ok}
