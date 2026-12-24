@@ -966,7 +966,9 @@ loadKids();
 /* ===== الأبناء ===== */
 function kidById(id){return KIDS.find(k=>k.id===id)||LS.get('kid.'+id,null)}
 function setCur(id){const k=kidById(id);if(!k)return false;const loc=LS.get('kid.'+id,{})||{};CUR={id,name:k.name,g:k.g,nameEn:loc.nameEn||k.nameEn||'',grade:k.grade||loc.grade||'',retest:+k.retest||0,lv:+(k.level||LS.get('lvl.'+id,0)||PRELV[id]||0)||0};LS.set('cur',id);head();return true}
-function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});if(CUR.id==='child1'&&!LS.get('stkfix2.'+CUR.id,0)&&today()<='2026-12-20'){k.d=k.d==='2026-12-19'?k.d:'2026-12-18';k.n=Math.max(6,Math.min(k.n||0,7));LS.set('streak.'+CUR.id,k);LS.set('stkfix2.'+CUR.id,1)}return(k.d===today()||k.d===yday()||k.d===addDays(-1))?k.n:0}
+/* الشعلة: اليوم يبدأ 4 الفجر، فالدرس بعد نص الليل ينحسب لليوم اللي قبله (مثل اللوحة) */
+const sDay=(k,sk)=>{const d=new Date(Date.now()-144e5);if(sk){let i=0;while(i<k){d.setDate(d.getDate()-1);if(d.getDay()!==6)i++}}else d.setDate(d.getDate()-k);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){if(!CUR)return 0;const k=LS.get('streak.'+CUR.id,{d:'',n:0});if(CUR.id==='child1'&&!LS.get('stkfix2.'+CUR.id,0)&&today()<='2026-12-20'){k.d=k.d==='2026-12-19'?k.d:'2026-12-18';k.n=Math.max(6,Math.min(k.n||0,7));LS.set('streak.'+CUR.id,k);LS.set('stkfix2.'+CUR.id,1)}if(CUR.id==='child3'&&!LS.get('stkfix4.child3',0)&&today()<='2026-12-31'){if(k.d==='2026-12-25'&&k.n===1){k.d='2026-12-24';k.n=6;LS.set('streak.child3',k)}LS.set('stkfix4.child3',1)}return(k.d>=sDay(1,1))?k.n:0}
 function head(){try{document.documentElement.classList.toggle('grown',GROWN())}catch(e){}const p=$('#pts'),w=$('#who'),sk=$('#stk');const n=streak();sk.hidden=!n;sk.textContent='🔥 '+n+(CUR&&(LS.get('streak.'+CUR.id,{}).fz||0)?' 🧊'+LS.get('streak.'+CUR.id,{}).fz:'');if(CUR){p.hidden=false;p.textContent='⭐ '+(LS.get('pts.'+CUR.id,0));w.hidden=false;w.textContent=first(CUR.name)}else{p.hidden=true;w.hidden=true}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 $('#who').onclick=()=>{if(!confirm('تبي تبدّل المتعلّم؟ (تقدّمك محفوظ وتقدر ترجع له)'))return;LS.set('cur',null);CUR=null;head();if(location.hash.length>1)location.hash='';else setupView(null,true)};
@@ -1421,7 +1423,7 @@ async function finish(){
  if(!L.placement&&!L.extra){const hs=LS.get('hist.'+CUR.id,[]);hs.push({n:L.n,p:pct,d:today()});LS.set('hist.'+CUR.id,hs.slice(-10));const l3=hs.slice(-3),l2=hs.slice(-2);
   const up=l3.length===3&&l3.every(h=>h.p>=90)&&(CUR.lv||1)<7,down=l2.length===2&&l2.every(h=>h.p<50);
   if(up||down)LS.set('rtd.'+CUR.id,up?'up':'down');rec.flag=up?'up':down?'down':''}else if(L.placement)LS.set('rtd.'+CUR.id,'');
- const sk=LS.get('streak.'+CUR.id,{d:'',n:0});if(sk.d!==today()&&!L.extra){if(sk.d===yday()||sk.d===addDays(-1))sk.n++;else if(sk.d===pday(2)&&(sk.fz||0)>0){sk.fz--;sk.n++;sk.used=today()}else sk.n=1;if(sk.n%7===0)sk.fz=Math.min(2,(sk.fz||0)+1);sk.d=today();LS.set('streak.'+CUR.id,sk)}head();
+ const sk=LS.get('streak.'+CUR.id,{d:'',n:0});if(sk.d<sDay(0)&&!L.extra){if(sk.d>=sDay(1,1))sk.n++;else if(sk.d===sDay(2,1)&&(sk.fz||0)>0){sk.fz--;sk.n++;sk.used=today()}else sk.n=1;if(sk.n%7===0)sk.fz=Math.min(2,(sk.fz||0)+1);sk.d=sDay(0);LS.set('streak.'+CUR.id,sk)}head();
  rec.pts=LS.get('pts.'+CUR.id,0);rec.streak=LS.get('streak.'+CUR.id,null);if(!L.placement){rec.bank=bk;if(rec.live&&Object.keys(rec.live).length){const pl=LS.get('live.'+CUR.id,{})||{},nl={...pl};for(const k in rec.live)nl[k]=pl[k]==null?rec.live[k]:Math.round(pl[k]*.6+rec.live[k]*.4);LS.set('live.'+CUR.id,nl)}}if(S.free&&S.free.length)rec.free=S.free;
  rec.level=CUR.lv||0;rec.grade=CUR.grade||'';
  if(L.placement){const ad=/^A/.test(L.form||''),order=ad?['D','S','V','G','C','T','W']:['L','P','D','S','V','G','C','T','W'],R0=S.res||{};let lv=ad?3:1;const ks=order.filter(k=>R0[k]!=null);for(let i=0;i<ks.length;i++){const r=R0[ks[i]];if(r>=70)lv++;else if(r>=50&&ks[i]===S.border&&(R0[ks[i+1]]||0)>=70)lv++;else break}lv=Math.min(10,lv);LS.set('plc.'+CUR.id,LS.get('plc.'+CUR.id,LS.get('lvlAt.'+CUR.id,0)||PRELV[CUR.id]?1:0)+1);rec.level=lv;rec.skills=R0;rec.form=L.form||'';rec.pace=S.pace||{};rec.rushed=Object.keys(rec.pace).filter(k=>rec.pace[k]<3);rec.missed=[];LS.set('lvlAt.'+CUR.id,Date.now());LS.set('plv.'+CUR.id,PLACEMENT.v);LS.set('hist.'+CUR.id,[]);LS.set('lvl.'+CUR.id,lv);CUR.lv=lv;const lk=LS.get('kid.'+CUR.id,null);if(lk)LS.set('kid.'+CUR.id,{...lk,lv});
@@ -1546,7 +1548,7 @@ function syncState(o){try{
  if(o.BANKRESET)for(const id in o.BANKRESET){if(+o.BANKRESET[id]>LS.get('br.'+id,0)){LS.set('bank.'+id,{});LS.set('run.'+id,null);LS.set('br.'+id,+o.BANKRESET[id]);if(CUR&&CUR.id===id&&VIEW==='lesson')setTimeout(()=>{try{S=null;route()}catch(_){}},0)}}
  if(o.BANK)for(const id in o.BANK){if(o.BANKRESET&&o.BANKRESET[id])continue;const lb=LS.get('bank.'+id,null);if(!lb||!Object.keys(lb).length)LS.set('bank.'+id,o.BANK[id])}
  if(o.PTS)for(const id in o.PTS){if(LS.get('pts.'+id,0)<o.PTS[id])LS.set('pts.'+id,o.PTS[id])}
- if(o.STREAK)for(const id in o.STREAK){const l=LS.get('streak.'+id,{d:'',n:0}),r=o.STREAK[id];if(r&&r.d&&(!l.d||r.d>l.d||(r.d===l.d&&r.n>l.n)))LS.set('streak.'+id,r)}
+ if(o.STREAK)for(const id in o.STREAK){const l=LS.get('streak.'+id,{d:'',n:0}),r=o.STREAK[id];if(r&&r.d&&!(id==='child3'&&r.d==='2026-12-25'&&r.n===1)&&(!l.d||r.d>l.d||(r.d===l.d&&r.n>l.n)))LS.set('streak.'+id,r)}
  if(o.LIVE)for(const id in o.LIVE){if(!LS.get('live.'+id,null))LS.set('live.'+id,o.LIVE[id])}
  if(o.RETEST)for(const id in o.RETEST){if(+o.RETEST[id]>LS.get('rtq.'+id,0))LS.set('rtq.'+id,+o.RETEST[id])}
  if(o.FAMILY)FAMILY=o.FAMILY}catch(e){}}
