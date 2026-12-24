@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* رابط الزميلات والمعلمة صار صفحة مستقلة */if(/[?&]g=1(&|$)/.test(location.search))location.replace("review/"+(/[?&]t=1(&|$)/.test(location.search)?"?t=1":""));</script>
 <meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>إنجليزي كل يوم</title>
@@ -974,29 +975,16 @@ const doneMap=()=>CUR?Object.assign({},PREDONE[CUR.id]||{},LS.get('done.'+CUR.id
 /* ===== التوجيه ===== */
 let VIEW='';
 /* ===== رابط الزميلات: الدرس الكبير بس (?g=1) — يوصل الاسم والدخول بس، بدون درجات ===== */
-const GUEST=/[?&]g=1(&|$)/.test(location.search),TEACHER=GUEST&&/[?&]t=1(&|$)/.test(location.search);
-function guestLessons(){LESSONS.filter(l=>l.for==='child1'&&l.extra==='exam').forEach(l=>{const n=l.n+100;const g=JSON.parse(JSON.stringify(l));g.n=n;g.for='guest';g.until='';g.steps=g.steps.filter(st=>!/أخطا/.test(st.title||'')&&!(st.type==='spell'&&(st.words||[]).includes('soap')));g.intro=String(g.intro||'').replace('أوراق مذاكرتك','أوراق المذاكرة');const c=LESSONS.find(x=>x.n===n);if(c)Object.keys(c).forEach(k=>delete c[k]),Object.assign(c,g);else LESSONS.push(g)})}
-/* بطاقة الإهداء في رابط الزميلات والمعلمة */
-const guestGift=()=>{let n='';try{n=new TextDecoder().decode(Uint8Array.from(atob('2YPZiNir2LEg2K3Ys9mGINin2YTYrdiv2KfYrw=='),c=>c.charCodeAt(0)))}catch(e){}return `<div class="gift"><span>🎁</span><small>إهداء من</small><b>${esc(n)}</b><small>${TEACHER?'إلى معلمتي الغالية، شكرًا على تعبك معنا 🌸':'إلى زميلاتي العزيزات، بالتوفيق لنا جميعًا 🌸'}</small></div>`};
-function guestView(){VIEW='home';document.body.classList.add('guest');document.body.classList.remove('gl');try{speechSynthesis.cancel()}catch(e){}guestHomeBtn();const gs=TEACHER?{name:'الأستاذة',t:1}:LS.get('guest',null);
- if(!gs||!gs.name){CUR=null;head();app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">أهلًا وسهلًا 👋 مراجعة اختبار الإنجليزي للصف الخامس</div></div>${guestGift()}
- <form id="gf"><label class="field">اكتبي اسمك<input id="gn" autocomplete="off" required maxlength="30"></label>
- <button class="btn sun" style="width:100%">ابدئي المراجعة ◀</button></form>`;
-  $('#gf').onsubmit=e=>{e.preventDefault();const nm=$('#gn').value.trim().replace(/\s+/g,' ').slice(0,30);if(!nm)return;LS.set('guest',{name:nm});guestView()};return}
- CUR={id:'guest',name:gs.name,g:'f',nameEn:'',grade:'خامس',retest:0,lv:6};head();guestLessons();
- if(!TEACHER&&LS.get('gvisit','')!==today()){postSheet({id:'gv'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),child:'guest',guest:1,name:gs.name,lesson:-1,title:'دخول رابط المراجعة',at:Date.now(),day:today()}).then(ok=>{if(ok)LS.set('gvisit',today())}).catch(()=>{})}
- app.innerHTML=`<div class="hero"><svg aria-hidden="true"><use href="#owl"/></svg><div class="bubble">${TEACHER?'أهلًا أستاذة 🌸 هذي مراجعة للاختبار مبنية على أوراقك. كل الأجزاء مفتوحة لك تراجعينها، وعند الطالبات تنفتح بالترتيب.':`أهلًا ${esc(first(gs.name))} 👋 هذي مراجعة الاختبار من أوراق الأستاذة، جزء جزء، وبعد كل جزء اختبار قصير 💪`}</div></div>${guestGift()}${exHome()}`;
- app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const X=LESSONS.find(l=>l.n===+b.dataset.ex);if(!X)return;say(' ');tone('tap');try{history.pushState({gl:1},'',location.href)}catch(e){}document.body.classList.add('gl');const R=getRun(X.n);R?resume(R):start(X)})}
+const TEACHER=false;
 /* زر الرئيسية وزر الرجوع في الجوال: يرجعون لقائمة الأجزاء (التقدّم محفوظ) */
-function guestHomeBtn(){if($('#ghome'))return;const b=document.createElement('button');b.id='ghome';b.type='button';b.textContent='🏠 الأجزاء';b.onclick=()=>{tone('tap');if(history.state&&history.state.gl)history.back();else if(GUEST)guestView();else{document.body.classList.remove('gl');route()}};document.body.appendChild(b)}
-window.addEventListener('popstate',()=>{if(!document.body.classList.contains('gl'))return;if(GUEST)guestView();else{document.body.classList.remove('gl');try{speechSynthesis.cancel()}catch(e){}route()}});
+function guestHomeBtn(){if($('#ghome'))return;const b=document.createElement('button');b.id='ghome';b.type='button';b.textContent='🏠 الأجزاء';b.onclick=()=>{tone('tap');if(history.state&&history.state.gl)history.back();else{document.body.classList.remove('gl');route()}};document.body.appendChild(b)}
+window.addEventListener('popstate',()=>{if(!document.body.classList.contains('gl'))return;document.body.classList.remove('gl');try{speechSynthesis.cancel()}catch(e){}route()});
 function route(){
  document.body.classList.remove('gl');
  try{speechSynthesis.cancel()}catch(e){}
  $('#bar').hidden=true;
  const h=decodeURIComponent(location.hash.slice(1));
  if(h==='parent')return parentView();
- if(GUEST)return guestView();
  const uq=(location.search.match(/[?&]u=(child\d+)/)||[])[1];if(uq&&!h)LS.set('cur',uq);
  let m=h.match(/^child(\d+)$/);if(m)LS.set('cur','child'+m[1]);
  const cid=LS.get('cur',null);
