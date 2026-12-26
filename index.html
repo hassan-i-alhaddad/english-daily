@@ -1159,7 +1159,7 @@ function smartReview(L){if(!CUR||L.placement||L.autoReview===false)return[];
  if(out.length&&!due.slice(0,6).some(k=>bk[k]&&bk[k].n>0))st.title='مراجعة ذكية',st.tip='كلمات من دروس سابقة عشان ما {تنساها|تنسينها} 🧠';
  if(out.length<3)return[];out.forEach((it,i)=>it.first=i===0);return out}
 const lvOk=st=>!st.lvl||!CUR||!CUR.lv||st.lvl.includes(CUR.lv);
-function buildQueue(L){if(L.practice)return L.q;const q=smartReview(L);L.steps.filter(lvOk).forEach((st,si)=>expand(st,L).forEach((it,ii)=>{it.st=st;it.first=ii===0;if(L.extra&&it.k==='speak'){it.pts=0;it.exOk=1}q.push(it)}));return q}
+function buildQueue(L){if(L.practice)return L.q;const q=smartReview(L);L.steps.filter(lvOk).forEach((st,si)=>expand(st,L).forEach((it,ii)=>{it.st=st;it.first=ii===0;if(it.k==='speak'&&(L.extra||(CUR&&CUR.id==='child1'&&today()<='2026-12-31'))){it.pts=0;it.exOk=1}q.push(it)}));return q}
 
 let S=null;
 function serSt(st){const i=S.L.steps.indexOf(st);return i>=0?i:{rev:1,type:st.type,title:st.title,tip:st.tip,review:st.review}}
