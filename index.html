@@ -1269,7 +1269,7 @@ function show(){
  $('#bar i').style.width=(100*S.i/S.q.length)+'%';
  app.style.setProperty('--c',c);
  app.innerHTML=`<div class="qhead"><span class="chip"${!st.review&&st.title&&!/[\u0600-\u06FF]/.test(st.title)?' dir="ltr"':''} style="--c:${c}">${st.review?'مراجعة: ':''}${H(st.title||TTL[it.k])}</span><span class="cnt">${S.i+1} من ${S.q.length}</span></div>
- <div class="coach"><svg id="co" aria-hidden="true"><use href="#owl"/></svg><div class="bubble" id="ob"${it.first&&st.tip&&!/[\u0600-\u06FF]/.test(st.tip)?' dir="ltr"':''}>${it.first&&st.tip?'💡 '+H(st.tip):it.k==='truefalse'&&String(it.shown||'').trim().split(/\s+/).length>2?'هل الجملة صحيحة؟':H(HINT[it.k]||'')}</div></div><div id="qb"></div>`;
+ <div class="coach"><svg id="co" aria-hidden="true"><use href="#owl"/></svg><div class="bubble" id="ob">${it.first&&st.tip?(/[\u0600-\u06FF]/.test(st.tip)?'💡 '+H(st.tip):'<span dir="ltr" style="display:block">💡 '+H(st.tip)+'</span>'):it.k==='truefalse'&&String(it.shown||'').trim().split(/\s+/).length>2?'هل الجملة صحيحة؟':H(HINT[it.k]||'')}</div></div><div id="qb"></div>`;
  R[it.k](it,$('#qb'));
  try{if(!LS.get('tapTip',0)&&S.i>0){LS.set('tapTip',1);setTimeout(()=>owl(G('💡 جديد: {اضغط|اضغطي} على أي كلمة إنجليزية في الدرس {وتسمعها|وتسمعينها} 🔊')),900)}}catch(_){}
 }
