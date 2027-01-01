@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function uid() { return request.auth.uid; }
+    function inv(c) { return get(/databases/$(db)/documents/invites/$(c)).data; }
+    function myCode() { return get(/databases/$(db)/documents/members/$(uid())).data.code; }
+    // جهاز مربوط برمز شغال
+    function linked(i) { return i.active == true && uid() in i.devices; }
+    match /invites/{c} {
+      allow get: if request.auth != null;
+      allow update: if request.auth != null
+        && resource.data.active == true
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['devices'])
+        && request.resource.data.devices.diff(resource.data.devices).affectedKeys().hasOnly([uid()])
+        && !(uid() in resource.data.devices)
+        && uid() in request.resource.data.devices
+        && request.resource.data.devices[uid()] is string
+        && request.resource.data.devices[uid()].size() <= 10
+        && request.resource.data.devices.size() <= resource.data.max
+        && getAfter(/databases/$(db)/documents/members/$(uid())).data.code == c;
+    }
+    match /members/{u} {
+      allow get: if request.auth != null && uid() == u;
+      allow create, update: if request.auth != null && uid() == u
+        && request.resource.data.keys().hasOnly(['code', 'learner'])
+        && request.resource.data.code is string
+        && getAfter(/databases/$(db)/documents/invites/$(request.resource.data.code)).data.active == true
+        && uid() in getAfter(/databases/$(db)/documents/invites/$(request.resource.data.code)).data.devices
+        && getAfter(/databases/$(db)/documents/invites/$(request.resource.data.code)).data.learner == request.resource.data.learner;
+    }
+    match /app/{d} { allow get: if request.auth != null && linked(inv(myCode())); }
+    match /bundle/{l} { allow get: if request.auth != null && linked(inv(myCode())) && inv(myCode()).learner == l; }
+    match /{rest=**} { allow read, write: if false; }
+  }
+}
